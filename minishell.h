@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 11:54:01 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/03/23 14:28:08 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 /*LIBRARIES*/
 
+doodoo aah
+
 # include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
@@ -22,7 +24,7 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <sys/types.h>
- 
+
 /*FUNCTIONS*/
 
 //in exit.c
