@@ -1,0 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lexxing.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
+/*   Updated: 2026/03/23 19:52:11 by lverschu         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef LEXXING_H
+# define LEXXING_H
+
+//faire une valise pour toute les valeurs utiles au lexxing
+typedef struct	s_lex_data{
+	
+}	t_lex_data;
+
+#endif
