@@ -3,39 +3,80 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
+#    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/03/23 12:11:06 by lverschu         ###   ########.fr        #
+#    Updated: 2026/03/23 16:46:56 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
+
 VAL = valgrind
 LEAKS = -s --leak-check=full --show-leak-kinds=all
 SUPP = --suppressions=readline.supp
+INCLUDE = -I $(LIBFT_DIR)
+
+D_START = ./start/
+D_LEX =  ./lexing/
+
+D_OBJ = ./object/
 
 CC = cc -Werror -Wextra -Wall -g3
 
 LIBS = -lreadline
 
-SRC = main.c\
-	exit.c\
+SRC = $(D_START)main.c\
+	$(D_START)exit.c\
 
-OBJ = $(SRC:%.c=%.o)
+OBJS = $(SRC:.c=.o)
 
-all :
-	$(CC) $(SRC) $(LIBS) -o $(NAME)
+all: $(NAME) PRINT
 
-clean :
-	rm -f $(OBJ)
+$(NAME): $(OBJS) $(LIBFT)
+	@$(CC) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME)
+
+%.o: %.c
+	@$(CC) $(INCLUDE) -c $< -o $@
+
+good : all clean
+
+$(LIBFT):
+	@$(MAKE) -C $(LIBFT_DIR)
 
 
-fclean : clean
+clean:
+	rm -f $(OBJS)
+	$(MAKE) -C $(LIBFT_DIR) clean
+
+
+fclean: clean
 	rm -f $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
-re : fclean all
+re: fclean all
 	
 val :
-	$(VAL) $(LEAKS) $(SUPP) ./$(NAME)
+	@$(VAL) $(LEAKS) $(SUPP) ./$(NAME)
+
+PRINT :
+	@echo $(NAME) ✅
+
+.PHONY : all fclean clean re val good PRINT
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 13:51:55 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/03/23 15:23:35 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../include/minishell.h"
+
 
 int	main(int ac, char **envp)
 {
@@ -23,11 +24,12 @@ int	main(int ac, char **envp)
 		line = readline("\x1b[32mMinishell>\x1b[0m");
 		if (!line)
 			ft_exit(1, line);
-		if (!ft_parsing(line))
-			return(); //faire un truc ici
+	//	if (!main_lexxing(line))
+	//		return(0); //faire un truc ici
 		add_history(line);
 		free(line);
 		rl_on_new_line();
 	}
+
 	return (1);
 }
