@@ -1,0 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exit.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
+/*   Updated: 2026/03/23 11:54:15 by lverschu         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+//ft_exit(int status), status est le code d'erreur
+//cette fonction clear l'history, ecrit exit, quitte le minishell, free line.
+void ft_exit (int status, char *line)
+{
+	free(line);
+	rl_clear_history();
+	write(1, "exit\n", 5);
+	exit(status);
+}
