@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 14:28:08 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/23 14:33:50 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 /*LIBRARIES*/
 
-doodoo aah
+# include "struct.h" 
 
 # include <stdio.h>
 # include <unistd.h>
