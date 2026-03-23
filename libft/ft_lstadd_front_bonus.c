@@ -1,33 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minishell.h                                        :+:      :+:    :+:   */
+/*   ft_lstadd_front.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 14:33:50 by tle-rhun         ###   ########.fr       */
+/*   Created: 2025/11/19 14:26:43 by tle-rhun          #+#    #+#             */
+/*   Updated: 2025/11/20 12:25:35 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MINISHELL_H
-# define MINISHELL_H
+#include "libft.h"
 
-/*LIBRARIES*/
-
-# include "struct.h" 
-
-# include <stdio.h>
-# include <unistd.h>
-# include <stdlib.h>
-# include <signal.h>
-# include <readline/readline.h>
-# include <readline/history.h>
-# include <sys/types.h>
-
-/*FUNCTIONS*/
-
-//in exit.c
-void	ft_exit (int status, char *line);
-
-#endif
+void	ft_lstadd_front(t_list **lst, t_list *new)
+{
+	new->next = *lst;
+	*lst = new;
+}
