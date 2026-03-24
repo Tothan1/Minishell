@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/23 17:27:15 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/24 13:25:52 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@
 typedef struct	s_input {
 	char			*command;
 	char			**options;
-	int			input;
-	int			output;
+	int				input;
+	int				output;
 	struct s_input	*next;
 	struct s_input	*prev;
 }	t_input;

@@ -6,11 +6,12 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:39:15 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 19:43:37 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/03/24 12:23:06 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+#include "lexxing.h"
 
 // 1 = < , 2 = > , 3 = << , 4 = >> , 5 = |
 static int	ft_which_redirect(char *place)
@@ -38,7 +39,7 @@ static int	ft_which_redirect(char *place)
 		return (0);
 }
 
-//place each redirect as an int between 1-5 in a int*
+//place each redirect as an int between 1-5 in a int*, 6 in tab[0] if no redirect
 static int	*ft_alloc_tab(char *line, int *tab)
 {
 	int	i;
@@ -56,6 +57,8 @@ static int	*ft_alloc_tab(char *line, int *tab)
 		i++;
 	}
 	tab[count] = 0;
+	if (count == 0)
+		tab[count] = 6;
 	return (tab);
 }
 
@@ -82,5 +85,7 @@ int	*redirect_count_main(char *line)
 		i++;
 	}
 	tab = malloc(sizeof(int) * count + 1);
+	if (!tab)
+		return (NULL);
 	return (ft_alloc_tab(line, tab));
 }

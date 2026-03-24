@@ -6,9 +6,9 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 18:59:14 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 18:59:36 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/03/24 11:59:02 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
+#include "lexxing.h"
