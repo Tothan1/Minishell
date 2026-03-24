@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/24 11:29:11 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/24 17:29:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 
 int	main(int ac, char **envp)
 {
-	char				*line;
 	t_utils	utils;
 	(void)ac;
 	(void)envp;
+	build_env(envp);
 	while(1)
 	{
 		utils.line = readline("\x1b[32mMinishell>\x1b[0m");

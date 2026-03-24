@@ -1,46 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   exec1.c                                            :+:      :+:    :+:   */
+/*   command_in_env.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/24 11:30:28 by tle-rhun         ###   ########.fr       */
+/*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
+/*   Updated: 2026/03/24 14:47:01 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-void	redirection(t_command input, char **envp)
-{
-	if(search_in_env)
-		exec_command();
-	else if (input.command == "echo")
-		command_echo(input);
-	else if (input.command == "exit")
-		ft_exit(1, command->utils.line);
-}
-void	command_echo(t_command command)
-{
-	int	i;
-	int	j;
-
-	j = 0;
-	if (command.options [0] == "-n")
-		command->utils.new_line = 0;
-
-	while (command.options[j] != NULL)
-	{
-		i = 0;
-		while (command.options[j][i])
-		{
-			write(command.output, &command.options[0][i],1);
-			i++;
-		}
-		j++;
-	}
-}
 
 void	exec_command(char *av, char **envp, char *msg_error)
 {
@@ -68,5 +38,5 @@ void	exec_command(char *av, char **envp, char *msg_error)
 	msg_error = ft_strjoin(argv[0], ": command not found\n");
 	ft_free_tab(argv);
 	ft_free_tab(path);
-	error(msg_error, 127);
+	error_command(msg_error, 127);
 }
