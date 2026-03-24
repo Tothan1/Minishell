@@ -6,21 +6,48 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/23 16:49:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/24 11:30:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-void	redirection(char **envp)
+
+void	redirection(t_command input, char **envp)
 {
-	if()
+	if(search_in_env)
+		exec_command();
+	else if (input.command == "echo")
+		command_echo(input);
+	else if (input.command == "exit")
+		ft_exit(1, command->utils.line);
 }
+void	command_echo(t_command command)
+{
+	int	i;
+	int	j;
+
+	j = 0;
+	if (command.options [0] == "-n")
+		command->utils.new_line = 0;
+
+	while (command.options[j] != NULL)
+	{
+		i = 0;
+		while (command.options[j][i])
+		{
+			write(command.output, &command.options[0][i],1);
+			i++;
+		}
+		j++;
+	}
+}
+
 void	exec_command(char *av, char **envp, char *msg_error)
 {
-	char	**path;
-	char	**argv;
-	char	*full_path;
-	int	nb_tab_path;
+	char **path;
+	char **argv;
+	char *full_path;
+	int nb_tab_path;
 
 	nb_tab_path = 0;
 	while (ft_strncmp(envp[nb_tab_path], "PATH=", 5))

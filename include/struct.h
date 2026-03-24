@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/23 17:27:15 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/24 11:27:33 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,27 @@
 //output (voir ci-dessus)
 //next et prev pour acceder au output
 
+typedef struct	s_utils {
+	int	new_line;
+	char *line;
+}	t_utils;
+
+
 typedef struct	s_input {
+	char			*type;
+	struct s_input	*next;
+	struct s_input	*prev;
+}	t_input;
+
+typedef struct	s_command {
 	char			*command;
 	char			**options;
 	int			input;
 	int			output;
-	struct s_input	*next;
-	struct s_input	*prev;
-}	t_input;
+	struct s_utils	*utils;
+	struct s_command	*next;
+	struct s_command	*prev;
+}	t_command;
 
 #endif
 
