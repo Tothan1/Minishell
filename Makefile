@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/03/23 16:46:56 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/03/25 17:47:47 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ INCLUDE = -I $(LIBFT_DIR)
 
 D_START = ./start/
 D_LEX =  ./lexing/
-
+D_EXEC = ./exec/
 D_OBJ = ./object/
 
 CC = cc -Werror -Wextra -Wall -g3
@@ -31,6 +31,8 @@ LIBS = -lreadline
 
 SRC = $(D_START)main.c\
 	$(D_START)exit.c\
+	$(D_EXEC)env.c\
+	$(D_EXEC)liste_utils.c\
 
 OBJS = $(SRC:.c=.o)
 

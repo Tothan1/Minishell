@@ -6,19 +6,20 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/01/15 18:12:47 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/25 15:50:09 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../include/minishell.h"
 
-t_liste	*lstnew(int content, int index)
+t_env	*lstnew(char *title, char * content, int index)
 {
-	t_liste	*newlst;
+	t_env	*newlst;
 
-	newlst = malloc(sizeof(t_liste));
+	newlst = malloc(sizeof(t_env));
 	if (!newlst)
 		return (NULL);
+	newlst->Title = title;
 	newlst->content = content;
 	newlst->next = NULL;
 	newlst->index = index;
@@ -26,9 +27,9 @@ t_liste	*lstnew(int content, int index)
 	return (newlst);
 }
 
-void	lstadd_front(t_liste **lst, t_liste *new, t_liste *previous)
+void	lstadd_front(t_env **lst, t_env *new, t_env *previous)
 {
-	t_liste	*tail;
+	t_env	*tail;
 
 	(void)previous;
 	if (!*lst)
@@ -48,7 +49,7 @@ void	lstadd_front(t_liste **lst, t_liste *new, t_liste *previous)
 	}
 }
 
-void	lstadd_back(t_liste **lst, t_liste *new)
+void	lstadd_back(t_env **lst, t_env *new)
 {
 	if (*lst == NULL)
 	{
@@ -65,10 +66,10 @@ void	lstadd_back(t_liste **lst, t_liste *new)
 	}
 }
 
-int	lstsize(t_liste *lst)
+int	lstsize(t_env *lst)
 {
 	int		i;
-	t_liste	*verif;
+	t_env	*verif;
 
 	verif = lst;
 	i = 0;

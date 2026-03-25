@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/24 15:17:36 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/25 17:26:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "exec.h"
 
 # include "struct.h" 
+# include "libft.h" 
 
 /*LIBRARIES*/
 # include <stdio.h>

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/24 16:49:06 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/25 18:26:44 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,39 @@ void	command_cd(char *path)
 	if(chdir(path) != 0)
 		error_command("No such file or directory", 1);
 }
+void	print_env(t_env *env)
+{
+	int len = 0;
+	int j;
+	len = lstsize(env);
+	j=0;
+	while (j < len)
+	{
+		printf("%s%s\n", env->Title, env->content;
+		env = env->next;
+		// free(tempstack_a);
+		// free(tempstack_b);
+		j++;
+	}
+}
+void	add_env(t_env *env, char **options)
+{
+	build_env(options, &env);
+	// int i = 0;
+	// int j = 0;
+	// while(ft_strchr(options[j], "=") != NULL)
+	// {
+	// 	i = 0;
+	// 	while (options[j][i]!= '=')
+	// 		i++;
+	// 	title = ft_substr(envp[j], 0, i);
+	// 	lstadd_back( env, lstnew( title, ft_strchr(envp[j], '='), j));
+	// 	// free(title);
+	// 	j++;
+	// }
+}
 
-void	command_env_and_echo(t_command *command, char **print)
+void	command_echo(t_command *command, char **print)
 {
 	int	i;
 	int	j;

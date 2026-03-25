@@ -6,19 +6,20 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/24 17:29:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/25 17:50:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 
-int	main(int ac, char **envp)
+int	main(int ac, char **av, char **envp)
 {
 	t_utils	utils;
+	t_env	*env;
 	(void)ac;
-	(void)envp;
-	build_env(envp);
+	(void)av;
+	build_env(envp, &env);
 	while(1)
 	{
 		utils.line = readline("\x1b[32mMinishell>\x1b[0m");
@@ -30,8 +31,8 @@ int	main(int ac, char **envp)
 		free(utils.line);
 		// ft_free_struct (free la structure t_input)
 		printf("sfsf\n");
-		if(utils.new_line == 1)
-			rl_on_new_line();
+		// if(utils.new_line == 1)
+			// rl_on_new_line();
 	}
 
 	return (1);
