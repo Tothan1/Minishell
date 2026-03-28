@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/25 18:25:22 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/27 15:42:53 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	build_env(char **envp, t_env **env)
 	char * title;
 
 	*env = NULL;
-	while(envp[j] != NULL && ft_strchr(envp[j], "=") != NULL)
+	while(envp[j] != NULL && ft_strchr(envp[j], '=') != NULL)
 	{
 		i = 0;
 		while (envp[j][i]!= '=')

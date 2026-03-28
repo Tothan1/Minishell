@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/03/25 17:47:47 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/03/27 15:45:37 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,6 +33,7 @@ SRC = $(D_START)main.c\
 	$(D_START)exit.c\
 	$(D_EXEC)env.c\
 	$(D_EXEC)liste_utils.c\
+	$(D_EXEC)built_in_commands.c\
 
 OBJS = $(SRC:.c=.o)
 
