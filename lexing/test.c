@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:02:00 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/30 18:05:19 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/03/31 21:42:58 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,26 @@ int main(int ac, char **av)
 	return (0);
 }
 
-void	print_test(t_token *first)
+int	print_test(t_token *first)
 {
+	t_token *supp;
+	t_token	*prev;
+
+	prev = NULL;
+	supp = first;
 	while (first)
 	{
 		printf("%s ___ %d\n", first->value, first->type);
 		first = first->next;
 	}
+	while (supp)
+	{
+		prev = supp;
+		supp = supp->next;
+		prev->type = 0;
+		prev->next = NULL;
+		free(prev->value);
+		free(prev);
+	}
+	return (0);
 }

@@ -1,41 +1,48 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   lexxing_main_utils.c                               :+:      :+:    :+:   */
+/*   utils_what_is.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 16:20:22 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/30 17:00:49 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/03/31 22:47:06 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexxing.h"
 
-int	ft_len_finder(char *line)
+int ft_is_quotes(char c)
 {
-	int	i;
-
-	if (!line)
-		return (0);
-	i = 0;
-	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i]))
-		i++;
-	return (i);
+	if (ft_is_d_quotes(c) || ft_is_s_quotes(c))
+		return (1);
+	return (0);
 }
 
 int	ft_is_redirect(char c)
 {
 	if (c == '|' || c == '>' || c == '<')
 		return (1);
-	else
-		return (0);
+	return (0);
+}
+
+int	ft_is_d_quotes(char c)
+{
+	if (c == 34)
+		return (1);
+	return (0);
+}
+
+int	ft_is_s_quotes(char c)
+{
+	if (c == 39)
+		return (1);
+	return (0);
 }
 
 int	ft_is_space_or_tab(char c)
 {
 	if (c == '\t' || c == ' ')
 		return (1);
-	else
-		return (0);
+	return (0);
 }
