@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/25 18:16:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/31 16:51:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	redirection(t_command *input, char **envp)
 {
 	if (input->command == "echo")
-		print_env_and_echo(input, input->options);
+		command_echo(input, input->options);
 	else if (input->command == "exit")
 		ft_exit(1, input->utils.line);
 	else if (input->command == "cd")
@@ -24,6 +24,8 @@ void	redirection(t_command *input, char **envp)
 		print_env(input->utils->env);
 	else if (input->command == "export")
 		add_env(input->utils->env, input->options);
+	else if (input->command == "unset")
+		remove_env();
 	else
 		exec_command();
 }
@@ -84,8 +86,7 @@ void	mainv2(t_command *lexing, char **envp)
 		exit(WEXITSTATUS(status));
 }
 
-void	mainv1(
-	 char **envp){
+void	mainv1(char **envp){
 	int i = 0;
 	int		status;
 	int len_command;

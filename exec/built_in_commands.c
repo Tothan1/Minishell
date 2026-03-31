@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/27 15:47:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/31 16:53:02 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,23 @@ void	print_env(t_env *env)
 		j++;
 	}
 }
+
+void	remove_env(t_env **env, char *to_remove)
+{
+	int len = 0;
+
+	while( ft_strncmp(to_remove, (*env)->Title, ft_strlen(to_remove))!=0 && lstsize(*env)!=len)
+	{
+		(*env) = (*env)->next;
+		len++;
+	}
+	if(lstsize(*env) < len)
+	{
+		free(*env);
+		(*env)->previous->next = (*env)->next;
+		(*env)->next->previous = (*env)->previous;
+	}
+}
 void	add_env(t_env *env, char **options)
 {
 	build_env(options, &env);
@@ -51,22 +68,16 @@ void	add_env(t_env *env, char **options)
 
 void	command_echo(t_command *command, char **print)
 {
-	int	i;
 	int	j;
 
 	j = 0;
 
-	if (command->command == "echo" && command->options [0] == "-n")
-		command->utils.new_line = 0;
+	if (ft_strncmp(command->options [0], "-n", 2) == 0)
+		command->utils->new_line = 0;
 
 	while (print[j] != NULL)
 	{
-		i = 0;
-		while (print[j][i])
-		{
-			write(command->output, &print[j][i],1);
-			i++;
-		}
+		ft_putstr_fd(print[j], 1);
 		j++;
 	}
 }
