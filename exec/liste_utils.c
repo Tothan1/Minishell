@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/25 15:50:09 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 18:36:55 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,4 +81,20 @@ int	lstsize(t_env *lst)
 		i++;
 	}
 	return (i);
+}
+
+t_env	*lstlast(t_env *lst)
+{
+	int	i;
+
+	i = 0;
+	if (lst == NULL)
+		return (NULL);
+	// while (i < lstsize(lst))
+	// {
+	// 	lst = lst->next;
+	// 	i++;
+	// }
+	lst = lst->previous;
+	return (lst);
 }

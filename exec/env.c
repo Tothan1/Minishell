@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/01 15:00:57 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 18:58:33 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,18 @@ void	build_or_add_env(char **to_add, t_env **env)
 {
 	int j = 0;
 	int i;
+	int index = 0;
 	char * title;
-
+	if(lstlast(*env) != NULL)
+		index = lstlast(*env)->index;
 	while(to_add[j] != NULL && ft_strchr(to_add[j], '=') != NULL)
 	{
 		i = 0;
 		while (to_add[j][i]!= '=')
 			i++;
 		title = ft_substr(to_add[j], 0, i);
-		lstadd_back( env, lstnew( title, &to_add[j][i+1], j));
+		index++;
+		lstadd_back( env, lstnew( title, &to_add[j][i+1], index));
 		// free(title);
 		j++;
 	}
@@ -33,17 +36,20 @@ void	build_or_add_env(char **to_add, t_env **env)
 void	remove_env(t_env **env, char *to_remove)
 {
 	int len = 0;
-
+	t_env *tmp;
 	while( ft_strncmp(to_remove, (*env)->Title, ft_strlen(to_remove))!=0 && lstsize(*env)!=len)
 	{
 		(*env) = (*env)->next;
 		len++;
 	}
-	if(lstsize(*env) < len)
+	if(ft_strncmp(to_remove, (*env)->Title, ft_strlen(to_remove)) == 0)
 	{
-		free(*env);
+		tmp = (*env);
 		(*env)->previous->next = (*env)->next;
 		(*env)->next->previous = (*env)->previous;
+		*env = (*env)->next;
+		free(tmp);
+		printf("\n\n\n\n\nA REMOVEA\n\n\n\n\n");
 	}
 }
 
