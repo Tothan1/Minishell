@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/01 19:04:32 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 19:56:07 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,22 @@ int	main(int ac, char **av, char **envp)
 {
 	t_utils	utils;
 	t_env	*env;
-	char *test[1];
+	char *test[3];
+	char *test2[2];
 	(void)ac;
 	(void)av;
 	env = NULL;
 	build_or_add_env(envp, &env);
 	test[0] = "test=ty";
+	test[1] = "ta=ty";
+	test[2] = NULL;
+	test2[0] = "testo";
+	// test2[1] = "ta";
+	test2[1] = NULL;
 	build_or_add_env(test, &env);
 	print_env(env);
 	printf("\n\n\n\n\n\n\n\n\n");
-	remove_env(&env, "test");
+	remove_env(&env, test2);
 	print_env(env);
 	while(1)
 	{

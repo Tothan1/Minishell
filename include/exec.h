@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/01 16:02:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 19:11:01 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	print_env(t_env *env);
 void	add_env(t_env *env, char **options);
 void	command_echo(t_command *command, char **print);
 void	command_cd(char *path);
-void	remove_env(t_env **env, char *to_remove);
+void	remove_env(t_env **env, char **to_remove);
 
 /*LISTE UTILS*/
 t_env	*lstnew(char *title, char * content, int index);
