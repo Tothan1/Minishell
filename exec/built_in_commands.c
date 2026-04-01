@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/01 14:29:54 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 14:47:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	print_env(t_env *env)
 	j=0;
 	while (j < len)
 	{
-		printf("%s%s\n", env->Title, env->content);
+		printf("%s\n", env->content);
 		env = env->next;
 		// free(tempstack_a);
 		// free(tempstack_b);

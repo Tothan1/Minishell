@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/01 14:25:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 14:47:35 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ int	main(int ac, char **av, char **envp)
 		utils.line = readline("\x1b[32mMinishell>\x1b[0m");
 		if (!utils.line)
 			ft_exit(1, utils.line);
-		add_env(env, test);
 	//	if (!main_lexxing(line))
 	//		return(0); //faire un truc ici
 		add_history(utils.line);

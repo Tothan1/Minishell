@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/01 14:30:33 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 15:00:57 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	build_or_add_env(char **to_add, t_env **env)
 		while (to_add[j][i]!= '=')
 			i++;
 		title = ft_substr(to_add[j], 0, i);
-		lstadd_back( env, lstnew( title, ft_strchr(to_add[j], '='), j));
+		lstadd_back( env, lstnew( title, &to_add[j][i+1], j));
 		// free(title);
 		j++;
 	}
