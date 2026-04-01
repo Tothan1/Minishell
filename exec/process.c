@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/31 16:51:58 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 14:28:46 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	redirection(t_command *input, char **envp)
 	else if (input->command == "env")
 		print_env(input->utils->env);
 	else if (input->command == "export")
-		add_env(input->utils->env, input->options);
+		build_or_add_env(input->options, &input->utils->env);
 	else if (input->command == "unset")
 		remove_env();
 	else

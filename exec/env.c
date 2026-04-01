@@ -6,43 +6,46 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/27 15:42:53 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/01 14:30:33 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	build_env(char **envp, t_env **env)
+void	build_or_add_env(char **to_add, t_env **env)
 {
 	int j = 0;
-	// int len = 0;
-	int i = 0;
+	int i;
 	char * title;
 
-	*env = NULL;
-	while(envp[j] != NULL && ft_strchr(envp[j], '=') != NULL)
+	while(to_add[j] != NULL && ft_strchr(to_add[j], '=') != NULL)
 	{
 		i = 0;
-		while (envp[j][i]!= '=')
+		while (to_add[j][i]!= '=')
 			i++;
-		title = ft_substr(envp[j], 0, i);
-		lstadd_back( env, lstnew( title, ft_strchr(envp[j], '='), j));
+		title = ft_substr(to_add[j], 0, i);
+		lstadd_back( env, lstnew( title, ft_strchr(to_add[j], '='), j));
 		// free(title);
 		j++;
 	}
-		// printf("env[0]: %s\n", envp[5]);
-	// len = lstsize(*env);
-	// j=0;
-	// 	while (j < len)
-	// {
-	// 	printf("Maillson de la liste chaînnée  env id: %d titre%s\n", (*env)->index, (*env)->Title);
-	// 	(*env) = (*env)->next;
-	// 	// free(tempstack_a);
-	// 	// free(tempstack_b);
-	// 	j++;
-	// }
 }
 
+void	remove_env(t_env **env, char *to_remove)
+{
+	int len = 0;
+
+	while( ft_strncmp(to_remove, (*env)->Title, ft_strlen(to_remove))!=0 && lstsize(*env)!=len)
+	{
+		(*env) = (*env)->next;
+		len++;
+	}
+	if(lstsize(*env) < len)
+	{
+		free(*env);
+		(*env)->previous->next = (*env)->next;
+		(*env)->next->previous = (*env)->previous;
+	}
+}
 
 /* t_liste	**recover_arg_in_linked_list(char **av, int ac, t_liste **stack_a,
 		t_liste **stack_b)
