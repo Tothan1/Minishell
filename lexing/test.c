@@ -6,17 +6,20 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:02:00 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/31 21:42:58 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/02 20:15:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 #include "lexxing.h"
 
-int main(int ac, char **av)
+int main(void)
 {
-	(void)ac;
-	main_lexxing(av[1]);
+	char	*line;
+
+	line = readline(">");
+	main_lexxing(line);
+	free(line);
 	return (0);
 }
 

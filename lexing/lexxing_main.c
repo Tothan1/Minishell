@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/31 22:54:42 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/02 20:18:06 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 		else
 			next = ft_put_token(&line[i], &i);
 		if (!next)
-			return (NULL);
+			return (printf("\n next empty\n"),NULL);
 		if (!first)
 			first = next;
 		if (prev)
