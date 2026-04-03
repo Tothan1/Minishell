@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/03 16:50:10 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/03 19:01:11 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,17 @@
 
 void	redirection(t_command *input)
 {
-	if (input->command == "echo")
+	if (ft_strncmp(input->command, "echo", ft_strlen(input->command)) == 0)
 		command_echo(input, input->options);
-	else if (input->command == "exit")
-		ft_exit(1, input->utils.line);
-	else if (input->command == "cd")
+	// else if (ft_strncmp(input->command, "unset", ft_strlen(input->command)) == 0)
+		// ft_exit(1, input->utils.line);
+	else if (ft_strncmp(input->command, "cd", ft_strlen(input->command)) == 0)
 		command_cd(input->options [0]);
-	else if (input->command == "env")
+	else if (ft_strncmp(input->command, "env", ft_strlen(input->command)) == 0)
 		print_env(input->utils->env);
-	else if (input->command == "export")
+	else if (ft_strncmp(input->command, "export", ft_strlen(input->command)) == 0)
 		build_or_add_env(input->options, &input->utils->env);
-	else if (input->command == "unset")
+	else if (ft_strncmp(input->command, "unset", ft_strlen(input->command)) == 0)
 		remove_env(&input->utils->env, input->options);
 	else
 		exec_command(input, input->utils->env);
@@ -85,15 +85,17 @@ void	mainv2(t_command *lexing)
 	// waitpid(pid[0], NULL, 0);
 	// waitpid(pid[1], &status, 0);
 	// close(outfile.fd);
-	if (WIFEXITED(status))
-		exit(WEXITSTATUS(status));
+	// if (WIFEXITED(status))
+		// exit(WEXITSTATUS(status));
 }
 
-void	mainv1(t_command *command){
+void	mainv1(t_command *command)
+{
 	int i = 0;
 	int		status;
 	int len_command;
-	len_command = ft_lstsize(command);
+	len_command = lstsize2(command);
+	printf("len_command:%d\n", len_command);
 	pid_t	pid[len_command];
 	while (i < len_command)
 	{
@@ -101,12 +103,12 @@ void	mainv1(t_command *command){
 			waitpid(pid[i - 1], &status, 0);
 		pid[i] = fork();
 		if (pid[i] < 0)
-			error("Fork failed\n", 1);
+			error_command("Fork failed\n", 1);
 		if (pid[i] == 0)
-		{
 			mainv2(command);
-			waitpid(pid[i], &status, 0);
-		}
+		waitpid(pid[i], &status, 0);
+		// if (WIFEXITED(status))
+			// exit(WEXITSTATUS(status));
 		command = command->next;
 		i++;
 	}

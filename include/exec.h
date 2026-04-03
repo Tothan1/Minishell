@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/03 16:44:56 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/03 18:03:40 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,10 @@ void	build_or_add_env(char **envp, t_env **env);
 
 /*EXEC*/
 void	error_command(char *msg_error, int nb_exit);
-void	redirection(t_command input, char **envp);
+void	redirection(t_command *input);
 void	exec_command(t_command *command, t_env *env);
+void	mainv1(t_command *command);
+void	mainv2(t_command *lexing);
 
 /*built_in_commands*/
 void	print_env(t_env *env);
@@ -34,4 +36,5 @@ t_env	*lstnew(char *title, char * content, int index);
 void	lstadd_front(t_env **lst, t_env *new, t_env *previous);
 void	lstadd_back(t_env **lst, t_env *new);
 int	lstsize(t_env *lst);
+int	lstsize2(t_command *lst);
 t_env	*lstlast(t_env *lst);
