@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/01 18:34:35 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/04 12:45:25 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	print_env(t_env *env)
 	j=0;
 	while (j < len)
 	{
-		printf(" %d   %s=%s\n", env->index , env->Title, env->content);
+		printf("%s=%s\n", env->Title, env->content);
 		env = env->next;
 		// free(tempstack_a);
 		// free(tempstack_b);
@@ -51,6 +51,12 @@ void	command_echo(t_command *command, char **print)
 	}
 }
 
+void command_pwd(void)
+{
+	char cwd[PATH_MAX];
+	getcwd(cwd, sizeof(cwd));
+	printf("%s", cwd);
+}
 /* void	command_echo(t_command command)
 {
 	int	i;

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/03 19:27:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/04 13:09:18 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,9 @@
 
 void	initialise_test(t_command *command, t_utils *utils, t_env *env)
 {
-	command->command = "wc";
+	command->command = "env";
 	command->options = (char **)malloc(sizeof(char *) * (2));
-	command->options[0] = (char *)malloc(sizeof(char ) * (ft_strlen(command->command)));
-	command->options[0] = command->command;
+	command->options[0] = ft_strdup(command->command);
 	command->options[1] = NULL;
 	command->input = NULL;
 	command->output = NULL;
@@ -40,18 +39,19 @@ int	main(int ac, char **av, char **envp)
 	while(1)
 	{
 		utils.line = readline("\x1b[32mMinishell>\x1b[0m");
-		if (!utils.line)
+		if (utils.line == NULL || ft_strncmp(utils.line, "exit", 4) == 0 )
 			ft_exit(1, utils.line);
-		printf("test\n");
+		// printf("test\n");
 		initialise_test(&command, &utils, env);
 		mainv1(&command);
+		ft_free_tab(command.options);
 	//	if (!main_lexxing(line))
 	//		return(0); //faire un truc ici
 		add_history(utils.line);
 		free(utils.line);
-		// ft_free_struct (free la structure t_input)
+		// utils.line = NULL;
 		// if(utils.new_line == 1)
-			// rl_on_new_line();
+			rl_on_new_line();
 	}
 
 	return (1);

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/03 19:26:25 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/04 12:19:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 void	exec_command(t_command *command, t_env *env)
 {
+	char *msg_error;
 	char **path;
 	char *full_path;
 	int nb_tab_path;
@@ -33,8 +34,8 @@ void	exec_command(t_command *command, t_env *env)
 		free(full_path);
 	}
 
-	// msg_error = ft_strjoin(command->options[0], ": command not found\n");
+	msg_error = ft_strjoin(command->options[0], ": command not found\n");
 	ft_free_tab(command->options);
 	ft_free_tab(path);
-	// error_command(msg_error, 127);
+	error_command(msg_error, 127);
 }
