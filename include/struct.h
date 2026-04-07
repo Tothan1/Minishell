@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/24 15:14:19 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 19:02:35 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,18 @@
 //input va verifier les input (notamment <<, >>, <, >, |)
 //output (voir ci-dessus)
 //next et prev pour acceder au output
+typedef struct	s_env {
+	int index;
+	char		*Title;
+	char		*content;
+	struct s_env	*next;
+	struct s_env	*previous;
+}	t_env;
 
 typedef struct	s_utils {
 	int	new_line;
 	char *line;
+	t_env *env;
 }	t_utils;
 
 
@@ -34,12 +42,15 @@ typedef struct	s_input {
 typedef struct	s_command {
 	char			*command;
 	char			**options;
-	int			input;
-	int			output;
+	char			 *input;
+	char			*output;
 	struct s_utils	*utils;
 	struct s_command	*next;
 	struct s_command	*prev;
 }	t_command;
+
+
+
 
 #endif
 
