@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 14:40:49 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 18:14:59 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,6 @@ typedef enum e_redir{
 	S_QUOTE,
 	D_QUOTE,
 }	t_redir;
-
-//struct 
-typedef struct	s_input {
-	char			*command;
-	char			**options;
-	int				input;
-	int				output;
-	struct s_input	*next;
-	struct s_input	*prev;
-}	t_input;
 
 //struct des tokens
 typedef struct s_token{
@@ -78,6 +68,10 @@ int		ft_token_list_cleaner(t_token *first);
 t_token	*ft_put_token(char *line, int *line_where);
 t_token	*ft_put_redirect(char *line, int *line_where);
 t_token	*ft_put_quotes(char *line, int *line_where);
+
+//command maker
+int	ft_put_in_command(t_token *first);
+int	ft_is_type_redir(t_token *first);
 
 //LIBFT
 char	*ft_substr(char const *s, unsigned int start, size_t len);

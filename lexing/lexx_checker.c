@@ -6,14 +6,15 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 14:34:14 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 18:09:57 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexxing.h"
 #include "../include/minishell.h"
 
-static int	ft_is_type_redir(t_token *first)
+//verif si c est ni un word ni des quotes (single et double)
+int	ft_is_type_redir(t_token *first)
 {
 	if (!first)
 		return (0);

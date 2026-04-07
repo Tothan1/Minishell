@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 14:38:12 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 14:50:33 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ int	main_lexxing(char *line)
 {
 	t_token	*first;
 	t_token	*prev;
+	t_input	*command;
 	int		i;
 
 	i = 0;
@@ -58,6 +59,6 @@ int	main_lexxing(char *line)
 		return (1);
 	if (ft_lexx_checker(first))
 		return (1);
-	
+	command = ft_put_in_command(first);
 	return (print_test(first));
 }
