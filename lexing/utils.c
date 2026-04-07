@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:08:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/31 22:11:03 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 13:16:39 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,23 @@ int	ft_len_finder(char *line)
 	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i]))
 		i++;
 	return (i);
+}
+
+int	ft_token_list_cleaner(t_token *first)
+{
+	t_token	*supp;
+	t_token	*prev;
+
+	prev = NULL;
+	supp = first;
+	while (supp)
+	{
+		prev = supp;
+		supp = supp->next;
+		prev->type = 0;
+		prev->next = NULL;
+		free(prev->value);
+		free(prev);
+	}
+	return (0);
 }

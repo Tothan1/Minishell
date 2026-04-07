@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/02 19:50:50 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 14:40:49 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,22 @@ typedef enum e_redir{
 	D_QUOTE,
 }	t_redir;
 
+//struct 
+typedef struct	s_input {
+	char			*command;
+	char			**options;
+	int				input;
+	int				output;
+	struct s_input	*next;
+	struct s_input	*prev;
+}	t_input;
+
+//struct des tokens
 typedef struct s_token{
 	t_redir			type;
 	char			*value;
 	struct s_token	*next;
-	struct s_token	*prev;
+//	struct s_token	*prev;
 }	t_token;
 
 //MAIN FUNCTION
@@ -39,7 +50,7 @@ int		main_lexxing(char *line);
 //smaller function
 int		ft_is_redirect(char c);
 int		ft_is_space_or_tab(char c);
-int 	ft_is_quotes(char c);
+int		ft_is_quotes(char c);
 int		ft_is_d_quotes(char c);
 int		ft_is_s_quotes(char c);
 
@@ -50,6 +61,9 @@ t_token	*ft_token_make_redir_in(t_token *token);
 t_token	*ft_token_make_append(t_token *token);
 t_token	*ft_token_make_heredoc(t_token *token);
 
+//checker
+int	ft_lexx_checker(t_token *first);
+
 //skippers
 int		ft_skip_redirect(char *line);
 int		ft_skip_word(char *line);
@@ -58,6 +72,7 @@ int		ft_skip_to_next_quote(char *line);
 
 //uncategorized
 int		ft_len_finder(char *line);
+int		ft_token_list_cleaner(t_token *first);
 
 //tokenizer
 t_token	*ft_put_token(char *line, int *line_where);

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/02 21:19:17 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 14:38:12 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 		else
 			next = ft_put_token(&line[i], &i);
 		if (!next)
-			return (printf("\n next empty\n"),NULL);
+			return (NULL);
 		if (!first)
 			first = next;
 		if (prev)
@@ -43,6 +43,7 @@ t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 // < > << >> |
 //free tous les tokens ici en cas d erreur malloc a la ligne if (!tmp) 
 //gere toute les erreurs en vrai
+//erreur gerer sur le return (1);
 int	main_lexxing(char *line)
 {
 	t_token	*first;
@@ -53,5 +54,10 @@ int	main_lexxing(char *line)
 	first = NULL;
 	prev = NULL;
 	first = ft_make_token_list(i, first, prev, line);
+	if (!first)
+		return (1);
+	if (ft_lexx_checker(first))
+		return (1);
+	
 	return (print_test(first));
 }

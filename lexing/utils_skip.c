@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 21:16:40 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/02 21:18:32 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 14:36:35 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	ft_skip_redirect(char *line)
 	return (0);
 }
 
-//fais la que len_finder btw mais bon ...
+//fais la meme que len_finder btw mais bon ...
 int	ft_skip_word(char *line)
 {
 	int	i;

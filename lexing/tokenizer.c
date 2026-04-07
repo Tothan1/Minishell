@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/02 21:19:31 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 13:59:28 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ t_token	*ft_put_quotes(char *line, int *line_where)
 	else if (ft_is_d_quotes(line[0]))
 		token->type = D_QUOTE;
 	token->value = ft_substr(line, 1, j - 2);
-	//printf ("put quotes done = %s\n", token->value);
 	return (token);
 }
 

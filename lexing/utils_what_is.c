@@ -6,13 +6,13 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 16:20:22 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/31 22:47:06 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/07 13:16:09 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexxing.h"
 
-int ft_is_quotes(char c)
+int	ft_is_quotes(char c)
 {
 	if (ft_is_d_quotes(c) || ft_is_s_quotes(c))
 		return (1);
