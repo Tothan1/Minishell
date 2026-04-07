@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/04 12:45:25 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/07 12:22:00 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,12 @@
 
 void	command_cd(char *path)
 {
+	// printf("%s", path);
 	if(chdir(path) != 0)
-		error_command("No such file or directory", 1);
-}
+		error_command(ft_strjoin3("cd: ", path, ": No such file or directory"), 1);
+	
+	// chdir(path);
+	}
 void	print_env(t_env *env)
 {
 	int len = 0;

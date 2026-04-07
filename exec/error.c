@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/24 14:56:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/07 12:20:23 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ void	error_command(char *msg_error, int nb_exit)
 
 	final_msg_error = ft_strjoin("bash: ", msg_error);
 	ft_putstr_fd(final_msg_error, 2);
-	if (nb_exit != 1)
+	ft_putstr_fd("\n", 2);
+	// if (nb_exit != 1)
 		free(msg_error);
 	free(final_msg_error);
 	exit(nb_exit);

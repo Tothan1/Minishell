@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/04 13:10:25 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/07 12:23:07 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	redirection(t_command *input)
 	// else if (ft_strncmp(input->command, "exit", ft_strlen(input->command)) == 0)
 		// ft_exit(1, input->utils->line);
 	else if (ft_strncmp(input->command, "cd", ft_strlen(input->command)) == 0)
-		command_cd(input->options [0]);
+		command_cd(input->options [1]);
 	else if (ft_strncmp(input->command, "env", ft_strlen(input->command)) == 0)
 		print_env(input->utils->env);
 	else if (ft_strncmp(input->command, "pwd", ft_strlen(input->command)) == 0)
@@ -30,8 +30,13 @@ void	redirection(t_command *input)
 		remove_env(&input->utils->env, input->options);
 	else
 		exec_command(input, input->utils->env);
-	printf("\n");
-	exit(0);
+	if((ft_strncmp(input->command, "echo", ft_strlen(input->command)) == 0)
+	|| (ft_strncmp(input->command, "env", ft_strlen(input->command)) == 0)
+	|| (ft_strncmp(input->command, "pwd", ft_strlen(input->command)) == 0))
+	{
+		printf("\n");
+		exit(0);
+	}
 }
 
 
@@ -105,12 +110,19 @@ void	mainv1(t_command *command)
 	{
 		if(i > 0)
 			waitpid(pid[i - 1], &status, 0);
-		pid[i] = fork();
-		if (pid[i] < 0)
+		if((ft_strncmp(command->command, "cd", ft_strlen(command->command)) == 0)
+		|| (ft_strncmp(command->command, "export", ft_strlen(command->command)) == 0)
+		|| (ft_strncmp(command->command, "unset", ft_strlen(command->command)) == 0))
+			redirection(command);
+		else
+		{
+			pid[i] = fork();
+			if (pid[i] < 0)
 			error_command("Fork failed\n", 1);
-		if (pid[i] == 0)
+			if (pid[i] == 0)
 			mainv2(command);
-		waitpid(pid[i], &status, 0);
+			waitpid(pid[i], &status, 0);
+		}
 		// if (ft_strncmp(command->command, "exit", ft_strlen(command->command)) == 0)
 			// exit(0);
 		// if (WIFEXITED(status))
