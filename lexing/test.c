@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:02:00 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/02 20:15:51 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/03 16:09:26 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,24 +25,14 @@ int main(void)
 
 int	print_test(t_token *first)
 {
-	t_token *supp;
-	t_token	*prev;
+	t_token *temp;
 
-	prev = NULL;
-	supp = first;
+	temp = first;
 	while (first)
 	{
 		printf("%s ___ %d\n", first->value, first->type);
 		first = first->next;
 	}
-	while (supp)
-	{
-		prev = supp;
-		supp = supp->next;
-		prev->type = 0;
-		prev->next = NULL;
-		free(prev->value);
-		free(prev);
-	}
+	ft_token_list_cleaner(temp);
 	return (0);
 }
