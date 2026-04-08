@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 20:46:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 14:28:01 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,30 +44,43 @@ static int	ft_next_redir_word(t_token *curr)
 			return (i);
 		i++;
 	}
-	return (0);
+	return (i);
 }
 
-static t_input	*ft_first_cmd(t_input *cmd, t_token *curr)
+static t_input	*ft_first_cmd(t_input *cmd, t_token *curr, int *i)
 {
 	int	ac;
+	int	size;
 
+	size = (ft_next_redir_word(curr) + 1);
 	ac = 0;
-	cmd->options = malloc(sizeof(char *) * (ft_next_redir_word(curr) + 1));
+	cmd->options = malloc(sizeof(char *) * size);
 	if (!cmd->options)
 		return(NULL);
-	cmd->options[0] = ft_strdup(curr->value);
-	if (!cmd->options[0])
-		return (NULL);
-	while (ft_is_type_redir(curr))
+	while (curr && ac < size && !ft_is_type_redir(curr))
 	{
 		cmd->options[ac] = ft_strdup(curr->value);
 		if (!cmd->options[ac])
-			return (NULL); //+free ici
+			return (ft_free_t_input(cmd), NULL); //+free ici
 		ac++;
 		curr = curr->next;
 	}
+	(*i) += ac;
 	cmd->options[ac] = NULL;
 	return (cmd);
+}
+
+t_token	*ft_get_to_i_token(t_token *curr, int i)
+{
+	int	j;
+
+	j = 0;
+	while (curr && j < i)
+	{
+		curr = curr->next;
+		j++;
+	}
+	return (curr);
 }
 
 t_input	*ft_put_in_command(t_token *first)
@@ -84,9 +97,15 @@ t_input	*ft_put_in_command(t_token *first)
 	while (curr)
 	{
 		if (curr->type == WORD && i == 0)
-			return (cmd = ft_first_cmd(cmd, curr));
-		if (curr->type)
-		curr = curr->next;
+			return (ft_first_cmd(cmd, curr, &i));
+		//{
+		//	cmd->next = ft_new_t_input();
+		//	cmd = cmd->next;
+		//}
+		//curr = ft_get_to_i_token(curr, i);
+		//printf("\t i == %d\n", i);
+		//else if (ft_is_redirect(curr->type))
+		//curr = curr->next;
 	}
 	return (first_command);
 }

@@ -6,7 +6,7 @@
 #    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/02 20:19:10 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/02 20:21:57 by lverschu         ###   ########.fr        #
+#    Updated: 2026/04/08 13:03:54 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,9 +21,10 @@ CC = cc -Werror -Wextra -Wall -g3
 LIBS = -lreadline
 
 
+
+all :
+	$(CC) *.c $(LIBS) -o $(NAME)
+
 val : $(NAME)
-	@$(VAL) $(LEAKS) $(SUPP) ./$(NAME)
+	$(VAL) $(LEAKS) $(SUPP) ./$(NAME)
 
-
-$(NAME) :
-	@$(CC) *.c $(LIBS) -o $(NAME)

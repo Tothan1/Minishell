@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 20:37:47 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 13:53:47 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ typedef struct	s_input {
 	struct s_input	*next;
 	struct s_input	*prev;
 }	t_input;
+
+
 
 //struct des tokens
 typedef struct s_token{
@@ -72,7 +74,11 @@ int		ft_skip_to_next_quote(char *line);
 
 //uncategorized
 int		ft_len_finder(char *line);
+
+//CLEANER
+void	ft_free_t_input(t_input *cmd);
 int		ft_token_list_cleaner(t_token *first);
+
 
 //tokenizer
 t_token	*ft_put_token(char *line, int *line_where);
@@ -81,7 +87,7 @@ t_token	*ft_put_quotes(char *line, int *line_where);
 
 //command maker
 t_input	*ft_put_in_command(t_token *first);
-int	ft_is_type_redir(t_token *first);
+int		ft_is_type_redir(t_token *first);
 
 //LIBFT
 char	*ft_substr(char const *s, unsigned int start, size_t len);

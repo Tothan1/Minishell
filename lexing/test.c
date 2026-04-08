@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:02:00 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 20:41:44 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 13:38:22 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,20 @@ int	print_test(t_token *first)
 */
 int	print_test2(t_input *first)
 {
-	int i;
+	int 	i;
+	t_input *tmp;
 
-	while (first)
+	tmp = first;
+	while (tmp)
 	{
 		i = 0;
-		while (first->options[i])
+		while (tmp->options[i])
 		{
-			printf("%s\n", first->options[i]);
+			printf("%s\n", tmp->options[i]);
 			i++;
 		}
-		first = first->next;
+		tmp = tmp->next;
 	}
+	ft_free_t_input(first);
 	return (0);
 }

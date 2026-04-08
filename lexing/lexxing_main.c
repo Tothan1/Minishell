@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 20:41:17 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 13:19:32 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ int	main_lexxing(char *line)
 	if (ft_lexx_checker(first))
 		return (1);
 	command = ft_put_in_command(first);
+	ft_token_list_cleaner(first);
 	print_test2(command);
-	return (print_test2(command));
+	return (0);
 }
