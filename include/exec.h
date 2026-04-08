@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 14:13:10 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 16:36:30 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,11 @@ void	build_or_add_env(char **envp, t_env **env);
 
 /*EXEC*/
 void	error_command(char *msg_error, int nb_exit);
-void	redirection(t_input *input);
-void	redirection_in_child_process(t_input *input);
+void	redirection(t_input *input, t_env *env);
+void	redirection_in_child_process(t_input *input, t_env *env);
 void	exec_command(t_input *command, t_env *env);
-void	mainv1(t_input *command);
-void	mainv2(t_input *lexing);
+void	mainv1(t_input *command, t_env *env);
+void	mainv2(t_input *lexing, t_env *env);
 
 /*built_in_commands*/
 void	print_env(t_env *env);

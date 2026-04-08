@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
+#    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/08 14:07:55 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/08 17:25:12 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 VAL = valgrind
-LEAKS = -s --leak-check=full --show-leak-kinds=all
+LEAKS = -s --leak-check=full --show-leak-kinds=all --trace-children=yes
 SUPP = --suppressions=readline.supp
 INCLUDE = -I $(LIBFT_DIR)
 
@@ -29,14 +29,24 @@ CC = cc -Werror -Wextra -Wall -g3
 
 LIBS = -lreadline
 
-SRC = $(D_START)maintest.c\
-	$(D_START)exit.c\
+ 
+SRC =	$(D_START)exit.c\
 	$(D_EXEC)env.c\
 	$(D_EXEC)liste_utils.c\
 	$(D_EXEC)built_in_commands.c\
 	$(D_EXEC)error.c\
 	$(D_EXEC)process.c\
 	$(D_EXEC)command_in_env.c\
+	$(D_LEX)cleaner.c\
+	$(D_LEX)command_maker.c\
+	$(D_LEX)lexx_checker.c\
+	$(D_LEX)lexxing_main.c\
+	$(D_LEX)tokenizer.c\
+	$(D_LEX)utils_skip.c\
+	$(D_LEX)utils_token_maker.c\
+	$(D_LEX)utils_what_is.c\
+	$(D_LEX)utils.c\
+	$(D_START)main.c
 
 OBJS = $(SRC:.c=.o)
 
@@ -56,12 +66,12 @@ $(LIBFT):
 
 clean:
 	rm -f $(OBJS)
-	$(MAKE) -C $(LIBFT_DIR) clean
+	@$(MAKE) -C $(LIBFT_DIR) clean
 
 
 fclean: clean
 	rm -f $(NAME)
-	$(MAKE) -C $(LIBFT_DIR) fclean
+	@$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 	

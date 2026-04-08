@@ -6,12 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 13:19:32 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 17:03:17 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-#include "lexxing.h"
 
 t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 {
@@ -44,7 +43,7 @@ t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 //free tous les tokens ici en cas d erreur malloc a la ligne if (!tmp) 
 //gere toute les erreurs en vrai
 //erreur gerer sur le return (1);
-int	main_lexxing(char *line)
+int	main_lexxing(char *line, t_data *data)
 {
 	t_token	*first;
 	t_token	*prev;
@@ -61,6 +60,8 @@ int	main_lexxing(char *line)
 		return (1);
 	command = ft_put_in_command(first);
 	ft_token_list_cleaner(first);
-	print_test2(command);
+	data->first = command;
+	data->current = command;
+	mainv1(data->current, data->env);
 	return (0);
 }

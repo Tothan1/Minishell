@@ -3,43 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 14:13:59 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 17:22:21 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	redirection_in_child_process(t_input *input)
+void	redirection_in_child_process(t_input *input, t_env *env)
 {
 	if (ft_strncmp(input->options[0], "echo", ft_strlen(input->options[0])) == 0)
-		command_echo(input, input->options);
+		command_echo(input, &input->options[1]);
 	// else if (ft_strncmp(input->options[0], "exit", ft_strlen(input->options[0])) == 0)
 		// ft_exit(1, input->utils->line);
 	else if (ft_strncmp(input->options[0], "env", ft_strlen(input->options[0])) == 0)
-		print_env(input->utils->env);
+		print_env(env);
 	else if (ft_strncmp(input->options[0], "pwd", ft_strlen(input->options[0])) == 0)
 		command_pwd();
 	else
-		exec_command(input, input->utils->env);
+		exec_command(input, env);
 	printf("\n");
 	exit(0);
 }
 
-void	redirection(t_input *input)
+void	redirection(t_input *input, t_env *env)
 {
 	if (ft_strncmp(input->options[0], "cd", ft_strlen(input->options[0])) == 0)
 		command_cd(input->options [1]);
 	else if (ft_strncmp(input->options[0], "export", ft_strlen(input->options[0])) == 0)
-		build_or_add_env(&input->options[1], &input->utils->env);
+		build_or_add_env(&input->options[1], &env);
 	else if (ft_strncmp(input->options[0], "unset", ft_strlen(input->options[0])) == 0)
-		remove_env(&input->utils->env, &input->options[1]);
+		remove_env(&env, &input->options[1]);
 }
 
 
-void	child_process(t_input *command, int input, int output)
+void	child_process(t_input *command, t_env *env, int input, int output)
 {
 	char	*msg_error;
 
@@ -66,11 +66,11 @@ void	child_process(t_input *command, int input, int output)
 	// close(pipefd[fd.nb_dup2]);
 	close(input);
 	close(output);
-	redirection_in_child_process(command);
+	redirection_in_child_process(command, env);
 }
 
 
-void	mainv2(t_input *lexing)
+void	mainv2(t_input *lexing, t_env *env)
 {
 	int input;
 	int output;
@@ -83,7 +83,7 @@ void	mainv2(t_input *lexing)
 		output = open(lexing->output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	else
 		output = 0;
-	child_process(lexing, input, output);
+	child_process(lexing, env, input, output);
 
 	// lexing.output = open(lexing.output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	// if (pid[1] == 0)
@@ -97,13 +97,13 @@ void	mainv2(t_input *lexing)
 		// exit(WEXITSTATUS(status));
 }
 
-void	mainv1(t_input *command)
+
+void	mainv1(t_input *command, t_env *env)
 {
 	int i = 0;
 	int		status;
 	int len_command;
 	len_command = lstsize2(command);
-	// printf("len_command:%d\n", len_command);
 	pid_t	pid[len_command];
 	while (i < len_command)
 	{
@@ -112,14 +112,14 @@ void	mainv1(t_input *command)
 		if((ft_strncmp(command->options[0], "cd", ft_strlen(command->options[0])) == 0)
 		|| (ft_strncmp(command->options[0], "export", ft_strlen(command->options[0])) == 0)
 		|| (ft_strncmp(command->options[0], "unset", ft_strlen(command->options[0])) == 0))
-			redirection(command);
+			redirection(command, env);
 		else
 		{
 			pid[i] = fork();
 			if (pid[i] < 0)
 				error_command("Fork failed\n", 1);
 			if (pid[i] == 0)
-				mainv2(command);
+				mainv2(command, env);
 			waitpid(pid[i], &status, 0);
 		}
 		// if (ft_strncmp(command->options[0], "exit", ft_strlen(command->options[0])) == 0)

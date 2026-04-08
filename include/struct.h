@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 14:53:09 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 16:43:08 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 //input va verifier les input (notamment <<, >>, <, >, |)
 //output (voir ci-dessus)
 //next et prev pour acceder au output
+
 typedef struct	s_env {
 	int index;
 	char		*Title;
@@ -25,13 +26,6 @@ typedef struct	s_env {
 	struct s_env	*next;
 	struct s_env	*previous;
 }	t_env;
-
-typedef struct	s_utils {
-	int	new_line;
-	char *line;
-	t_env *env;
-}	t_utils;
-
 
 typedef enum e_redir{
 	WORD,
@@ -46,22 +40,21 @@ typedef enum e_redir{
 }	t_redir;
 
 typedef struct	s_input {
-	char			*type;
-	struct s_input	*next;
-	struct s_input	*prev;
-}	t_input;
-
-typedef struct	s_input {
 	char			**options;
-	char			 *input;
+	char			*input;
 	char			*output;
-	struct s_utils	*utils;
+	t_redir			type;
 	struct s_input	*next;
 	struct s_input	*prev;
 }	t_input;
 
-
-
+typedef struct	s_data{
+	t_input	*first;
+	t_input	*current;
+	t_env	*env;
+	int		new_line;
+	char	*line;
+}	t_data;
 
 #endif
 

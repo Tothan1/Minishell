@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   liste_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 14:13:06 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:20:39 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,15 +66,15 @@ void	lstadd_back(t_env **lst, t_env *new)
 int	lstsize2(t_input *lst)
 {
 	int		i;
-	t_input	*verif;
+	t_input	*tmp;
 
-	verif = lst;
+	tmp = lst;
 	i = 0;
-	if (!lst)
+	if (!tmp)
 		return (0);
-	while (lst != verif || i == 0)
+	while (tmp)
 	{
-		lst = lst->next;
+		tmp = tmp->next;
 		i++;
 	}
 	return (i);

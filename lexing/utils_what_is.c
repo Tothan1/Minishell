@@ -6,11 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 16:20:22 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 13:16:09 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:15:11 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexxing.h"
+#include "../include/minishell.h"
 
 int	ft_is_quotes(char c)
 {

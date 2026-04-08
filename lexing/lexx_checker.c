@@ -6,11 +6,10 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 18:09:57 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:14:57 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexxing.h"
 #include "../include/minishell.h"
 
 //verif si c est ni un word ni des quotes (single et double)

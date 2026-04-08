@@ -6,15 +6,21 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 14:28:01 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 16:39:08 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-#include "lexxing.h"
  
 //plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
 
+//typedef struct	s_input {
+//	char			**options;
+//	char			 *input;
+//	char			*output;
+//	struct s_input	*next;
+//	struct s_input	*prev;
+//}	t_input;
 static t_input *ft_new_t_input()
 {
 	t_input *cmd;

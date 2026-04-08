@@ -6,11 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 21:16:40 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 14:36:35 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:15:07 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexxing.h"
+#include "../include/minishell.h"
 
 //read tha name bru
 int	ft_skip_to_next_quote(char *line)
