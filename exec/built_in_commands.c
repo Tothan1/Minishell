@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/07 15:28:52 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/07 17:00:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,23 +20,6 @@ void	command_cd(char *path)
 	
 	// chdir(path);
 	}
-void	print_env(t_env *env)
-{
-	int len = 0;
-	int j;
-	len = lstsize(env);
-	j=0;
-	while (j < len)
-	{
-		printf("%s=%s\n", env->Title, env->content);
-		env = env->next;
-		// free(tempstack_a);
-		// free(tempstack_b);
-		j++;
-	}
-}
-
-
 
 void	command_echo(t_command *command, char **print)
 {

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 16:06:10 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 10:47:11 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,12 @@
 void	initialise_test(t_command *command, t_utils *utils, t_env *env)
 {
 	command->command = "unset";
-	command->options = (char **)malloc(sizeof(char *) * (3));
+	command->options = (char **)malloc(sizeof(char *) * (5));
 	command->options[0] = ft_strdup(command->command);
 	command->options[1] = ft_strdup("SHELL");
-	command->options[2] = NULL;
+	command->options[2] = ft_strdup("SESSION_MANAGER");
+	command->options[3] = ft_strdup("COLORTERM");
+	command->options[4] = NULL;
 	command->input = NULL;
 	command->output = NULL;
 	utils->env = env;
@@ -30,11 +32,11 @@ void	initialise_test(t_command *command, t_utils *utils, t_env *env)
 void	initialise_test2(t_command *command, t_utils *utils, t_env *env)
 {
 	command->command = "env";
-	command->options = (char **)malloc(sizeof(char *) * (2));
+	command->options = (char **)malloc(sizeof(char *) * (3));
 	command->options[0] = ft_strdup(command->command);
 	command->options[1] = NULL;
 	command->input = NULL;
-	command->output = NULL;
+	command->output = "prout";
 	utils->env = env;
 	command->utils = utils;
 	command->next = command;
@@ -59,6 +61,7 @@ int	main(int ac, char **av, char **envp)
 		// printf("test\n");
 		initialise_test(&command, &utils, env);
 		mainv1(&command);
+		env = utils.env;  // resynchronise la tête
 		ft_free_tab(command.options);
 	//	if (!main_lexxing(line))
 	//		return(0); //faire un truc ici
@@ -78,6 +81,7 @@ int	main(int ac, char **av, char **envp)
 		// printf("test\n");
 		initialise_test2(&command, &utils, env);
 		mainv1(&command);
+		env = utils.env;  // resynchronise la tête
 		ft_free_tab(command.options);
 	//	if (!main_lexxing(line))
 	//		return(0); //faire un truc ici

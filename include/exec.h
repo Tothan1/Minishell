@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/07 15:01:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/07 16:20:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,3 +40,4 @@ void	lstadd_back(t_env **lst, t_env *new);
 int	lstsize(t_env *lst);
 int	lstsize2(t_command *lst);
 t_env	*lstlast(t_env *lst);
+t_env	*lstfirst(t_env *lst);

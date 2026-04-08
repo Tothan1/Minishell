@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/03 18:05:52 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/07 17:28:32 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -72,17 +72,3 @@ PRINT :
 	@echo $(NAME) ✅
 
 .PHONY : all fclean clean re val good PRINT
-
-
-
-
-
-
-
-
-
-
-
-
-
-
