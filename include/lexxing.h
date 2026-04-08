@@ -6,15 +6,17 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 13:53:47 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 17:03:41 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef LEXXING_H
+/*#ifndef LEXXING_H
 # define LEXXING_H
 
 # include <string.h>
-
+# include "../include/minishell.h"
+*/
+/*
 typedef enum e_redir{
 	WORD,
 	PIPE,
@@ -24,9 +26,9 @@ typedef enum e_redir{
 	APPEND,
 	S_QUOTE,
 	D_QUOTE,
-}	t_redir;
+}	t_redir;*/
 
-//struct input
+/*struct input
 typedef struct	s_input {
 	char			**options;
 	char			*input;
@@ -34,7 +36,7 @@ typedef struct	s_input {
 	t_redir			type;
 	struct s_input	*next;
 	struct s_input	*prev;
-}	t_input;
+}	t_input;*/
 
 
 
@@ -47,7 +49,7 @@ typedef struct s_token{
 }	t_token;
 
 //MAIN FUNCTION
-int		main_lexxing(char *line);
+int		main_lexxing(char *line, t_data *data);
 
 //smaller function
 int		ft_is_redirect(char c);
@@ -99,4 +101,4 @@ char	*ft_strdup(const char *s);
 int		print_test(t_token *first);
 int		print_test2(t_input *first);
 
-#endif
+//#endif

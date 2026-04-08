@@ -6,12 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 13:28:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 13:59:20 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:14:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-#include "lexxing.h"
 
 /*
 struct input

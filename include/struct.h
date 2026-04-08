@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 14:38:33 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 17:30:48 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,14 @@ typedef struct	s_utils {
 }	t_utils;
 
 
+typedef struct	s_env {
+	int index;
+	char		*Title;
+	char		*content;
+	struct s_env	*next;
+	struct s_env	*previous;
+}	t_env;
+
 typedef enum e_redir{
 	WORD,
 	PIPE,
@@ -46,22 +54,21 @@ typedef enum e_redir{
 }	t_redir;
 
 typedef struct	s_input {
-	char			*type;
-	struct s_input	*next;
-	struct s_input	*prev;
-}	t_input;
-
-typedef struct	s_input {
 	char			**options;
-	char			 *input;
+	char			*input;
 	char			*output;
-	struct s_utils	*utils;
+	t_redir			type;
 	struct s_input	*next;
 	struct s_input	*prev;
 }	t_input;
 
-
-
+typedef struct	s_data{
+	t_input	*first;
+	t_input	*current;
+	t_env	*env;
+	int		new_line;
+	char	*line;
+}	t_data;
 
 #endif
 

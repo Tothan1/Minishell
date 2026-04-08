@@ -3,20 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/04 11:37:06 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 17:30:35 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include "exec.h"
-
-# include "struct.h" 
-# include "libft.h" 
 
 /*LIBRARIES*/
 # include <stdio.h>
@@ -29,6 +25,11 @@
 #include <sys/wait.h>
 #include <fcntl.h>
 #include <limits.h>
+
+# include "exec.h"
+# include "lexxing.h"
+# include "struct.h" 
+# include "libft.h" 
 /*FUNCTIONS*/
 
 //in exit.c

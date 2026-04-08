@@ -6,12 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/07 13:59:28 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:15:04 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-#include "lexxing.h"
 
 //line_where c est le i de quand on appelle la fonction, en gros c est la ou on
 //en est vraiment quoi :} dans la fonction qui appellen en somme

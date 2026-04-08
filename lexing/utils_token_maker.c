@@ -1,16 +1,15 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   token_maker.c                                      :+:      :+:    :+:   */
+/*   utils_token_maker.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 16:23:26 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/31 21:00:14 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:15:09 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lexxing.h"
 #include "../include/minishell.h"
 
 t_token	*ft_token_make_pipe(t_token *token)
