@@ -1,49 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   exec1.c                                            :+:      :+:    :+:   */
+/*   command_in_env.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/23 18:50:17 by lverschu         ###   ########.fr       */
+/*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
+/*   Updated: 2026/04/08 14:52:38 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-/*
-void	redirection(char **envp)
+void	exec_command(t_input *command, t_env *env)
 {
-	if()
-}
-*/
-
-void	exec_command(char *av, char **envp, char *msg_error)
-{
-	char	**path;
-	char	**argv;
-	char	*full_path;
-	int		nb_tab_path;
+	char *msg_error;
+	char **path;
+	char *full_path;
+	int nb_tab_path;
 
 	nb_tab_path = 0;
-	while (ft_strncmp(envp[nb_tab_path], "PATH=", 5))
-		nb_tab_path++;
-	path = ft_split(&envp[nb_tab_path][5], ':');
-	nb_tab_path = 0;
-	argv = ft_split(av, ' ');
-	if (access(argv[0], X_OK) == 0)
-		execve(argv[0], argv, envp);
+	while (ft_strncmp(env->Title, "PATH", 4) != 0)
+		env = env->next;
+	path = ft_split(env->content, ':');
+	if (access(command->options[0], X_OK) == 0)
+		execve(command->options[0], command->options, NULL);
 	while (path[nb_tab_path] != NULL)
 	{
-		full_path = ft_strjoin3(path[nb_tab_path], "/", argv[0]);
+		full_path = ft_strjoin3(path[nb_tab_path], "/", command->options[0]);
 		if (access(full_path, X_OK) == 0)
-			execve(full_path, argv, envp);
+			execve(full_path, command->options, NULL);
 		nb_tab_path++;
 		free(full_path);
 	}
-	msg_error = ft_strjoin(argv[0], ": command not found\n");
-	ft_free_tab(argv);
+
+	msg_error = ft_strjoin(command->options[0], ": command not found\n");
+	ft_free_tab(command->options);
 	ft_free_tab(path);
-	error(msg_error, 127);
+	error_command(msg_error, 127);
 }

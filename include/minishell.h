@@ -6,17 +6,19 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 14:55:36 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/04 11:37:06 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-/*LIBRARIES*/
+# include "exec.h"
 
 # include "struct.h" 
+# include "libft.h" 
 
+/*LIBRARIES*/
 # include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
@@ -24,7 +26,9 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <sys/types.h>
-
+#include <sys/wait.h>
+#include <fcntl.h>
+#include <limits.h>
 /*FUNCTIONS*/
 
 //in exit.c
