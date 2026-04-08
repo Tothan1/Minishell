@@ -1,35 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/03/23 15:23:35 by tle-rhun         ###   ########.fr       */
+/*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
+/*   Updated: 2026/04/07 12:20:23 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-
-int	main(int ac, char **envp)
+void	error_command(char *msg_error, int nb_exit)
 {
-	char				*line;
+	char	*final_msg_error;
 
-	(void)ac;
-	(void)envp;
-	while(1)
-	{
-		line = readline("\x1b[32mMinishell>\x1b[0m");
-		if (!line)
-			ft_exit(1, line);
-	//	if (!main_lexxing(line))
-	//		return(0); //faire un truc ici
-		add_history(line);
-		free(line);
-		rl_on_new_line();
-	}
-
-	return (1);
+	final_msg_error = ft_strjoin("bash: ", msg_error);
+	ft_putstr_fd(final_msg_error, 2);
+	ft_putstr_fd("\n", 2);
+	// if (nb_exit != 1)
+		free(msg_error);
+	free(final_msg_error);
+	exit(nb_exit);
 }
