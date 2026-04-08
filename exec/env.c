@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 10:45:47 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 11:38:45 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,15 +23,18 @@ void	build_or_add_env(char **to_add, t_env **env)
 	index = 0;
 	if (lstlast(*env) != NULL)
 		index = lstlast(*env)->index;
-	while (to_add[j] != NULL && ft_strchr(to_add[j], '=') != NULL)
+	while (to_add[j] != NULL)
 	{
 		i = 0;
-		while (to_add[j][i] != '=')
-			i++;
-		title = ft_substr(to_add[j], 0, i);
-		index++;
-		lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]), index));
-		// free(title);
+		if(ft_strchr(to_add[j], '=') != NULL)
+		{
+			while (to_add[j][i] != '=')
+				i++;
+			title = ft_substr(to_add[j], 0, i);
+			index++;
+			lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]), index));
+			// free(title);
+		}
 		j++;
 	}
 }
@@ -76,7 +79,7 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		printf("%s=%s\n", current->Title, current->content);
+		printf("%d %s=%s\n",current->index, current->Title, current->content);
 		current = current->next;
 		// free(tempstack_a);
 		// free(tempstack_b);

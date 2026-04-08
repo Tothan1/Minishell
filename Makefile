@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/07 17:28:32 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/08 14:07:55 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,7 @@ CC = cc -Werror -Wextra -Wall -g3
 
 LIBS = -lreadline
 
-SRC = $(D_START)main.c\
+SRC = $(D_START)maintest.c\
 	$(D_START)exit.c\
 	$(D_EXEC)env.c\
 	$(D_EXEC)liste_utils.c\
