@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexxing_main.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 17:03:17 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:02:15 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,6 @@ int	main_lexxing(char *line, t_data *data)
 	ft_token_list_cleaner(first);
 	data->first = command;
 	data->current = command;
-	mainv1(data->current, data->env);
+	mainv1(data);
 	return (0);
 }

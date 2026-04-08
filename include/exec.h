@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 16:36:30 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:12:27 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,16 @@ void	build_or_add_env(char **envp, t_env **env);
 
 /*EXEC*/
 void	error_command(char *msg_error, int nb_exit);
-void	redirection(t_input *input, t_env *env);
-void	redirection_in_child_process(t_input *input, t_env *env);
+void	redirection(t_data *data);
+void	redirection_in_child_process(t_data *data);
 void	exec_command(t_input *command, t_env *env);
-void	mainv1(t_input *command, t_env *env);
-void	mainv2(t_input *lexing, t_env *env);
+void	mainv2(t_data *data);
+void	mainv1(t_data *data);
 
 /*built_in_commands*/
 void	print_env(t_env *env);
 void	add_env(t_env *env, char **options);
-void	command_echo(t_input *command, char **print);
+void	command_echo(t_input *input, char **print, t_data *data);
 void	command_cd(char *path);
 void	remove_env(t_env **env, char **to_remove);
 void command_pwd(void);

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/04 11:41:13 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:37:38 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,17 @@
 
 //ft_exit(int status), status est le code d'erreur
 //cette fonction clear l'history, ecrit exit, quitte le minishell, free line.
-void ft_exit (int status, char *line)
+void ft_exit (int status, char *line, t_env	*env)
 {
+	t_env *tmp;
+	while (env != NULL)
+	{
+		tmp = env;
+		free(env->Title);
+		free(env->content);
+		env = env->next;
+		free(tmp);
+	}
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);

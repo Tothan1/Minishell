@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   built_in_commands.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 17:22:47 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:09:41 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,13 @@ void	command_cd(char *path)
 	// chdir(path);
 	}
 
-void	command_echo(t_input *input, char **print)
+void	command_echo(t_input *input, char **print, t_data *data)
 {
 	int	j;
-	t_input	*nul;
 	
 	j = 0;
-	nul = input;
-	input = nul;
-	//if (ft_strncmp(input->options [0], "-n", 2) == 0)
-	//	input->utils->new_line = 0;
+	if (ft_strncmp(input->options [0], "-n", 2) == 0)
+		data->new_line = 0;
 
 	while (print[j] != NULL)
 	{

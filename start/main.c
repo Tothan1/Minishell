@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 17:07:04 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:30:05 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ int main(int ac, char **av, char **envp)
 	data.current = NULL;
 	while(1)
 	{
-		line = readline(">");
+		line = readline("Minishell>");
 		if (line == NULL || ft_strncmp(line, "exit", 4) == 0 )
-			ft_exit(1, line);
+			ft_exit(1, line, env);
 		add_history(line);
 		main_lexxing(line, &data);
 		ft_free_t_input(data.first);

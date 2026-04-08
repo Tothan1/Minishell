@@ -3,43 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 17:22:21 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:24:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	redirection_in_child_process(t_input *input, t_env *env)
+void	redirection_in_child_process(t_data *data)
 {
-	if (ft_strncmp(input->options[0], "echo", ft_strlen(input->options[0])) == 0)
-		command_echo(input, &input->options[1]);
-	// else if (ft_strncmp(input->options[0], "exit", ft_strlen(input->options[0])) == 0)
-		// ft_exit(1, input->utils->line);
-	else if (ft_strncmp(input->options[0], "env", ft_strlen(input->options[0])) == 0)
-		print_env(env);
-	else if (ft_strncmp(input->options[0], "pwd", ft_strlen(input->options[0])) == 0)
+	if (ft_strncmp(data->current->options[0], "echo", ft_strlen(data->current->options[0])) == 0)
+		command_echo(data->current, &data->current->options[1], data);
+	// else if (ft_strncmp(data->current->options[0], "exit", ft_strlen(data->current->options[0])) == 0)
+		// ft_exit(1, data->utils->line);
+	else if (ft_strncmp(data->current->options[0], "env", ft_strlen(data->current->options[0])) == 0)
+		print_env(data->env);
+	else if (ft_strncmp(data->current->options[0], "pwd", ft_strlen(data->current->options[0])) == 0)
 		command_pwd();
 	else
-		exec_command(input, env);
+		exec_command(data->current, data->env);
 	printf("\n");
 	exit(0);
 }
 
-void	redirection(t_input *input, t_env *env)
+void	redirection(t_data *data)
 {
-	if (ft_strncmp(input->options[0], "cd", ft_strlen(input->options[0])) == 0)
-		command_cd(input->options [1]);
-	else if (ft_strncmp(input->options[0], "export", ft_strlen(input->options[0])) == 0)
-		build_or_add_env(&input->options[1], &env);
-	else if (ft_strncmp(input->options[0], "unset", ft_strlen(input->options[0])) == 0)
-		remove_env(&env, &input->options[1]);
+	if (ft_strncmp(data->current->options[0], "cd", ft_strlen(data->current->options[0])) == 0)
+		command_cd(data->current->options [1]);
+	else if (ft_strncmp(data->current->options[0], "export", ft_strlen(data->current->options[0])) == 0)
+		build_or_add_env(&data->current->options[1], &data->env);
+	else if (ft_strncmp(data->current->options[0], "unset", ft_strlen(data->current->options[0])) == 0)
+		remove_env(&data->env, &data->current->options[1]);
 }
 
 
-void	child_process(t_input *command, t_env *env, int input, int output)
+void	child_process(t_data *data, int input, int output)
 {
 	char	*msg_error;
 
@@ -48,9 +48,9 @@ void	child_process(t_input *command, t_env *env, int input, int output)
 	if (input == -1 || output == -1)
 	{
 		if (input == -1)
-			msg_error = ft_strjoin("Minishell: ", command->input);
+			msg_error = ft_strjoin("Minishell: ", data->first->input);
 		else
-			msg_error = ft_strjoin("Minishell: ", command->output);
+			msg_error = ft_strjoin("Minishell: ", data->first->output);
 		perror(msg_error);
 		free(msg_error);
 		if (input == -1)
@@ -66,28 +66,28 @@ void	child_process(t_input *command, t_env *env, int input, int output)
 	// close(pipefd[fd.nb_dup2]);
 	close(input);
 	close(output);
-	redirection_in_child_process(command, env);
+	redirection_in_child_process(data);
 }
 
 
-void	mainv2(t_input *lexing, t_env *env)
+void	mainv2(t_data *data)
 {
 	int input;
 	int output;
 	
-	if(lexing->input!=NULL)
-		input = open(lexing->input, O_RDONLY);
+	if(data->first->input!=NULL)
+		input = open(data->first->input, O_RDONLY);
 	else
 		input = 0;
-	if(lexing->output!=NULL)
-		output = open(lexing->output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+	if(data->first->output!=NULL)
+		output = open(data->first->output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	else
 		output = 0;
-	child_process(lexing, env, input, output);
+	child_process(data, input, output);
 
 	// lexing.output = open(lexing.output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	// if (pid[1] == 0)
-	// 	child_process(outfile, pipefd, av, envp);
+	// 	child_process(outfile, pipefd, av, data->envp);
 	// close(pipefd[0]);
 	// close(pipefd[1]);
 	// waitpid(pid[0], NULL, 0);
@@ -98,35 +98,35 @@ void	mainv2(t_input *lexing, t_env *env)
 }
 
 
-void	mainv1(t_input *command, t_env *env)
+void	mainv1(t_data *data)
 {
 	int i = 0;
 	int		status;
 	int len_command;
-	len_command = lstsize2(command);
+	len_command = lstsize2(data->first);
 	pid_t	pid[len_command];
 	while (i < len_command)
 	{
 		if(i > 0)
 			waitpid(pid[i - 1], &status, 0);
-		if((ft_strncmp(command->options[0], "cd", ft_strlen(command->options[0])) == 0)
-		|| (ft_strncmp(command->options[0], "export", ft_strlen(command->options[0])) == 0)
-		|| (ft_strncmp(command->options[0], "unset", ft_strlen(command->options[0])) == 0))
-			redirection(command, env);
+		if((ft_strncmp(data->first->options[0], "cd", ft_strlen(data->first->options[0])) == 0)
+		|| (ft_strncmp(data->first->options[0], "export", ft_strlen(data->first->options[0])) == 0)
+		|| (ft_strncmp(data->first->options[0], "unset", ft_strlen(data->first->options[0])) == 0))
+			redirection(data);
 		else
 		{
 			pid[i] = fork();
 			if (pid[i] < 0)
 				error_command("Fork failed\n", 1);
 			if (pid[i] == 0)
-				mainv2(command, env);
+				mainv2(data);
 			waitpid(pid[i], &status, 0);
 		}
-		// if (ft_strncmp(command->options[0], "exit", ft_strlen(command->options[0])) == 0)
+		// if (ft_strncmp(data->first->current->options[0], "exit", ft_strlen(data->first->current->options[0])) == 0)
 			// exit(0);
 		// if (WIFEXITED(status))
 			// exit(WEXITSTATUS(status));
-		command = command->next;
+		data->first = data->first->next;
 		i++;
 	}
 }
