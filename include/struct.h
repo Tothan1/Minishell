@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 10:57:25 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 14:13:13 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +39,14 @@ typedef struct	s_input {
 	struct s_input	*prev;
 }	t_input;
 
-typedef struct	s_command {
-	char			*command;
+typedef struct	s_input {
 	char			**options;
 	char			 *input;
 	char			*output;
 	struct s_utils	*utils;
-	struct s_command	*next;
-	struct s_command	*prev;
-}	t_command;
+	struct s_input	*next;
+	struct s_input	*prev;
+}	t_input;
 
 
 

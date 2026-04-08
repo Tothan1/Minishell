@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/07 17:00:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 14:14:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,14 @@ void	command_cd(char *path)
 	// chdir(path);
 	}
 
-void	command_echo(t_command *command, char **print)
+void	command_echo(t_input *input, char **print)
 {
 	int	j;
 
 	j = 0;
 
-	if (ft_strncmp(command->options [0], "-n", 2) == 0)
-		command->utils->new_line = 0;
+	if (ft_strncmp(input->options [0], "-n", 2) == 0)
+		input->utils->new_line = 0;
 
 	while (print[j] != NULL)
 	{
@@ -43,7 +43,7 @@ void command_pwd(void)
 	getcwd(cwd, sizeof(cwd));
 	printf("%s", cwd);
 }
-/* void	command_echo(t_command command)
+/* void	command_echo(t_input command)
 {
 	int	i;
 	int	j;
