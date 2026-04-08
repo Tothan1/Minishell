@@ -3,24 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   exec1.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/23 16:49:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/03/23 18:50:17 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+/*
 void	redirection(char **envp)
 {
 	if()
 }
+*/
+
 void	exec_command(char *av, char **envp, char *msg_error)
 {
 	char	**path;
 	char	**argv;
 	char	*full_path;
-	int	nb_tab_path;
+	int		nb_tab_path;
 
 	nb_tab_path = 0;
 	while (ft_strncmp(envp[nb_tab_path], "PATH=", 5))

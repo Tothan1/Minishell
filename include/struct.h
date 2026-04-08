@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/23 17:27:15 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/07 18:23:01 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,24 @@
 //output (voir ci-dessus)
 //next et prev pour acceder au output
 
+typedef enum e_redir{
+	WORD,
+	PIPE,
+	REDIR_IN,
+	REDIR_OUT,
+	HEREDOC,
+	APPEND,
+	S_QUOTE,
+	D_QUOTE,
+	NONE
+}	t_redir;
+
 typedef struct	s_input {
 	char			*command;
 	char			**options;
-	int			input;
-	int			output;
+	char			*input;
+	char			*output;
+	t_redir			type;
 	struct s_input	*next;
 	struct s_input	*prev;
 }	t_input;
