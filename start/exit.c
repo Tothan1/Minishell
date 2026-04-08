@@ -6,14 +6,14 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 18:37:38 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:41:14 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 //ft_exit(int status), status est le code d'erreur
-//cette fonction clear l'history, ecrit exit, quitte le minishell, free line.
+//cette fonction clear l'history, ecrit exit, quitte le minishell, free line et free la liste chaînée de l'env.
 void ft_exit (int status, char *line, t_env	*env)
 {
 	t_env *tmp;

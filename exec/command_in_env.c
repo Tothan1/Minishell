@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command_in_env.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 14:52:38 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:44:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	exec_command(t_input *command, t_env *env)
 		free(full_path);
 	}
 
-	msg_error = ft_strjoin(command->options[0], ": command not found\n");
+	msg_error = ft_strjoin(command->options[0], ": command not found");
 	ft_free_tab(command->options);
 	ft_free_tab(path);
 	error_command(msg_error, 127);

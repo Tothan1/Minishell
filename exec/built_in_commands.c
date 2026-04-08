@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 18:09:41 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 19:26:38 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ void	command_cd(char *path)
 void	command_echo(t_input *input, char **print, t_data *data)
 {
 	int	j;
+	int	i;
 	
 	j = 0;
 	if (ft_strncmp(input->options [0], "-n", 2) == 0)
@@ -31,11 +32,18 @@ void	command_echo(t_input *input, char **print, t_data *data)
 
 	while (print[j] != NULL)
 	{
-		ft_putstr_fd(print[j], 1);
+		i = 0;
+		while (print[j][i])
+		{
+			if(print[j][i] == '$')
+				i += expender(data->env, &print[j][i+1]) + 1;
+			ft_putchar_fd(print[j][i], 1);
+			i++;
+		}
+		ft_putchar_fd(' ', 1);
 		j++;
-		if (!print[j])
-			break;
-		ft_putstr_fd(" ", 1);
+		// if (!print[j])
+			// break;
 	}
 }
 
@@ -45,23 +53,3 @@ void command_pwd(void)
 	getcwd(cwd, sizeof(cwd));
 	printf("%s", cwd);
 }
-/* void	command_echo(t_input command)
-{
-	int	i;
-	int	j;
-
-	j = 0;
-	if (command.options [0] == "-n")
-		command->utils.new_line = 0;
-
-	while (command.options[j] != NULL)
-	{
-		i = 0;
-		while (command.options[j][i])
-		{
-			write(command.output, &command.options[j][i],1);
-			i++;
-		}
-		j++;
-	}
-} */

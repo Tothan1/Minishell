@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 18:12:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 19:11:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	error_command(char *msg_error, int nb_exit);
 void	redirection(t_data *data);
 void	redirection_in_child_process(t_data *data);
 void	exec_command(t_input *command, t_env *env);
-void	mainv2(t_data *data);
+void	child_process(t_data *data);
 void	mainv1(t_data *data);
 
 /*built_in_commands*/
@@ -32,6 +32,8 @@ void	command_echo(t_input *input, char **print, t_data *data);
 void	command_cd(char *path);
 void	remove_env(t_env **env, char **to_remove);
 void command_pwd(void);
+int	expender(t_env *env, char *to_check);
+
 
 /*LISTE UTILS*/
 t_env	*lstnew(char *title, char * content, int index);

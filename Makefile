@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
+#    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/08 17:25:12 by lverschu         ###   ########.fr        #
+#    Updated: 2026/04/08 19:05:19 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,6 +33,7 @@ LIBS = -lreadline
 SRC =	$(D_START)exit.c\
 	$(D_EXEC)env.c\
 	$(D_EXEC)liste_utils.c\
+	$(D_EXEC)expender.c\
 	$(D_EXEC)built_in_commands.c\
 	$(D_EXEC)error.c\
 	$(D_EXEC)process.c\

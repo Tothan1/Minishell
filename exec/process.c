@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 18:24:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/08 18:52:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,11 @@ void	redirection(t_data *data)
 }
 
 
-void	child_process(t_data *data, int input, int output)
+void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
 
 	msg_error = NULL;
-	
 	if (input == -1 || output == -1)
 	{
 		if (input == -1)
@@ -70,7 +69,7 @@ void	child_process(t_data *data, int input, int output)
 }
 
 
-void	mainv2(t_data *data)
+void	child_process(t_data *data)
 {
 	int input;
 	int output;
@@ -83,7 +82,7 @@ void	mainv2(t_data *data)
 		output = open(data->first->output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	else
 		output = 0;
-	child_process(data, input, output);
+	manage_input_and_output(data, input, output);
 
 	// lexing.output = open(lexing.output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	// if (pid[1] == 0)
@@ -119,7 +118,7 @@ void	mainv1(t_data *data)
 			if (pid[i] < 0)
 				error_command("Fork failed\n", 1);
 			if (pid[i] == 0)
-				mainv2(data);
+				child_process(data);
 			waitpid(pid[i], &status, 0);
 		}
 		// if (ft_strncmp(data->first->current->options[0], "exit", ft_strlen(data->first->current->options[0])) == 0)
