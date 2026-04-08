@@ -1,0 +1,115 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   env.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
+/*   Updated: 2026/04/08 11:38:45 by tle-rhun         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../include/minishell.h"
+
+void	build_or_add_env(char **to_add, t_env **env)
+{
+	int		j;
+	int		i;
+	int		index;
+	char	*title;
+
+	j = 0;
+	index = 0;
+	if (lstlast(*env) != NULL)
+		index = lstlast(*env)->index;
+	while (to_add[j] != NULL)
+	{
+		i = 0;
+		if(ft_strchr(to_add[j], '=') != NULL)
+		{
+			while (to_add[j][i] != '=')
+				i++;
+			title = ft_substr(to_add[j], 0, i);
+			index++;
+			lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]), index));
+			// free(title);
+		}
+		j++;
+	}
+}
+
+void	remove_env(t_env **env, char **to_remove)
+{
+	int		j;
+	t_env	*tmp;
+	t_env	*current;
+
+	j = 0;
+	while (to_remove[j] != NULL)
+	{
+		current = (*env);
+		while (current != NULL && ft_strncmp(to_remove[j], current->Title,
+				ft_strlen(to_remove[j])) != 0)
+			current = current->next;
+		if (current != NULL && ft_strncmp(to_remove[j], current->Title,
+				ft_strlen(to_remove[j])) == 0)
+		{
+			tmp = current;
+			if(current->previous != NULL)
+				current->previous->next = current->next;
+			if(current->next != NULL)
+				current->next->previous = current->previous;
+			if(current == (*env))
+				(*env) = (*env)->next;
+			free(tmp);
+		}
+		j++;
+	}
+}
+
+void	print_env(t_env *env)
+{
+	int len;
+	int j;
+	t_env	*current;
+
+	len = lstsize(env);
+	j=0;
+	current = env;
+	while (j < len)
+	{
+		printf("%d %s=%s\n",current->index, current->Title, current->content);
+		current = current->next;
+		// free(tempstack_a);
+		// free(tempstack_b);
+		j++;
+	}
+}
+
+/* t_liste	**recover_arg_in_linked_list(char **av, int ac, t_liste **stack_a,
+		t_liste **stack_b)
+{
+	int		a;
+	char	*join;
+	char	**split;
+
+	*stack_a = NULL;
+	*stack_b = NULL;
+	join = ft_super_strjoin(ac - 1, &av[1], " ");
+	split = ft_split(join, ' ');
+	free(join);
+	a = 0;
+	while (split[a] != NULL)
+	{
+		lstadd_back(stack_a, lstnew(safe_atoi(split, a, *stack_a), -1));
+		a++;
+	}
+	free_all(split);
+	if (a < 2)
+	{
+		free_liste(*stack_a);
+		exit(EXIT_FAILURE);
+	}
+	return (stack_a);
+} */

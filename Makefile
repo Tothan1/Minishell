@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/03/23 16:46:56 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/08 14:07:55 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,15 +22,21 @@ INCLUDE = -I $(LIBFT_DIR)
 
 D_START = ./start/
 D_LEX =  ./lexing/
-
+D_EXEC = ./exec/
 D_OBJ = ./object/
 
 CC = cc -Werror -Wextra -Wall -g3
 
 LIBS = -lreadline
 
-SRC = $(D_START)main.c\
+SRC = $(D_START)maintest.c\
 	$(D_START)exit.c\
+	$(D_EXEC)env.c\
+	$(D_EXEC)liste_utils.c\
+	$(D_EXEC)built_in_commands.c\
+	$(D_EXEC)error.c\
+	$(D_EXEC)process.c\
+	$(D_EXEC)command_in_env.c\
 
 OBJS = $(SRC:.c=.o)
 
@@ -66,17 +72,3 @@ PRINT :
 	@echo $(NAME) ✅
 
 .PHONY : all fclean clean re val good PRINT
-
-
-
-
-
-
-
-
-
-
-
-
-
-
