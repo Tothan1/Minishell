@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 18:52:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/09 12:34:46 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,19 +69,27 @@ void	manage_input_and_output(t_data *data, int input, int output)
 }
 
 
-void	child_process(t_data *data)
+void	child_process(t_data *data, int nb_command, int len_command)
 {
 	int input;
 	int output;
-	
+	int		pipefd[2];
+
+	if (pipe(pipefd) == -1)
+		error_command("Pipe failed\n", 1);
+
 	if(data->first->input!=NULL)
 		input = open(data->first->input, O_RDONLY);
-	else
+	else if(nb_command == 0)
 		input = 0;
+	else
+		input = pipefd[0];
 	if(data->first->output!=NULL)
 		output = open(data->first->output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
-	else
+	else if(nb_command == len_command)
 		output = 0;
+	else
+		output = pipefd[1];
 	manage_input_and_output(data, input, output);
 
 	// lexing.output = open(lexing.output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
@@ -104,10 +112,11 @@ void	mainv1(t_data *data)
 	int len_command;
 	len_command = lstsize2(data->first);
 	pid_t	pid[len_command];
+	printf("len_command:%d\n", len_command);
 	while (i < len_command)
 	{
-		if(i > 0)
-			waitpid(pid[i - 1], &status, 0);
+		// if(i > 0)
+			// waitpid(pid[i - 1], &status, 0);
 		if((ft_strncmp(data->first->options[0], "cd", ft_strlen(data->first->options[0])) == 0)
 		|| (ft_strncmp(data->first->options[0], "export", ft_strlen(data->first->options[0])) == 0)
 		|| (ft_strncmp(data->first->options[0], "unset", ft_strlen(data->first->options[0])) == 0))
@@ -118,7 +127,7 @@ void	mainv1(t_data *data)
 			if (pid[i] < 0)
 				error_command("Fork failed\n", 1);
 			if (pid[i] == 0)
-				child_process(data);
+				child_process(data, i + 1, len_command);
 			waitpid(pid[i], &status, 0);
 		}
 		// if (ft_strncmp(data->first->current->options[0], "exit", ft_strlen(data->first->current->options[0])) == 0)
