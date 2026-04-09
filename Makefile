@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/08 19:05:19 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/09 15:21:50 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 VAL = valgrind
 LEAKS = -s --leak-check=full --show-leak-kinds=all --trace-children=yes
-SUPP = --suppressions=readline.supp
+SUPP = --suppressions=$(PWD)/readline.supp
 INCLUDE = -I $(LIBFT_DIR)
 
 D_START = ./start/

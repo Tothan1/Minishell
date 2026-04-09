@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 18:41:14 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/09 18:14:18 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 void ft_exit (int status, char *line, t_env	*env)
 {
 	t_env *tmp;
+	while (env->previous != NULL)
+		env = env->previous;
 	while (env != NULL)
 	{
 		tmp = env;

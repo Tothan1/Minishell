@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   liste_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 15:20:39 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/09 17:54:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,8 @@ int	lstsize(t_env *lst)
 	int	i;
 
 	i = 0;
+	while (lst->previous != NULL)
+		lst = lst->previous;
 	while (lst != NULL)
 	{
 		i++;
