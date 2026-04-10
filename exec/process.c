@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/10 14:41:34 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/10 16:52:31 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ void	mainv1(t_data *data)
 	int pipefd[2];
 
 	if (pipe(pipefd) == -1)
-		error_command("Pipe failed\n", 1);
+		error_command(NULL, "Pipe failed\n", 1);
 	len_command = lstsize2(data->first);
 	pid_t pid[len_command];
 	printf("len_command:%d\n", len_command);
@@ -127,7 +127,7 @@ void	mainv1(t_data *data)
 		{
 			pid[i] = fork();
 			if (pid[i] < 0)
-				error_command("Fork failed\n", 1);
+				error_command(NULL, "Fork failed\n", 1);
 
 			if (pid[i] == 0)
 				child_process(data, pipefd, i + 1, len_command);

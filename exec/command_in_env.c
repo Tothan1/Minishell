@@ -6,20 +6,11 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/10 14:38:32 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/10 16:47:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-void	error_exec(t_input *command, char *msg_error, int status)
-{
-	char	*global_msg_error;
-
-	global_msg_error = ft_strjoin(command->options[0], msg_error);
-	ft_free_tab(command->options);
-	error_command(global_msg_error, status);
-}
 
 void	exec_command(t_input *command, t_env *env)
 {

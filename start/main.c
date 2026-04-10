@@ -6,13 +6,14 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/09 15:08:29 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/10 15:44:21 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
- //FINIR CE MAIN
-int main(int ac, char **av, char **envp)
+
+// FINIR CE MAIN
+int	main(int ac, char **av, char **envp)
 {
 	t_env	*env;
 	t_data	data;
@@ -25,10 +26,10 @@ int main(int ac, char **av, char **envp)
 	data.env = env;
 	data.first = NULL;
 	data.current = NULL;
-	while(1)
+	while (1)
 	{
 		line = readline("Minishell>");
-		if (line == NULL || ft_strncmp(line, "exit", 4) == 0 )
+		if (line == NULL || ft_strncmp(line, "exit", 4) == 0)
 			ft_exit(1, line, env);
 		add_history(line);
 		main_lexxing(line, &data);
@@ -38,10 +39,6 @@ int main(int ac, char **av, char **envp)
 	}
 	return (0);
 }
-
-
-
-
 
 /*
 int	main(int ac, char **av, char **envp)
