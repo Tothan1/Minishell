@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 16:00:37 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 16:50:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	build_or_add_env(char **to_add, t_env **env)
 		{
 			if (ft_isalpha(to_add[j][0]) == 0 && to_add[j][0] != '_')
 			{
-				msg_error("cd: ", "not a valid identifier\n");
+				msg_error("export", "not a valid identifier\n");
 				break ;
 			}
 			while (to_add[j][i] != '=')

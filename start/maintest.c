@@ -6,12 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/11 15:41:55 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 17:06:47 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+/*
 t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
@@ -94,6 +95,11 @@ int	main(int ac, char **av, char **envp)
 	t_env	*env;
 	char	*line;
 	int		i;
+	t_data	data;
+	t_env	*env;
+	char	*line;
+	int		i;
+	t_data	data;
 
 	i = 0;
 	(void)ac;
@@ -120,8 +126,32 @@ int	main(int ac, char **av, char **envp)
 		i++;
 	}
 	return (1);
-}
+} */
+// main pour tester le HEREDOC
 
+
+
+int	main(int ac, char **av, char **envp)
+{
+	t_data data;
+
+	(void)ac;
+	(void)av;
+	(void)envp;
+	while (1)
+	{
+		main_here_doc(&data, "EOF");
+		// data.current = initialise_test(data.current, &data, env);
+		// data.current = initialise_test2(data.current, &data, env);
+		// data.current = initialise_test3(data.current, &data, env);
+		// data.current = initialise_test4(data.current, &data, env);
+		// mainv1(&data);
+		// ft_free_t_input(data.current);
+		// if(utils.new_line == 1)
+		// rl_on_new_line();
+	}
+	return (1);
+}
 /*
 	test de fonction de l'env avec BUILD_ADD_OR_ENV ET REMOVE_ENV
 int	main(int ac, char **av, char **envp)
