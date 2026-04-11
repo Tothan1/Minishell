@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/11 11:15:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 14:19:43 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,16 @@ t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 	newlst = malloc(sizeof(t_input));
 	// if (!newlst)
 	// return (NULL);
-	newlst->options = (char **)malloc(sizeof(char *) * (5));
+	newlst->options = (char **)malloc(sizeof(char *) * (3));
 	newlst->options[0] = ft_strdup("ls");
-	newlst->options[1] = NULL;
-	newlst->options[1] = ft_strdup("SHELL");
-	newlst->options[2] = ft_strdup("SESSION_MANAGER");
-	newlst->options[3] = ft_strdup("COLORTERM");
-	newlst->options[4] = NULL;
+	newlst->options[1] = "-a";
+	newlst->options[2] = NULL;
 	newlst->input = NULL;
 	newlst->output = NULL;
 	data->env = env;
 	newlst->next = NULL;
 	newlst->prev = NULL;
-	lstadd_back2(&command, newlst);
+	lstadd_back_for_t_input(&command, newlst);
 	return (command);
 }
 t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
@@ -49,7 +46,26 @@ t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
 	data->env = env;
 	newlst->prev = NULL;
 	newlst->next = NULL;
-	lstadd_back2(&command, newlst);
+	lstadd_back_for_t_input(&command, newlst);
+	return (command);
+}
+t_input	*initialise_test3(t_input *command, t_data *data, t_env *env)
+{
+	t_input	*newlst;
+
+	newlst = malloc(sizeof(t_input));
+	// if (!newlst)
+	// return (NULL);
+	newlst->options = (char **)malloc(sizeof(char *) * (3));
+	newlst->options[0] = ft_strdup("wc");
+	newlst->options[1] = "-w";
+	newlst->options[2] = NULL;
+	newlst->input = NULL;
+	newlst->output = NULL;
+	data->env = env;
+	newlst->next = NULL;
+	newlst->prev = NULL;
+	lstadd_back_for_t_input(&command, newlst);
 	return (command);
 }
 
@@ -64,7 +80,7 @@ int	main(int ac, char **av, char **envp)
 	(void)ac;
 	(void)av;
 	env = NULL;
-	data.first = NULL;
+	data.current = NULL;
 	build_or_add_env(envp, &env);
 	while (i < 1)
 	{
@@ -72,11 +88,13 @@ int	main(int ac, char **av, char **envp)
 		if (line == NULL || ft_strncmp(line, "exit", 4) == 0)
 			ft_exit(1, line, env);
 		add_history(line);
-		data.first = initialise_test(data.first, &data, env);
-		data.first = initialise_test2(data.first, &data, env);
+		data.current = initialise_test(data.current, &data, env);
+		data.current = initialise_test2(data.current, &data, env);
+		data.current = initialise_test3(data.current, &data, env);
 		mainv1(&data);
 		env = data.env;
 		free(line);
+		ft_free_t_input(data.current);
 		// if(utils.new_line == 1)
 		rl_on_new_line();
 		i++;

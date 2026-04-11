@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 11:13:37 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 12:42:18 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ t_input	*lstlast2(t_input *lst)
 	return (lst);
 }
 
-void	lstadd_back2(t_input **lst, t_input *new)
+void	lstadd_back_for_t_input(t_input **lst, t_input *new)
 {
 	t_input	*last;
 
@@ -64,7 +64,7 @@ void	lstadd_back(t_env **lst, t_env *new)
 	}
 }
 
-int	lstsize2(t_input *lst)
+int	lstsize_for_t_input(t_input *lst)
 {
 	int	i;
 
