@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 14:16:52 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 14:32:55 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,15 +81,9 @@ void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
 
 	printf("nb_command%d\n", nb_command);
 	if (data->current->input != NULL)
-	{
 		input = open(data->current->input, O_RDONLY);
-		close(old_pipe);
-	}
 	else if (nb_command == 1)
-	{
 		input = 0;
-		close(old_pipe);
-	}
 	else
 		input = old_pipe;
 	if (data->current->output != NULL)
@@ -99,10 +93,7 @@ void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
 		close(pipefd[1]);
 	}
 	else if (nb_command == len_command)
-	{
 		output = 1;
-		close(pipefd[1]);
-	}
 	else
 		output = pipefd[1];
 	manage_input_and_output(data, input, output);
@@ -152,7 +143,8 @@ void	mainv1(t_data *data)
 				child_process(data, pipefd, old_pipe, i + 1, len_command);
 			waitpid(pid[i], &status, 0);
 		}
-		close(pipefd[1]);
+		if (i < len_command - 1)
+			close(pipefd[1]);
 		if (i > 0)
 			close(old_pipe);
 		old_pipe = pipefd[0];
@@ -161,5 +153,5 @@ void	mainv1(t_data *data)
 		data->current = data->current->next;
 		i++;
 	}
-	close(pipefd[0]);
+	// close(pipefd[0]);
 }
