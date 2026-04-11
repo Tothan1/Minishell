@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/10 17:06:54 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 16:00:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	build_or_add_env(char **to_add, t_env **env)
 	index = 0;
 	if (lstlast(*env) != NULL)
 		index = lstlast(*env)->index;
-	while (to_add[j] != NULL)
+	while (to_add != NULL && to_add[j] != NULL)
 	{
 		i = 0;
 		if (ft_strchr(to_add[j], '=') != NULL)

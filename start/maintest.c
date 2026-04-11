@@ -6,13 +6,32 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/11 14:19:43 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 15:41:55 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
+{
+	t_input	*newlst;
+
+	newlst = malloc(sizeof(t_input));
+	// if (!newlst)
+	// return (NULL);
+	newlst->options = (char **)malloc(sizeof(char *) * (3));
+	newlst->options[0] = ft_strdup("echo");
+	newlst->options[1] = "test";
+	newlst->options[2] = NULL;
+	newlst->input = NULL;
+	newlst->output = "test2.txt";
+	data->env = env;
+	newlst->next = NULL;
+	newlst->prev = NULL;
+	lstadd_back_for_t_input(&command, newlst);
+	return (command);
+}
+t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
 
@@ -31,7 +50,7 @@ t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 	lstadd_back_for_t_input(&command, newlst);
 	return (command);
 }
-t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
+t_input	*initialise_test3(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
 
@@ -49,7 +68,7 @@ t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
 	lstadd_back_for_t_input(&command, newlst);
 	return (command);
 }
-t_input	*initialise_test3(t_input *command, t_data *data, t_env *env)
+t_input	*initialise_test4(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
 
@@ -89,8 +108,9 @@ int	main(int ac, char **av, char **envp)
 			ft_exit(1, line, env);
 		add_history(line);
 		data.current = initialise_test(data.current, &data, env);
-		data.current = initialise_test2(data.current, &data, env);
-		data.current = initialise_test3(data.current, &data, env);
+		// data.current = initialise_test2(data.current, &data, env);
+		// data.current = initialise_test3(data.current, &data, env);
+		// data.current = initialise_test4(data.current, &data, env);
 		mainv1(&data);
 		env = data.env;
 		free(line);

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/10 16:47:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/11 16:03:45 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,11 @@ void	exec_command(t_input *command, t_env *env)
 	nb_tab_path = 0;
 	if (access(command->options[0], X_OK) == 0)
 		execve(command->options[0], command->options, NULL);
-	while (ft_strncmp(env->Title, "PATH", 4) != 0 && env->index <= lstsize(env))
+	while (env != NULL && env->index <= lstsize(env) && ft_strncmp(env->Title,
+			"PATH", 4) != 0)
 		env = env->next;
-	if (ft_strncmp(env->Title, "PATH", 4) != 0)
-		error_exec(command, ": No such file or directory", 127);
+	if (env == NULL || ft_strncmp(env->Title, "PATH", 4) != 0)
+		error_exec(command, "No such file or directory", 127);
 	path = ft_split(env->content, ':');
 	while (path[nb_tab_path] != NULL)
 	{
