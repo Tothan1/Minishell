@@ -1,0 +1,126 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   maintest.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
+/*   Updated: 2026/04/11 11:15:49 by tle-rhun         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../include/minishell.h"
+
+t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
+{
+	t_input	*newlst;
+
+	newlst = malloc(sizeof(t_input));
+	// if (!newlst)
+	// return (NULL);
+	newlst->options = (char **)malloc(sizeof(char *) * (5));
+	newlst->options[0] = ft_strdup("ls");
+	newlst->options[1] = NULL;
+	newlst->options[1] = ft_strdup("SHELL");
+	newlst->options[2] = ft_strdup("SESSION_MANAGER");
+	newlst->options[3] = ft_strdup("COLORTERM");
+	newlst->options[4] = NULL;
+	newlst->input = NULL;
+	newlst->output = NULL;
+	data->env = env;
+	newlst->next = NULL;
+	newlst->prev = NULL;
+	lstadd_back2(&command, newlst);
+	return (command);
+}
+t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
+{
+	t_input	*newlst;
+
+	newlst = malloc(sizeof(t_input));
+	// if (!newlst)
+	// return (NULL);
+	newlst->options = (char **)malloc(sizeof(char *) * (3));
+	newlst->options[0] = ft_strdup("wc");
+	newlst->options[1] = NULL;
+	newlst->input = NULL;
+	newlst->output = NULL;
+	data->env = env;
+	newlst->prev = NULL;
+	newlst->next = NULL;
+	lstadd_back2(&command, newlst);
+	return (command);
+}
+
+int	main(int ac, char **av, char **envp)
+{
+	t_data	data;
+	t_env	*env;
+	char	*line;
+	int		i;
+
+	i = 0;
+	(void)ac;
+	(void)av;
+	env = NULL;
+	data.first = NULL;
+	build_or_add_env(envp, &env);
+	while (i < 1)
+	{
+		line = readline("Minishell>");
+		if (line == NULL || ft_strncmp(line, "exit", 4) == 0)
+			ft_exit(1, line, env);
+		add_history(line);
+		data.first = initialise_test(data.first, &data, env);
+		data.first = initialise_test2(data.first, &data, env);
+		mainv1(&data);
+		env = data.env;
+		free(line);
+		// if(utils.new_line == 1)
+		rl_on_new_line();
+		i++;
+	}
+	return (1);
+}
+
+/*
+	test de fonction de l'env avec BUILD_ADD_OR_ENV ET REMOVE_ENV
+int	main(int ac, char **av, char **envp)
+{
+	t_utils	utils;
+	t_env	*env;
+	char *test[3];
+	char *test2[2];
+	(void)ac;
+	(void)av;
+	env = NULL;
+	build_or_add_env(envp, &env);
+	test[0] = "test=ty";
+	test[1] = "ta=ty";
+	test[2] = NULL;
+	test2[0] = "testo";
+	// test2[1] = "ta";
+	test2[1] = NULL;
+	build_or_add_env(test, &env);
+	print_env(env);
+	printf("\n\n\n\n\n\n\n\n\n");
+	remove_env(&env, test2);
+	print_env(env);
+	while(1)
+	{
+		utils.line = readline("\x1b[32mMinishell>\x1b[0m");
+		if (!utils.line)
+			ft_exit(1, utils.line);
+	//	if (!main_lexxing(line))
+	//		return(0); //faire un truc ici
+		add_history(utils.line);
+		free(utils.line);
+		// ft_free_struct (free la structure t_input)
+		printf("sfsf\n");
+		// if(utils.new_line == 1)
+			// rl_on_new_line();
+	}
+
+	return (1);
+} */

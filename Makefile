@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/09 15:21:50 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/11 10:54:07 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,7 +47,7 @@ SRC =	$(D_START)exit.c\
 	$(D_LEX)utils_token_maker.c\
 	$(D_LEX)utils_what_is.c\
 	$(D_LEX)utils.c\
-	$(D_START)main.c
+	$(D_START)maintest.c
 
 OBJS = $(SRC:.c=.o)
 
