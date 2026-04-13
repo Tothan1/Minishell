@@ -5,18 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-<<<<<<<< HEAD:exec/error.c
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/07 12:20:23 by tle-rhun         ###   ########.fr       */
-========
-/*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 17:07:04 by lverschu         ###   ########.fr       */
->>>>>>>> a4b45aa9412e25a866be3de50dae615ee7e1c981:start/main.c
+/*   Updated: 2026/04/08 17:42:58 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "../include/minishell.h"
-<<<<<<<< HEAD:exec/error.c
 
 void	error_command(char *msg_error, int nb_exit)
 {
@@ -30,38 +25,6 @@ void	error_command(char *msg_error, int nb_exit)
 	free(final_msg_error);
 	exit(nb_exit);
 }
-========
- //FINIR CE MAIN
-int main(int ac, char **av, char **envp)
-{
-	t_env	*env;
-	t_data	data;
-	char	*line;
-
-	(void)ac;
-	(void)av;
-	env = NULL;
-	build_or_add_env(envp, &env);
-	data.env = env;
-	data.first = NULL;
-	data.current = NULL;
-	while(1)
-	{
-		line = readline(">");
-		if (line == NULL || ft_strncmp(line, "exit", 4) == 0 )
-			ft_exit(1, line);
-		add_history(line);
-		main_lexxing(line, &data);
-		ft_free_t_input(data.first);
-		env = data.env;
-		free(line);
-	}
-	return (0);
-}
-
-
-
-
 
 /*
 int	main(int ac, char **av, char **envp)
@@ -110,4 +73,3 @@ int	main(int ac, char **av, char **envp)
 
 	return (1);
 }*/
->>>>>>>> a4b45aa9412e25a866be3de50dae615ee7e1c981:start/main.c

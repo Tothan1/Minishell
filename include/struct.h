@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 17:30:48 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/10 14:36:49 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 //input va verifier les input (notamment <<, >>, <, >, |)
 //output (voir ci-dessus)
 //next et prev pour acceder au output
+
 typedef struct	s_env {
 	int index;
 	char		*Title;
@@ -31,15 +32,6 @@ typedef struct	s_utils {
 	char *line;
 	t_env *env;
 }	t_utils;
-
-
-typedef struct	s_env {
-	int index;
-	char		*Title;
-	char		*content;
-	struct s_env	*next;
-	struct s_env	*previous;
-}	t_env;
 
 typedef enum e_redir{
 	WORD,
@@ -56,10 +48,12 @@ typedef enum e_redir{
 typedef struct	s_input {
 	char			**options;
 	char			*input;
+	t_redir			type_input;
 	char			*output;
-	t_redir			type;
+	t_redir			type_output;
 	struct s_input	*next;
 	struct s_input	*prev;
+	t_redir			type;
 }	t_input;
 
 typedef struct	s_data{

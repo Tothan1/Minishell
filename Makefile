@@ -6,7 +6,7 @@
 #    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/08 17:29:39 by lverschu         ###   ########.fr        #
+#    Updated: 2026/04/09 19:20:19 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,6 +39,7 @@ SRC =	$(D_START)exit.c\
 	$(D_EXEC)command_in_env.c\
 	$(D_LEX)cleaner.c\
 	$(D_LEX)command_maker.c\
+	$(D_LEX)constructer.c\
 	$(D_LEX)lexx_checker.c\
 	$(D_LEX)lexxing_main.c\
 	$(D_LEX)tokenizer.c\

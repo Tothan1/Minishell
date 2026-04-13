@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 13:28:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 15:14:51 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/13 13:40:09 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,4 +67,11 @@ int	ft_token_list_cleaner(t_token *first)
 		free(prev);
 	}
 	return (0);
+}
+
+void	*ft_free_one_token(t_token *token)
+{
+	free(token->value);
+	free(token);
+	return (NULL);
 }
