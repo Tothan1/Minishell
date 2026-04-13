@@ -6,38 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/10 17:32:38 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/13 14:35:58 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-//new one
-t_token *ft_make_token_list(int i, t_token *first, char *line, t_data *data)
-{
-	t_token *next;
-	t_token	*prev;
-
-	prev = NULL;
-	while (line[i])
-    {
-		i += ft_skip_space(&line[i]);
-		if (!line[i])
-			break ;
-		if (ft_is_redirect(line[i]))
-			next = ft_put_redirect(&line[i], &i);
-		else
-			next = ft_put_token(&line[i], &i, data->env);
-		if (!next)
-			return (NULL);
-		if (!first)
-			first = next;
-		if (prev)
-			prev->next = next;
-		prev = next;
-	}
-	return (first);
-}
 
 /* OLD ONE
 t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
@@ -68,6 +41,34 @@ t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 	return (first);
 }
 */
+
+//new one
+t_token *ft_make_token_list(int i, t_token *first, char *line, t_data *data)
+{
+	t_token *next;
+	t_token	*prev;
+
+	prev = NULL;
+	while (line[i])
+    {
+		i += ft_skip_space(&line[i]);
+		if (!line[i])
+			break ;
+		if (ft_is_redirect(line[i]))
+			next = ft_put_redirect(&line[i], &i);
+		else
+			next = ft_put_token(&line[i], &i, data->env);
+		if (!next)
+			return (NULL);
+		if (!first)
+			first = next;
+		if (prev)
+			prev->next = next;
+		prev = next;
+	}
+	return (first);
+}
+
 
 //fonction controle principale du lexxing
 // < > << >> |
