@@ -6,23 +6,32 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 17:42:58 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:08:22 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "../include/minishell.h"
 
-void	error_command(char *msg_error, int nb_exit)
+void	msg_error(char *command, char *error)
 {
-	char	*final_msg_error;
+	char	*msg_global;
+	char	*msg_command;
 
-	final_msg_error = ft_strjoin("bash: ", msg_error);
-	ft_putstr_fd(final_msg_error, 2);
+	msg_command = ft_strjoin(command, ": ");
+	if (command != NULL)
+		msg_global = ft_strjoin3("bash: ", msg_command, error);
+	else
+		msg_global = ft_strjoin("bash ", error);
+	ft_putstr_fd(msg_global, 2);
 	ft_putstr_fd("\n", 2);
-	// if (nb_exit != 1)
-		free(msg_error);
-	free(final_msg_error);
+	free(msg_global);
+	free(msg_command);
+}
+
+void	error_command(char *command, char *error, int nb_exit)
+{
+	msg_error(command, error);
 	exit(nb_exit);
 }
 
@@ -73,3 +82,10 @@ int	main(int ac, char **av, char **envp)
 
 	return (1);
 }*/
+
+void	error_exec(t_input *command, char *msg, int status)
+{
+	msg_error(command->options[0], msg);
+	ft_free_t_input(command);
+	exit(status);
+}

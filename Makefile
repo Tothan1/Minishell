@@ -6,7 +6,7 @@
 #    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/09 19:20:19 by lverschu         ###   ########.fr        #
+#    Updated: 2026/04/13 15:09:51 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,8 +16,8 @@ LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 VAL = valgrind
-LEAKS = -s --leak-check=full --show-leak-kinds=all --trace-children=yes
-SUPP = --suppressions=readline.supp
+LEAKS = -s --leak-check=full --show-leak-kinds=all --track-fds=yes
+SUPP = --suppressions=$(PWD)/readline.supp
 INCLUDE = -I $(LIBFT_DIR)
 
 D_START = ./start/
@@ -33,10 +33,12 @@ LIBS = -lreadline
 SRC =	$(D_START)exit.c\
 	$(D_EXEC)env.c\
 	$(D_EXEC)liste_utils.c\
+	$(D_EXEC)expender.c\
 	$(D_EXEC)built_in_commands.c\
 	$(D_EXEC)error.c\
 	$(D_EXEC)process.c\
 	$(D_EXEC)command_in_env.c\
+	$(D_EXEC)here_doc.c\
 	$(D_LEX)cleaner.c\
 	$(D_LEX)command_maker.c\
 	$(D_LEX)constructer.c\

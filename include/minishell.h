@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 17:30:35 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:08:45 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,6 @@
 /*FUNCTIONS*/
 
 //in exit.c
-void	ft_exit (int status, char *line);
+void	ft_exit (int status, char *line,  t_env	*env);
 
 #endif

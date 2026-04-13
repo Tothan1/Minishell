@@ -6,16 +6,31 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/04 11:41:13 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/10 14:57:44 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-//ft_exit(int status), status est le code d'erreur
-//cette fonction clear l'history, ecrit exit, quitte le minishell, free line.
-void ft_exit (int status, char *line)
+// ft_exit(int status), status est le code d'erreur
+// cette fonction clear l'history, ecrit exit, quitte le minishell,
+// free line et free la liste chaînée de l'env.
+void	ft_exit(int status, char *line, t_env *env)
 {
+	t_env *tmp;
+	int i = 0;
+	while (env->previous != NULL)
+		env = env->previous;
+	while (env->next != NULL)
+	{
+		tmp = env;
+		free(env->Title);
+		free(env->content);
+		env = env->next;
+		free(tmp);
+		i++;
+	}
+	// printf("nb_of_free:%d", i);
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);

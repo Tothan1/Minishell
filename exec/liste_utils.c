@@ -6,13 +6,13 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 17:29:54 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:08:28 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-t_env	*lstnew(char *title, char * content, int index)
+t_env	*lstnew(char *title, char *content, int index)
 {
 	t_env	*newlst;
 
@@ -27,27 +27,28 @@ t_env	*lstnew(char *title, char * content, int index)
 	return (newlst);
 }
 
-/* void	lstadd_front(t_env **lst, t_env *new, t_env *previous)
+t_input	*lstlast2(t_input *lst)
 {
-	t_env	*tail;
+	if (lst == NULL)
+		return (NULL);
+	while (lst->next)
+		lst = lst->next;
+	return (lst);
+}
 
-	(void)previous;
-	if (!*lst)
-	{
+void	lstadd_back_for_t_input(t_input **lst, t_input *new)
+{
+	t_input	*last;
+
+	if (*lst == NULL)
 		*lst = new;
-		new->previous = new;
-		new->next = new;
-	}
 	else
 	{
-		tail = (*lst)->previous;
-		new->next = *lst;
-		new->previous = tail;
-		tail->next = new;
-		(*lst)->previous = new;
-		*lst = new;
+		last = lstlast2(*lst);
+		last->next = new;
+		new->prev = last;
 	}
-} */
+}
 
 void	lstadd_back(t_env **lst, t_env *new)
 {
@@ -63,29 +64,28 @@ void	lstadd_back(t_env **lst, t_env *new)
 	}
 }
 
-int	lstsize2(t_input *lst)
+int	lstsize_for_t_input(t_input *lst)
 {
-	int		i;
-	t_input	*tmp;
+	int	i;
 
-	tmp = lst;
 	i = 0;
-	if (!tmp)
-		return (0);
-	while (tmp)
+	while (lst->prev != NULL)
+		lst = lst->prev;
+	while (lst != NULL)
 	{
-		tmp = tmp->next;
 		i++;
+		lst = lst->next;
 	}
 	return (i);
 }
-
 
 int	lstsize(t_env *lst)
 {
 	int	i;
 
 	i = 0;
+	while (lst->previous != NULL)
+		lst = lst->previous;
 	while (lst != NULL)
 	{
 		i++;

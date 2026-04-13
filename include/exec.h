@@ -6,38 +6,45 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/08 17:30:26 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:08:42 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-
-# include "struct.h" 
+#include "struct.h"
 
 /*ENV*/
 void	build_or_add_env(char **envp, t_env **env);
+t_env	*find_in_env(t_env *env, char *to_find);
 
 /*EXEC*/
-void	error_command(char *msg_error, int nb_exit);
-void	redirection(t_input *input, t_env *env);
-void	redirection_in_child_process(t_input *input, t_env *env);
+void	msg_error(char *command, char *error);
+void	error_command(char *command, char *error, int nb_exit);
+void	error_exec(t_input *command, char *msg_error, int status);
+void	redirection(t_data *data);
+void	redirection_in_child_process(t_data *data);
 void	exec_command(t_input *command, t_env *env);
-void	mainv1(t_input *command, t_env *env);
-void	mainv2(t_input *lexing, t_env *env);
+void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
+			int len_command);
+void	mainv1(t_data *data);
 
 /*built_in_commands*/
 void	print_env(t_env *env);
 void	add_env(t_env *env, char **options);
-void	command_echo(t_input *command, char **print);
-void	command_cd(char *path);
+void	command_echo(t_input *input, char **print, t_data *data);
+void	command_cd(char *path, t_data *data);
 void	remove_env(t_env **env, char **to_remove);
-void command_pwd(void);
+void	command_pwd(void);
+int		expender(t_env *env, char *to_check);
 
 /*LISTE UTILS*/
-t_env	*lstnew(char *title, char * content, int index);
+t_env	*lstnew(char *title, char *content, int index);
 void	lstadd_front(t_env **lst, t_env *new, t_env *previous);
 void	lstadd_back(t_env **lst, t_env *new);
-int	lstsize(t_env *lst);
-int	lstsize2(t_input *lst);
+void	lstadd_back_for_t_input(t_input **lst, t_input *new);
+int		lstsize(t_env *lst);
+int		lstsize_for_t_input(t_input *lst);
 t_env	*lstlast(t_env *lst);
 t_env	*lstfirst(t_env *lst);
+
+/*HERE_DOC*/
+void	main_here_doc(t_data *data, char *delimiter);
