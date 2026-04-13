@@ -6,13 +6,12 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/11 17:06:47 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 11:54:25 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-/*
 t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
@@ -25,7 +24,7 @@ t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 	newlst->options[1] = "test";
 	newlst->options[2] = NULL;
 	newlst->input = NULL;
-	newlst->output = "test2.txt";
+	newlst->output = NULL;
 	data->env = env;
 	newlst->next = NULL;
 	newlst->prev = NULL;
@@ -91,11 +90,6 @@ t_input	*initialise_test4(t_input *command, t_data *data, t_env *env)
 
 int	main(int ac, char **av, char **envp)
 {
-	t_data	data;
-	t_env	*env;
-	char	*line;
-	int		i;
-	t_data	data;
 	t_env	*env;
 	char	*line;
 	int		i;
@@ -114,9 +108,9 @@ int	main(int ac, char **av, char **envp)
 			ft_exit(1, line, env);
 		add_history(line);
 		data.current = initialise_test(data.current, &data, env);
-		// data.current = initialise_test2(data.current, &data, env);
-		// data.current = initialise_test3(data.current, &data, env);
-		// data.current = initialise_test4(data.current, &data, env);
+		data.current = initialise_test2(data.current, &data, env);
+		data.current = initialise_test3(data.current, &data, env);
+		data.current = initialise_test4(data.current, &data, env);
 		mainv1(&data);
 		env = data.env;
 		free(line);
@@ -126,12 +120,11 @@ int	main(int ac, char **av, char **envp)
 		i++;
 	}
 	return (1);
-} */
+}
+
 // main pour tester le HEREDOC
 
-
-
-int	main(int ac, char **av, char **envp)
+/* int	main(int ac, char **av, char **envp)
 {
 	t_data data;
 
@@ -151,7 +144,7 @@ int	main(int ac, char **av, char **envp)
 		// rl_on_new_line();
 	}
 	return (1);
-}
+} */
 /*
 	test de fonction de l'env avec BUILD_ADD_OR_ENV ET REMOVE_ENV
 int	main(int ac, char **av, char **envp)

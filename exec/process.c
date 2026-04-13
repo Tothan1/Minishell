@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 15:50:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 12:10:18 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	redirection_in_child_process(data);
 }
 
-void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
+void	child_process(t_data *data, int *pipefd, int nb_command,
 		int len_command)
 {
 	int	input;
@@ -85,7 +85,7 @@ void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
 	else if (nb_command == 1)
 		input = 0;
 	else
-		input = old_pipe;
+		input = pipefd[2];
 	if (data->current->output != NULL)
 	{
 		output = open(data->current->output, O_WRONLY | O_TRUNC | O_CREAT,
@@ -114,8 +114,8 @@ void	mainv1(t_data *data)
 	int i = 0;
 	int status;
 	int len_command;
-	int pipefd[2];
-	int old_pipe = 0;
+	int pipefd[3];
+
 	len_command = lstsize_for_t_input(data->current);
 	pid_t pid[len_command];
 	printf("len_command:%d\n", len_command);
@@ -140,14 +140,14 @@ void	mainv1(t_data *data)
 			if (pid[i] < 0)
 				error_command(NULL, "Fork failed\n", 1);
 			if (pid[i] == 0)
-				child_process(data, pipefd, old_pipe, i + 1, len_command);
+				child_process(data, pipefd, i + 1, len_command);
 			waitpid(pid[i], &status, 0);
 		}
 		if (i < len_command - 1)
 			close(pipefd[1]);
 		if (i > 0)
-			close(old_pipe);
-		old_pipe = pipefd[0];
+			close(pipefd[2]);
+		pipefd[2] = pipefd[0];
 		// if (WIFEXITED(status))
 		// exit(WEXITSTATUS(status));
 		data->current = data->current->next;
