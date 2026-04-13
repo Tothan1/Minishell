@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 17:47:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 16:28:03 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	main_here_doc(t_data *data, char *delimiter)
 		// free(line);
 		line = readline(">");
 		input_user = realloc(input_user, i + 1);
-		input_user[i] = line;
+		input_user[i] = ft_strdup(line);
 		input_user[i + 1] = NULL;
 		i++;
 		free(line);
