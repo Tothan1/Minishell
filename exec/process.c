@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 12:10:18 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 18:57:04 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,61 +97,59 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	else
 		output = pipefd[1];
 	manage_input_and_output(data, input, output);
-	// lexing.output = open(lexing.output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
-	// if (pid[1] == 0)
-	// 	child_process(outfile, pipefd, av, data->envp);
-	// close(pipefd[0]);
-	// close(pipefd[1]);
-	// waitpid(pid[0], NULL, 0);
-	// waitpid(pid[1], &status, 0);
-	// close(outfile.fd);
-	// if (WIFEXITED(status))
-	// exit(WEXITSTATUS(status));
+}
+int	mainv2(t_data *data, int *pipefd, int i, pid_t *pid)
+{
+	int	status;
+
+	if (i < lstsize_for_t_input(data->current) - 1)
+	{
+		if (pipe(pipefd) == -1)
+			error_command(NULL, "Pipe failed\n", 1);
+	}
+	if ((ft_strncmp(data->current->options[0], "cd",
+				ft_strlen(data->current->options[0])) == 0)
+		|| (ft_strncmp(data->current->options[0], "export",
+				ft_strlen(data->current->options[0])) == 0)
+		|| (ft_strncmp(data->current->options[0], "unset",
+				ft_strlen(data->current->options[0])) == 0))
+		redirection(data);
+	else
+	{
+		pid[i] = fork();
+		if (pid[i] < 0)
+			error_command(NULL, "Fork failed\n", 1);
+		if (pid[i] == 0)
+			child_process(data, pipefd, i + 1,
+				lstsize_for_t_input(data->current));
+		waitpid(pid[i], &status, 0);
+	}
+	return (status);
 }
 
 void	mainv1(t_data *data)
 {
-	int i = 0;
-	int status;
-	int len_command;
-	int pipefd[3];
-
+	int		i;
+	int		status;
+	int		len_command;
+	int		pipefd[3];
+	
+	i = 0;
 	len_command = lstsize_for_t_input(data->current);
-	pid_t pid[len_command];
+	pid_t	pid[len_command];
 	printf("len_command:%d\n", len_command);
 	while (i < len_command)
 	{
-		if (i < len_command - 1)
-		{
-			if (pipe(pipefd) == -1)
-				error_command(NULL, "Pipe failed\n", 1);
-		}
-		// printf("i:%dpipefd[1]:%d\n", i, pipefd[1]);
-		if ((ft_strncmp(data->current->options[0], "cd",
-					ft_strlen(data->current->options[0])) == 0)
-			|| (ft_strncmp(data->current->options[0], "export",
-					ft_strlen(data->current->options[0])) == 0)
-			|| (ft_strncmp(data->current->options[0], "unset",
-					ft_strlen(data->current->options[0])) == 0))
-			redirection(data);
-		else
-		{
-			pid[i] = fork();
-			if (pid[i] < 0)
-				error_command(NULL, "Fork failed\n", 1);
-			if (pid[i] == 0)
-				child_process(data, pipefd, i + 1, len_command);
-			waitpid(pid[i], &status, 0);
-		}
+		
+		status = mainv2(data, pipefd, i, pid);
 		if (i < len_command - 1)
 			close(pipefd[1]);
 		if (i > 0)
 			close(pipefd[2]);
 		pipefd[2] = pipefd[0];
-		// if (WIFEXITED(status))
-		// exit(WEXITSTATUS(status));
+		if (WIFEXITED(status))
+			exit(WEXITSTATUS(status));
 		data->current = data->current->next;
 		i++;
 	}
-	// close(pipefd[0]);
 }

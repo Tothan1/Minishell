@@ -6,12 +6,12 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 11:54:25 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 19:03:45 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
+/* 
 t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
@@ -86,7 +86,7 @@ t_input	*initialise_test4(t_input *command, t_data *data, t_env *env)
 	newlst->prev = NULL;
 	lstadd_back_for_t_input(&command, newlst);
 	return (command);
-}
+} 
 
 int	main(int ac, char **av, char **envp)
 {
@@ -120,11 +120,11 @@ int	main(int ac, char **av, char **envp)
 		i++;
 	}
 	return (1);
-}
+}*/
 
 // main pour tester le HEREDOC
 
-/* int	main(int ac, char **av, char **envp)
+int	main(int ac, char **av, char **envp)
 {
 	t_data data;
 
@@ -144,7 +144,7 @@ int	main(int ac, char **av, char **envp)
 		// rl_on_new_line();
 	}
 	return (1);
-} */
+}
 /*
 	test de fonction de l'env avec BUILD_ADD_OR_ENV ET REMOVE_ENV
 int	main(int ac, char **av, char **envp)

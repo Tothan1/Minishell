@@ -6,11 +6,11 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 13:49:06 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/12/08 17:51:14 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 19:20:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "libft.h"
 
 size_t	ft_strlen(char *s)
 {
@@ -24,7 +24,7 @@ size_t	ft_strlen(char *s)
 	return (i);
 }
 
-char	*ft_secondtab(int i, char *newstr, char *s2, int limits)
+char	*ft_secondtab_limits(int i, char *newstr, char *s2, int limits)
 {
 	int	b;
 
@@ -39,7 +39,7 @@ char	*ft_secondtab(int i, char *newstr, char *s2, int limits)
 	return (newstr);
 }
 
-char	*ft_strjoin(char *s1, char *s2, int limits)
+char	*ft_strjoin_limits(char *s1, char *s2, int limits)
 {
 	int		i;
 	int		len;

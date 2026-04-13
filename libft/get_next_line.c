@@ -6,11 +6,11 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 13:48:48 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/01/28 17:15:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 19:16:31 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "libft.h"
 
 int	ft_find_end_of_the_line(char *stash, int from)
 {
@@ -66,7 +66,7 @@ char	*ft_line(char *buffer, char **stash, ssize_t endfile, int fd)
 	while (check_end == 0 && endfile != 0)
 	{
 		temp_stash_for_free = *stash;
-		*stash = ft_strjoin(temp_stash_for_free, buffer, endfile);
+		*stash = ft_strjoin_limits(temp_stash_for_free, buffer, endfile);
 		free(temp_stash_for_free);
 		if (!ft_find_end_of_the_line(*stash, 1))
 		{

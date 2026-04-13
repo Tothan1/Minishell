@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 18:33:34 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/13 19:21:33 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 # include "exec.h"
 # include "lexxing.h"
 # include "struct.h" 
-# include "libft.h" 
+# include "../libft/libft.h" 
 /*FUNCTIONS*/
 
 //in exit.c
