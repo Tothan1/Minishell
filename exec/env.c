@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 18:54:35 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 19:54:23 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ char	**env_empty(void)
 
 t_env	*find_in_env(t_env *env, char *to_find)
 {
+	if (env == NULL)
+		return (NULL);
 	while (env->previous != NULL)
 		env = env->previous;
 	while (ft_strncmp(env->Title, to_find, ft_strlen(to_find)) != 0
@@ -54,16 +56,19 @@ void	build_or_add_env(char **to_add, t_env **env)
 	{
 		i = 0;
 		// printf("parsing_export, return:%d\n", parsing_export(to_add, j));
-		if (parsing_export(to_add, j))
+		if (ft_strchr(to_add[j], '=') == NULL || parsing_export(to_add, j))
 			break ;
-		if (ft_strchr(to_add[j], '=') != NULL)
-		{
-			while (to_add[j][i] != '=')
-				i++;
-			title = ft_substr(to_add[j], 0, i);
-			n++;
+		while (to_add[j][i] != '=')
+			i++;
+		title = ft_substr(to_add[j], 0, i);
+		n++;
+		if (find_in_env(*env, title) == NULL)
 			lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]), n));
-			// free(title);
+		else
+		{
+			free(find_in_env(*env, title)->content);
+			find_in_env(*env, title)->content = ft_strdup(&to_add[j][i + 1]);
+			free(title);
 		}
 		j++;
 	}
