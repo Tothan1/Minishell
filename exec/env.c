@@ -6,11 +6,24 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 16:50:37 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 16:36:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+char	**env_empty(void)
+{
+	char	**envp;
+	char	cwd[PATH_MAX];
+
+	getcwd(cwd, sizeof(cwd));
+	envp = (char **)malloc(sizeof(char *) * (3));
+	envp[0] = ft_strjoin("PWD=", cwd);
+	envp[1] = ft_strjoin3("_=", cwd, "/./minishell");
+	envp[2] = NULL;
+	return (envp);
+}
 
 t_env	*find_in_env(t_env *env, char *to_find)
 {
@@ -29,13 +42,13 @@ void	build_or_add_env(char **to_add, t_env **env)
 {
 	int		j;
 	int		i;
-	int		index;
+	int		n;
 	char	*title;
 
 	j = 0;
-	index = 0;
+	n = 0;
 	if (lstlast(*env) != NULL)
-		index = lstlast(*env)->index;
+		n = lstlast(*env)->index;
 	while (to_add != NULL && to_add[j] != NULL)
 	{
 		i = 0;
@@ -49,9 +62,8 @@ void	build_or_add_env(char **to_add, t_env **env)
 			while (to_add[j][i] != '=')
 				i++;
 			title = ft_substr(to_add[j], 0, i);
-			index++;
-			lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]),
-					index));
+			n++;
+			lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]), n));
 			// free(title);
 		}
 		j++;
@@ -98,9 +110,11 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		// printf("%d %s=%s\n", current->index, current->Title,
+		// printf("%d %s=%s\n", current->n, current->Title,
 		// current->content);
-		printf("%s=%s\n", current->Title, current->content);
+		printf("%s=%s", current->Title, current->content);
+		if (j + 1 != len)
+			printf("\n");
 		current = current->next;
 		// free(tempstack_a);
 		// free(tempstack_b);

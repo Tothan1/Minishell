@@ -6,13 +6,14 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 11:40:17 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 15:56:03 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "struct.h"
 
 /*ENV*/
+char	**env_empty(void);
 void	build_or_add_env(char **envp, t_env **env);
 t_env	*find_in_env(t_env *env, char *to_find);
 

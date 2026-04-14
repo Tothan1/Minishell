@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 10:56:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 16:34:12 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ int	main(int ac, char **av, char **envp)
 	(void)ac;
 	(void)av;
 	env = NULL;
+	if (!envp[0])
+		envp = env_empty();
 	build_or_add_env(envp, &env);
 	data.env = env;
 	data.first = NULL;
