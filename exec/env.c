@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 16:36:42 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 17:04:45 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,11 @@ char	**env_empty(void)
 	char	cwd[PATH_MAX];
 
 	getcwd(cwd, sizeof(cwd));
-	envp = (char **)malloc(sizeof(char *) * (3));
+	envp = (char **)malloc(sizeof(char *) * (4));
 	envp[0] = ft_strjoin("PWD=", cwd);
-	envp[1] = ft_strjoin3("_=", cwd, "/./minishell");
-	envp[2] = NULL;
+	envp[1] = "SHLVL=1";
+	envp[2] = ft_strjoin3("_=", cwd, "/./minishell");
+	envp[3] = NULL;
 	return (envp);
 }
 
