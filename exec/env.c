@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 17:04:45 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 18:54:35 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,13 +53,11 @@ void	build_or_add_env(char **to_add, t_env **env)
 	while (to_add != NULL && to_add[j] != NULL)
 	{
 		i = 0;
+		// printf("parsing_export, return:%d\n", parsing_export(to_add, j));
+		if (parsing_export(to_add, j))
+			break ;
 		if (ft_strchr(to_add[j], '=') != NULL)
 		{
-			if (ft_isalpha(to_add[j][0]) == 0 && to_add[j][0] != '_')
-			{
-				msg_error("export", "not a valid identifier\n");
-				break ;
-			}
 			while (to_add[j][i] != '=')
 				i++;
 			title = ft_substr(to_add[j], 0, i);

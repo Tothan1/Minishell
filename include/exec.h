@@ -6,12 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 15:56:03 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 18:18:56 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "struct.h"
 
+int		parsing_export(char **verif, int j);
 /*ENV*/
 char	**env_empty(void);
 void	build_or_add_env(char **envp, t_env **env);
