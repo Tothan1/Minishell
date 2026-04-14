@@ -6,41 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 18:57:04 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 14:59:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	redirection_in_child_process(t_data *data)
-{
-	if (ft_strncmp(data->current->options[0], "echo",
-			ft_strlen(data->current->options[0])) == 0)
-		command_echo(data->current, &data->current->options[1], data);
-	else if (ft_strncmp(data->current->options[0], "env",
-			ft_strlen(data->current->options[0])) == 0)
-		print_env(data->env);
-	else if (ft_strncmp(data->current->options[0], "pwd",
-			ft_strlen(data->current->options[0])) == 0)
-		command_pwd();
-	else
-		exec_command(data->current, data->env);
-	printf("\n");
-	exit(0);
-}
 
-void	redirection(t_data *data)
-{
-	if (ft_strncmp(data->current->options[0], "cd",
-			ft_strlen(data->current->options[0])) == 0)
-		command_cd(data->current->options[1], data);
-	else if (ft_strncmp(data->current->options[0], "export",
-			ft_strlen(data->current->options[0])) == 0)
-		build_or_add_env(&data->current->options[1], &data->env);
-	else if (ft_strncmp(data->current->options[0], "unset",
-			ft_strlen(data->current->options[0])) == 0)
-		remove_env(&data->env, &data->current->options[1]);
-}
 
 void	manage_input_and_output(t_data *data, int input, int output)
 {
@@ -98,21 +70,28 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 		output = pipefd[1];
 	manage_input_and_output(data, input, output);
 }
+int command_cd_export_or_unset(t_data *data)
+{
+	if((ft_strncmp(data->current->options[0], "cd",
+				ft_strlen(data->current->options[0])) == 0)
+		|| (ft_strncmp(data->current->options[0], "export",
+				ft_strlen(data->current->options[0])) == 0)
+		|| (ft_strncmp(data->current->options[0], "unset",
+				ft_strlen(data->current->options[0])) == 0))
+			return(1);
+	else
+		return(0);
+}
 int	mainv2(t_data *data, int *pipefd, int i, pid_t *pid)
 {
-	int	status;
+	int	status=0;
 
 	if (i < lstsize_for_t_input(data->current) - 1)
 	{
 		if (pipe(pipefd) == -1)
 			error_command(NULL, "Pipe failed\n", 1);
 	}
-	if ((ft_strncmp(data->current->options[0], "cd",
-				ft_strlen(data->current->options[0])) == 0)
-		|| (ft_strncmp(data->current->options[0], "export",
-				ft_strlen(data->current->options[0])) == 0)
-		|| (ft_strncmp(data->current->options[0], "unset",
-				ft_strlen(data->current->options[0])) == 0))
+	if (command_cd_export_or_unset(data))
 		redirection(data);
 	else
 	{
@@ -120,8 +99,13 @@ int	mainv2(t_data *data, int *pipefd, int i, pid_t *pid)
 		if (pid[i] < 0)
 			error_command(NULL, "Fork failed\n", 1);
 		if (pid[i] == 0)
-			child_process(data, pipefd, i + 1,
-				lstsize_for_t_input(data->current));
+		{
+			if(data->current->type_input == HEREDOC)
+				main_here_doc(data, data->current->input);
+			else
+				child_process(data, pipefd, i + 1,
+					lstsize_for_t_input(data->current));
+		}
 		waitpid(pid[i], &status, 0);
 	}
 	return (status);
@@ -130,7 +114,7 @@ int	mainv2(t_data *data, int *pipefd, int i, pid_t *pid)
 void	mainv1(t_data *data)
 {
 	int		i;
-	int		status;
+	// int		status;
 	int		len_command;
 	int		pipefd[3];
 	
@@ -140,15 +124,17 @@ void	mainv1(t_data *data)
 	printf("len_command:%d\n", len_command);
 	while (i < len_command)
 	{
-		
-		status = mainv2(data, pipefd, i, pid);
+		// status =
+		mainv2(data, pipefd, i, pid);
 		if (i < len_command - 1)
 			close(pipefd[1]);
 		if (i > 0)
 			close(pipefd[2]);
 		pipefd[2] = pipefd[0];
-		if (WIFEXITED(status))
-			exit(WEXITSTATUS(status));
+		if(access("here_doc.txt", O_RDONLY) == 0)
+			unlink("here_doc.txt");
+		// if (WIFEXITED(status))
+			// exit(WEXITSTATUS(status));
 		data->current = data->current->next;
 		i++;
 	}

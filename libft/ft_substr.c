@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 09:58:54 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/11/18 10:59:09 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 10:38:52 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (!s)
 		return (NULL);
 	if (start > ft_strlen(s))
-		return (ft_strdup(""));
+		return (NULL);
 	if (len > ft_strlen(s) - start)
 		alloc_len = ft_strlen(s) - start;
 	else
