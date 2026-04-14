@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 15:33:55 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/14 19:51:39 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@
 	(*line_where) += j;
 	return (token);
 }*/
+/*
 char	*ft_getenv(char *name, t_env *env)
 {
 	t_env	*curr;
@@ -74,24 +75,12 @@ char	*ft_expand_var(char *str, t_env *env)
 		if (str[i] == '$' && str[i + 1] && str[i + 1] != ' ')
 		{
 			i++;
-			if (str[i] == '?') // cas special $?
-			{
-				var_val = 0;//ft_itoa(g_exit_status);
-				tmp = ft_strjoin(result, var_val);
-				free(result);
-				free(var_val);
-				result = tmp;
-				i++;
-			}
-			else
-			{
-				var_name = ft_extract_var_name(str, &i);
-				var_val = ft_getenv(var_name, env); // cherche dans env
-				free(var_name);
-				tmp = ft_strjoin(result, var_val ? var_val : "");
-				free(result);
-				result = tmp;
-			}
+			var_name = ft_extract_var_name(str, &i);
+			var_val = ft_getenv(var_name, env); // cherche dans env
+			free(var_name);
+			tmp = ft_strjoin(result, var_val ? var_val : "");
+			free(result);
+			result = tmp;
 		}
 		else
 		{
@@ -105,25 +94,50 @@ char	*ft_expand_var(char *str, t_env *env)
 	}
 	return (result);
 }
+*/
+
+//reprendre find_in_env dans env.c
+static char	*ft_expander(char *to_find, t_env *first)
+{
+	char	*res;
+	t_env	*curr;
+
+	res = NULL;
+	curr = first;
+	printf("to find === %s\n", to_find);
+	while (curr)
+	{
+		if (ft_strncmp(curr->Title, to_find, ft_strlen(curr->Title)) == 0)
+		{
+			res = ft_strdup(curr->content);
+			break ;
+		}	
+		curr = curr->next;
+	}
+	return (res);
+}
 
 //cherche la fin de guillemet
+//strjoin depuis la derniere expansion jusqu a la ou on est + decaler line_where jusqua apres le $...
 static char	*ft_extract_quoted(char *line, int *line_where, int expand, t_env *env)
 {
 	char	*content;
 	char	*result;
 	int		start;
 
-	(*line_where)++; 
+	(*line_where)++;
+	result = NULL;
 	start = *line_where;
 	while (line[*line_where] && line[*line_where] != line[start - 1])
-		(*line_where)++;
-	content = ft_substr(line, start, *line_where - start);
-	(*line_where)++;
-	if (expand)
 	{
-		result = ft_expand_var(content, env);
-		free(content);
-		return (result);
+		if (expand && line[*line_where] == '$')
+		{
+			if (!result)
+				result = ft_strjoin(ft_strdup(""), ft_substr(line, start, line_where - start));
+			else
+				result = ft_strjoin();
+		}
+		(*line_where)++;
 	}
 	return (content);
 }
@@ -134,14 +148,29 @@ static char	*ft_extract_word(char *line, int *line_where, t_env *env)
 	char	*content;
 	int		start;
 
+	content = NULL;
 	start = *line_where;
-	while (line[*line_where] && !ft_is_space_or_tab(line[*line_where])
-		&& !ft_is_redirect(line[*line_where])
-		&& !ft_is_d_quotes(line[*line_where])
-		&& !ft_is_s_quotes(line[*line_where]))
+	if (line[start] != '$')
+	{
+		while (line[*line_where] && !ft_is_space_or_tab(line[*line_where]) && !ft_is_redirect(line[*line_where]) && !ft_is_quotes(line[*line_where]))
+			(*line_where)++;
+		content = ft_substr(line, start, *line_where - start);
+	}
+	else if (line[*line_where] == '$')
+	{
 		(*line_where)++;
-	content = ft_substr(line, start, *line_where - start);
-	return (ft_expand_var(content, env));
+		start++; //skip le dalleur (amuhrikeune feuk yeauuuhr)
+		while (line[*line_where] && !ft_is_space_or_tab(line[*line_where]) && !ft_is_redirect(line[*line_where]) && !ft_is_quotes(line[*line_where]))
+		{
+			(*line_where)++;
+			if (line[*line_where] == '$')
+				break;
+		}
+		if ((*line_where - start) == 0)
+			return (ft_strdup(""));
+		content = ft_expander(ft_substr(line, start, *line_where - start), env);
+	}
+	return (content);
 }
 
 //set a redirect in a t_token
@@ -180,7 +209,7 @@ t_token *ft_put_token(char *line, int *line_where, t_env *env)
 	char	*segment;
 	char	*tmp;
 	int		i;
-
+	
 	token = ft_new_t_token();
 	if (!token)
 		return (NULL);
@@ -195,6 +224,7 @@ t_token *ft_put_token(char *line, int *line_where, t_env *env)
 			segment = ft_extract_quoted(line, &i, 0, env);
 		else
 			segment = ft_extract_word(line, &i, env);
+		printf("i = %d le char = %c, le segment = %s\n", i, line[i], segment);
 		if (!segment)
 		{
 			free(token->value);

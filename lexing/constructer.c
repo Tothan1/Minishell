@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/09 19:11:24 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 14:38:48 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/14 19:46:29 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,13 @@
 
 //typedef struct	s_input {
 //	char			**options;
-//	char			 *input;
+//	char			*input;
+//	t_redir			type_input;
 //	char			*output;
+//	t_redir			type_output;
 //	struct s_input	*next;
 //	struct s_input	*prev;
+//	t_redir			type;
 //}	t_input;
 t_input	*ft_new_t_input()
 {
@@ -32,6 +35,8 @@ t_input	*ft_new_t_input()
 	cmd->type = NONE;
 	cmd->input = NULL;
 	cmd->output = NULL;
+	cmd->type_input = NONE;
+	cmd->type_input = NONE;
 	return (cmd);
 }
 

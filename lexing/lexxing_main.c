@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 18:01:46 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/14 14:19:41 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,9 @@ t_token *ft_make_token_list(int i, t_token *first, char *line, t_data *data)
 {
 	t_token *next;
 	t_token	*prev;
+	t_env	*first_env;
 
+	first_env = data->env;
 	prev = NULL;
 	while (line[i])
     {
@@ -57,11 +59,11 @@ t_token *ft_make_token_list(int i, t_token *first, char *line, t_data *data)
 		if (ft_is_redirect(line[i]))
 			next = ft_put_redirect(&line[i], &i);
 		else
-			next = ft_put_token(&line[i], &i, data->env);
-		if (!next)
-			return (NULL);
+			next = ft_put_token(&line[i], &i, first_env);
 		if (!first)
 			first = next;
+		if (!next)
+			return (NULL); //free t_token ici + faire un retour d erreur
 		if (prev)
 			prev->next = next;
 		prev = next;
@@ -92,6 +94,5 @@ int	main_lexxing(char *line, t_data *data)
 	data->first = command;
 	data->current = command;
 	mainv1(data);
-	//mainv1(data);
 	return (0);
 }
