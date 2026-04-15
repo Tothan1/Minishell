@@ -6,11 +6,34 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 16:34:12 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:25:56 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+void	set_signal_action(int signal)
+{
+	struct sigaction	act;
+
+	ft_memset(&act, 0, sizeof(act));
+	if (signal == 0)
+		act.sa_handler = SIG_IGN;
+	else
+		act.sa_handler = SIG_DFL;
+	sigaction(SIGQUIT, &act, NULL);
+}
+
+void	initialise_main(t_data *data, t_env **env, char **envp)
+{
+	set_signal_action(0);
+	if (!envp[0])
+		envp = env_empty();
+	build_or_add_env(envp, &(*env));
+	data->env = (*env);
+	data->first = NULL;
+	data->current = NULL;
+}
 
 // FINIR CE MAIN
 int	main(int ac, char **av, char **envp)
@@ -22,12 +45,7 @@ int	main(int ac, char **av, char **envp)
 	(void)ac;
 	(void)av;
 	env = NULL;
-	if (!envp[0])
-		envp = env_empty();
-	build_or_add_env(envp, &env);
-	data.env = env;
-	data.first = NULL;
-	data.current = NULL;
+	initialise_main(&data, &env, envp);
 	while (1)
 	{
 		line = readline("Minishell>");
@@ -74,7 +92,7 @@ int	main(int ac, char **av, char **envp)
 			ft_exit(1, utils.line);
 		// printf("test\n");
 		initialise_test2(&command, &utils, env);
-		mainv1(&command);
+		start_exec(&command);
 		env = utils.env;  // resynchronise la tête
 		ft_free_tab(command.options);
 	//	if (!main_lexxing(line))

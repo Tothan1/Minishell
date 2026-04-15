@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 12:11:06 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 15:14:13 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,8 +116,9 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		printf("%d %s=%s\n", current->index, current->Title, current->content);
-		// printf("%s=%s", current->Title, current->content);
+		// printf("%d %s=%s\n", current->index, current->Title,
+		// current->content);
+		printf("%s=%s", current->Title, current->content);
 		if (j + 1 != len)
 			printf("\n");
 		current = current->next;

@@ -6,13 +6,11 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 14:59:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:29:51 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-
 
 void	manage_input_and_output(t_data *data, int input, int output)
 {
@@ -36,7 +34,6 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	// close(pipefd[fd.nb_dup1]);
 	dup2(input, 0);
 	dup2(output, 1);
-	// dup2(pipefd[fd.nb_dup2], fd.nb_dup2);
 	// close(pipefd[fd.nb_dup2]);
 	if (input != 0)
 		close(input);
@@ -70,23 +67,24 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 		output = pipefd[1];
 	manage_input_and_output(data, input, output);
 }
-int command_cd_export_or_unset(t_data *data)
+int	command_cd_export_or_unset(t_data *data)
 {
-	if((ft_strncmp(data->current->options[0], "cd",
+	if ((ft_strncmp(data->current->options[0], "cd",
 				ft_strlen(data->current->options[0])) == 0)
 		|| (ft_strncmp(data->current->options[0], "export",
 				ft_strlen(data->current->options[0])) == 0)
 		|| (ft_strncmp(data->current->options[0], "unset",
 				ft_strlen(data->current->options[0])) == 0))
-			return(1);
+		return (1);
 	else
-		return(0);
+		return (0);
 }
-int	mainv2(t_data *data, int *pipefd, int i, pid_t *pid)
+int	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
-	int	status=0;
+	int	status;
 
-	if (i < lstsize_for_t_input(data->current) - 1)
+	status = 0;
+	if (i < pipefd[3] - 1)
 	{
 		if (pipe(pipefd) == -1)
 			error_command(NULL, "Pipe failed\n", 1);
@@ -100,41 +98,40 @@ int	mainv2(t_data *data, int *pipefd, int i, pid_t *pid)
 			error_command(NULL, "Fork failed\n", 1);
 		if (pid[i] == 0)
 		{
-			if(data->current->type_input == HEREDOC)
+			if (data->current->type_input == HEREDOC)
 				main_here_doc(data, data->current->input);
 			else
-				child_process(data, pipefd, i + 1,
-					lstsize_for_t_input(data->current));
+				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		waitpid(pid[i], &status, 0);
 	}
 	return (status);
 }
 
-void	mainv1(t_data *data)
+void	start_exec(t_data *data, int len_command)
 {
 	int		i;
-	// int		status;
-	int		len_command;
-	int		pipefd[3];
-	
+	int		pipefd[4];
+	int		status;
+	pid_t	pid[pipefd[3]];
+
 	i = 0;
-	len_command = lstsize_for_t_input(data->current);
-	pid_t	pid[len_command];
-	printf("len_command:%d\n", len_command);
-	while (i < len_command)
+	pipefd[3] = len_command;
+	printf("len_command:%d\n", pipefd[3]);
+	while (i < pipefd[3])
 	{
-		// status =
-		mainv2(data, pipefd, i, pid);
-		if (i < len_command - 1)
+		status = start_process(data, pipefd, i, pid);
+		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
 		if (i > 0)
 			close(pipefd[2]);
 		pipefd[2] = pipefd[0];
-		if(access("here_doc.txt", O_RDONLY) == 0)
+		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
+		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGQUIT)
+			printf("Quit (core dumped)\n");
 		// if (WIFEXITED(status))
-			// exit(WEXITSTATUS(status));
+		// exit(WEXITSTATUS(status));
 		data->current = data->current->next;
 		i++;
 	}

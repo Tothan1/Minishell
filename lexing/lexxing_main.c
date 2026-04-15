@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 18:02:15 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:32:08 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,11 @@ t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 	return (first);
 }
 
-//fonction controle principale du lexxing
+// fonction controle principale du lexxing
 // < > << >> |
-//free tous les tokens ici en cas d erreur malloc a la ligne if (!tmp) 
-//gere toute les erreurs en vrai
-//erreur gerer sur le return (1);
+// free tous les tokens ici en cas d erreur malloc a la ligne if (!tmp)
+// gere toute les erreurs en vrai
+// erreur gerer sur le return (1);
 int	main_lexxing(char *line, t_data *data)
 {
 	t_token	*first;
@@ -62,6 +62,6 @@ int	main_lexxing(char *line, t_data *data)
 	ft_token_list_cleaner(first);
 	data->first = command;
 	data->current = command;
-	mainv1(data);
+	start_exec(data, lstsize_for_t_input(data->current));
 	return (0);
 }
