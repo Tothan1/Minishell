@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexxing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 09:59:04 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 19:25:09 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,13 @@ typedef struct s_token{
 	t_redir			type;
 	char			*value;
 	struct s_token	*next;
-//	struct s_token	*prev;
 }	t_token;
 
 //MAIN FUNCTION
 int		main_lexxing(char *line, t_data *data);
+
+//EXPANDER
+char	*ft_expander_main(char *line, t_env *env);
 
 //smaller function
 int		ft_is_redirect(char c);
@@ -80,16 +82,21 @@ int		ft_len_finder(char *line);
 //CLEANER
 void	ft_free_t_input(t_input *cmd);
 int		ft_token_list_cleaner(t_token *first);
-
+void	*ft_free_one_token(t_token *token);
 
 //tokenizer
-t_token	*ft_put_token(char *line, int *line_where);
+t_token	*ft_put_token(char *line, int *line_where, t_env *data);
 t_token	*ft_put_redirect(char *line, int *line_where);
 t_token	*ft_put_quotes(char *line, int *line_where);
 
 //command maker
 t_input	*ft_put_in_command(t_token *first);
 int		ft_is_type_redir(t_token *first);
+
+//struct maker
+t_input	*ft_new_t_input();
+t_token	*ft_new_t_token();
+
 
 //LIBFT
 char	*ft_substr(char const *s, unsigned int start, size_t len);

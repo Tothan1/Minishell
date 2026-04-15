@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 14:50:21 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 19:25:21 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,12 @@ typedef struct	s_env {
 	struct s_env	*previous;
 }	t_env;
 
+typedef struct	s_utils {
+	int	new_line;
+	char *line;
+	t_env *env;
+}	t_utils;
+
 typedef enum e_redir{
 	WORD,
 	PIPE,
@@ -42,10 +48,12 @@ typedef enum e_redir{
 typedef struct	s_input {
 	char			**options;
 	char			*input;
+	t_redir			type_input;
 	char			*output;
 	t_redir            type_input;
 	struct s_input	*next;
 	struct s_input	*prev;
+	t_redir			type;
 }	t_input;
 
 typedef struct	s_data{

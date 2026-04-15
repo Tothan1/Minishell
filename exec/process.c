@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 17:29:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 19:24:45 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	int	input;
 	int	output;
 
-	printf("nb_command%d\n", nb_command);
+	//printf("nb_command%d\n", nb_command);
 	if (data->current->input != NULL)
 		input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)

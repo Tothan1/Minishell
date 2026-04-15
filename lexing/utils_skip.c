@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 21:16:40 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 15:15:07 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/09 19:27:40 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_skip_to_next_quote(char *line)
 	while (line[i])
 	{
 		if (line[i] == quote)
-			return (i + 1);
+			return (i);
 		i++;
 	}
 	return (0);
@@ -58,7 +58,7 @@ int	ft_skip_word(char *line)
 	i = 0;
 	if (!line)
 		return (0);
-	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i]))
+	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i]) && !ft_is_quotes(line[i]))
 		i++;
 	return (i);
 }
