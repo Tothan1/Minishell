@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/14 18:25:14 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/15 11:45:38 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,7 +39,7 @@ SRC =	$(D_START)exit.c\
 	$(D_EXEC)error.c\
 	$(D_EXEC)process.c\
 	$(D_EXEC)process2.c\
-	$(D_EXEC)command_in_env.c\
+	$(D_EXEC)env2.c\
 	$(D_EXEC)here_doc.c\
 	$(D_LEX)cleaner.c\
 	$(D_LEX)command_maker.c\

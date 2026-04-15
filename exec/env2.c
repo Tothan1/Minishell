@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   command_in_env.c                                   :+:      :+:    :+:   */
+/*   env2.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 16:03:45 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 11:45:41 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	exec_command(t_input *command, t_env *env)
+void	command_in_env(t_input *command, t_env *env)
 {
 	char	**path;
 	char	*full_path;
@@ -36,5 +36,5 @@ void	exec_command(t_input *command, t_env *env)
 		free(full_path);
 	}
 	ft_free_tab(path);
-	error_exec(command, ": command not found", 127);
+	error_exec(command, "command not found", 127);
 }

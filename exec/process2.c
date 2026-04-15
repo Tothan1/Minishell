@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 16:11:59 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 12:12:23 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	redirection_in_child_process(t_data *data)
 			ft_strlen(data->current->options[0])) == 0)
 		command_pwd();
 	else
-		exec_command(data->current, data->env);
+		command_in_env(data->current, data->env);
 	printf("\n");
 	exit(0);
 }
@@ -36,7 +36,10 @@ void	redirection(t_data *data)
 		command_cd(data->current->options[1], data);
 	else if (ft_strncmp(data->current->options[0], "export",
 			ft_strlen(data->current->options[0])) == 0)
+	{
 		build_or_add_env(&data->current->options[1], &data->env);
+		// printf("\n\n\n\nexport arg:%s\n\n\n\n", data->current->options[2]);
+	}
 	else if (ft_strncmp(data->current->options[0], "unset",
 			ft_strlen(data->current->options[0])) == 0)
 		remove_env(&data->env, &data->current->options[1]);

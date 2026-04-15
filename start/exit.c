@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/15 11:32:32 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 11:47:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	ft_exit(int status, char *line, t_env *env)
 		free(tmp);
 		i++;
 	}
-	printf("nb_of_free:%d", i);
+	// printf("nb_of_free:%d", i);
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);
