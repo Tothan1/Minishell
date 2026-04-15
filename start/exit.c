@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 15:32:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 11:32:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,13 @@
 // free line et free la liste chaînée de l'env.
 void	ft_exit(int status, char *line, t_env *env)
 {
-	t_env *tmp;
-	int i = 0;
+	t_env	*tmp;
+	int		i;
+
+	i = 1;
 	while (env->previous != NULL)
 		env = env->previous;
-	while (env->next != NULL)
+	while (env != NULL)
 	{
 		tmp = env;
 		free(env->Title);
@@ -30,7 +32,7 @@ void	ft_exit(int status, char *line, t_env *env)
 		free(tmp);
 		i++;
 	}
-	// printf("nb_of_free:%d", i);
+	printf("nb_of_free:%d", i);
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);

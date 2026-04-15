@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 19:54:23 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 11:24:12 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,10 @@ t_env	*find_in_env(t_env *env, char *to_find)
 		return (NULL);
 	while (env->previous != NULL)
 		env = env->previous;
-	while (ft_strncmp(env->Title, to_find, ft_strlen(to_find)) != 0
+	while (ft_strncmp(env->Title, to_find, ft_strlen(env->Title)) != 0
 		&& env->next != NULL)
 		env = env->next;
-	if (ft_strncmp(env->Title, to_find, ft_strlen(to_find)) == 0)
+	if (ft_strncmp(env->Title, to_find, ft_strlen(env->Title)) == 0)
 		return (env);
 	else
 		return (NULL);
@@ -114,9 +114,8 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		// printf("%d %s=%s\n", current->n, current->Title,
-		// current->content);
-		printf("%s=%s", current->Title, current->content);
+		printf("%d %s=%s\n", current->index, current->Title, current->content);
+		// printf("%s=%s", current->Title, current->content);
 		if (j + 1 != len)
 			printf("\n");
 		current = current->next;
