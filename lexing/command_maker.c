@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 16:39:08 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/13 15:33:43 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,79 +14,42 @@
  
 //plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
 
-//typedef struct	s_input {
-//	char			**options;
-//	char			 *input;
-//	char			*output;
-//	struct s_input	*next;
-//	struct s_input	*prev;
-//}	t_input;
-static t_input *ft_new_t_input()
+static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 {
-	t_input *cmd;
-
-	cmd = malloc(sizeof(t_input));
-	if (!cmd)
-		return (NULL);
-	cmd->options = NULL;
-	cmd->next = NULL;
-	cmd->prev = NULL;
-	cmd->input = NULL;
-	cmd->output = NULL;
+	if (i == APPEND || i == REDIR_OUT)
+	{
+		cmd->output = ft_strdup(token->value);
+		cmd->type_output = i;
+	}
+	else if (i == HEREDOC || i == REDIR_IN)
+	{
+		cmd->input = ft_strdup(token->value);
+		cmd->type_input = i;
+	}
 	return (cmd);
 }
 
-static int	ft_next_redir_word(t_token *curr)
+static t_input	*ft_cmd_add_option(t_token *curr, t_input *cmd)
 {
-	int	i;
+	int		i;
+	int		j;
+	char	**new;
 
-	i = 1;
-	if (!curr)
-		return (0);
-	while (curr->next)
-	{
-		curr = curr->next;
-		if (curr->type == REDIR_IN || curr->type == REDIR_OUT || curr->type == PIPE)
-			return (i);
+	i = 0;
+	while (cmd->options && cmd->options[i])
 		i++;
-	}
-	return (i);
-}
-
-static t_input	*ft_first_cmd(t_input *cmd, t_token *curr, int *i)
-{
-	int	ac;
-	int	size;
-
-	size = (ft_next_redir_word(curr) + 1);
-	ac = 0;
-	cmd->options = malloc(sizeof(char *) * size);
-	if (!cmd->options)
-		return(NULL);
-	while (curr && ac < size && !ft_is_type_redir(curr))
-	{
-		cmd->options[ac] = ft_strdup(curr->value);
-		if (!cmd->options[ac])
-			return (ft_free_t_input(cmd), NULL); //+free ici
-		ac++;
-		curr = curr->next;
-	}
-	(*i) += ac;
-	cmd->options[ac] = NULL;
-	return (cmd);
-}
-
-t_token	*ft_get_to_i_token(t_token *curr, int i)
-{
-	int	j;
-
+	new = malloc(sizeof(char *) * (i + 2));
 	j = 0;
-	while (curr && j < i)
+	while (j < i)
 	{
-		curr = curr->next;
+		new[j] = cmd->options[j];
 		j++;
 	}
-	return (curr);
+	new[i] = ft_strdup(curr->value);
+	new[i + 1] = NULL;
+	free(cmd->options);
+	cmd->options = new;
+	return (cmd);
 }
 
 t_input	*ft_put_in_command(t_token *first)
@@ -94,24 +57,30 @@ t_input	*ft_put_in_command(t_token *first)
 	t_token *curr;
 	t_input	*cmd;
 	t_input	*first_command;
-	int		i;
+	t_redir	i;
 
 	curr = first;
 	cmd = ft_new_t_input();
 	first_command = cmd;
-	i = 0;
 	while (curr)
 	{
-		if (curr->type == WORD && i == 0)
-			return (ft_first_cmd(cmd, curr, &i));
-		//{
-		//	cmd->next = ft_new_t_input();
-		//	cmd = cmd->next;
-		//}
-		//curr = ft_get_to_i_token(curr, i);
-		//printf("\t i == %d\n", i);
-		//else if (ft_is_redirect(curr->type))
-		//curr = curr->next;
+		if (curr->type == WORD)
+			ft_cmd_add_option(curr, cmd);
+		else if (curr->type == APPEND || curr->type == REDIR_OUT || curr->type == REDIR_IN || curr->type == HEREDOC)
+		{
+			i = curr->type;
+			curr = curr->next; //decale apres le redir, donc mets sur le nom du fichier a redir en mode chill
+			if (!curr)
+				return (NULL);
+			ft_cmd_add_redir(curr, cmd, i);
+		}
+		else if (curr->type == PIPE)
+		{
+			cmd->next = ft_new_t_input();
+			cmd->next->prev = cmd;
+			cmd = cmd->next;
+		}
+		curr = curr->next;
 	}
 	return (first_command);
 }

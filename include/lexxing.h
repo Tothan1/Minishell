@@ -6,15 +6,16 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 09:59:04 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 20:29:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 /*#ifndef LEXXING_H
-# define LEXXING_H
+#define LEXXING_H
 
-# include <string.h>
-# include "../include/minishell.h"
+#include "../include/minishell.h"
+#include <string.h>
+
 */
 /*
 typedef enum e_redir{
@@ -38,67 +39,72 @@ typedef struct	s_input {
 	struct s_input	*prev;
 }	t_input;*/
 
-
-
-//struct des tokens
-typedef struct s_token{
+// struct des tokens
+typedef struct s_token
+{
 	t_redir			type;
 	char			*value;
 	struct s_token	*next;
-//	struct s_token	*prev;
-}	t_token;
+}					t_token;
 
-//MAIN FUNCTION
-int		main_lexxing(char *line, t_data *data);
+// MAIN FUNCTION
+int					main_lexxing(char *line, t_data *data);
 
-//smaller function
-int		ft_is_redirect(char c);
-int		ft_is_space_or_tab(char c);
-int		ft_is_quotes(char c);
-int		ft_is_d_quotes(char c);
-int		ft_is_s_quotes(char c);
+// EXPANDER
+char				*ft_expander_main(char *line, t_env *env);
 
-//token_maker
-t_token	*ft_token_make_pipe(t_token *token);
-t_token	*ft_token_make_redir_out(t_token *token);
-t_token	*ft_token_make_redir_in(t_token *token);
-t_token	*ft_token_make_append(t_token *token);
-t_token	*ft_token_make_heredoc(t_token *token);
+// smaller function
+int					ft_is_redirect(char c);
+int					ft_is_space_or_tab(char c);
+int					ft_is_quotes(char c);
+int					ft_is_d_quotes(char c);
+int					ft_is_s_quotes(char c);
 
-//checker
-int	ft_lexx_checker(t_token *first);
+// token_maker
+t_token				*ft_token_make_pipe(t_token *token);
+t_token				*ft_token_make_redir_out(t_token *token);
+t_token				*ft_token_make_redir_in(t_token *token);
+t_token				*ft_token_make_append(t_token *token);
+t_token				*ft_token_make_heredoc(t_token *token);
 
-//skippers
-int		ft_skip_redirect(char *line);
-int		ft_skip_word(char *line);
-int		ft_skip_space(char *line);
-int		ft_skip_to_next_quote(char *line);
+// checker
+int					ft_lexx_checker(t_token *first);
 
-//uncategorized
-int		ft_len_finder(char *line);
+// skippers
+int					ft_skip_redirect(char *line);
+int					ft_skip_word(char *line);
+int					ft_skip_space(char *line);
+int					ft_skip_to_next_quote(char *line);
 
-//CLEANER
-void	ft_free_t_input(t_input *cmd);
-int		ft_token_list_cleaner(t_token *first);
+// uncategorized
+int					ft_len_finder(char *line);
 
+// CLEANER
+void				ft_free_t_input(t_input *cmd);
+int					ft_token_list_cleaner(t_token *first);
+void				*ft_free_one_token(t_token *token);
 
-//tokenizer
-t_token	*ft_put_token(char *line, int *line_where);
-t_token	*ft_put_redirect(char *line, int *line_where);
-t_token	*ft_put_quotes(char *line, int *line_where);
+// tokenizer
+t_token				*ft_put_token(char *line, int *line_where, t_env *data);
+t_token				*ft_put_redirect(char *line, int *line_where);
+t_token				*ft_put_quotes(char *line, int *line_where);
 
-//command maker
-t_input	*ft_put_in_command(t_token *first);
-int		ft_is_type_redir(t_token *first);
+// command maker
+t_input				*ft_put_in_command(t_token *first);
+int					ft_is_type_redir(t_token *first);
 
-//LIBFT
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-size_t	ft_strlen(const char *s);
-char	*ft_strdup(const char *s);
-char	*ft_strdup(const char *s);
+// struct maker
+t_input				*ft_new_t_input(void);
+t_token				*ft_new_t_token(void);
 
-//test.c
-int		print_test(t_token *first);
-int		print_test2(t_input *first);
+// LIBFT
+char				*ft_substr(char const *s, unsigned int start, size_t len);
+size_t				ft_strlen(const char *s);
+char				*ft_strdup(const char *s);
+char				*ft_strdup(const char *s);
+
+// test.c
+int					print_test(t_token *first);
+int					print_test2(t_input *first);
 
 //#endif

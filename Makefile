@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/15 11:45:38 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/15 20:27:43 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,6 +43,7 @@ SRC =	$(D_START)exit.c\
 	$(D_EXEC)here_doc.c\
 	$(D_LEX)cleaner.c\
 	$(D_LEX)command_maker.c\
+	$(D_LEX)constructer.c\
 	$(D_LEX)lexx_checker.c\
 	$(D_LEX)lexxing_main.c\
 	$(D_LEX)tokenizer.c\
@@ -50,6 +51,7 @@ SRC =	$(D_START)exit.c\
 	$(D_LEX)utils_token_maker.c\
 	$(D_LEX)utils_what_is.c\
 	$(D_LEX)utils.c\
+	$(D_LEX)expander.c\
 	$(D_START)main.c
 
 OBJS = $(SRC:.c=.o)
