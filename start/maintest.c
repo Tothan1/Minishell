@@ -6,11 +6,32 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 15:13:59 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 20:59:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+t_input	*initialise_test_here_doc(t_input *command, t_data *data, t_env *env)
+{
+	t_input	*newlst;
+
+	newlst = malloc(sizeof(t_input));
+	// if (!newlst)
+	// return (NULL);
+	newlst->options = (char **)malloc(sizeof(char *) * (3));
+	newlst->options[0] = ft_strdup("wc");
+	newlst->options[1] = "-w";
+	newlst->options[2] = NULL;
+	newlst->type_input = HEREDOC;
+	newlst->input = "EOF";
+	newlst->output = NULL;
+	data->env = env;
+	newlst->next = NULL;
+	newlst->prev = NULL;
+	lstadd_back_for_t_input(&command, newlst);
+	return (command);
+}
 
 t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 {
@@ -21,10 +42,10 @@ t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 	// return (NULL);
 	newlst->options = (char **)malloc(sizeof(char *) * (3));
 	newlst->options[0] = ft_strdup("wc");
-	newlst->options[1] = "-l";
+	newlst->options[1] = "-w";
 	newlst->options[2] = NULL;
-	newlst->type_input = HEREDOC;
-	newlst->input = "EOF";
+	newlst->type_input = NONE;
+	newlst->input = NULL;
 	newlst->output = NULL;
 	data->env = env;
 	newlst->next = NULL;
@@ -40,11 +61,12 @@ t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
 	newlst = malloc(sizeof(t_input));
 	// if (!newlst)
 	// return (NULL);
-	newlst->options = (char **)malloc(sizeof(char *) * (3));
+	newlst->options = (char **)malloc(sizeof(char *) * (2));
 	newlst->options[0] = ft_strdup("ls");
-	newlst->options[1] = "-a";
-	newlst->options[2] = NULL;
+	// newlst->options[1] = "-a";
+	newlst->options[1] = NULL;
 	newlst->input = NULL;
+	newlst->type_input = NONE;
 	newlst->output = NULL;
 	data->env = env;
 	newlst->next = NULL;
@@ -88,14 +110,14 @@ t_input	*initialise_test4(t_input *command, t_data *data, t_env *env)
 	newlst->prev = NULL;
 	lstadd_back_for_t_input(&command, newlst);
 	return (command);
-} 
-/*
+}
+
 int	main(int ac, char **av, char **envp)
 {
-	t_env	*env;
 	char	*line;
-	int		i;
 	t_data	data;
+	t_env	*env;
+	int		i;
 
 	i = 0;
 	(void)ac;
@@ -109,11 +131,11 @@ int	main(int ac, char **av, char **envp)
 		if (line == NULL || ft_strncmp(line, "exit", 4) == 0)
 			ft_exit(1, line, env);
 		add_history(line);
-		data.current = initialise_test(data.current, &data, env);
 		data.current = initialise_test2(data.current, &data, env);
-		data.current = initialise_test3(data.current, &data, env);
-		data.current = initialise_test4(data.current, &data, env);
-		mainv1(&data);
+		data.current = initialise_test(data.current, &data, env);
+		// data.current = initialise_test4(data.current, &data, env);
+		// data.current = initialise_test3(data.current, &data, env);
+		start_exec(&data, lstsize_for_t_input(data.current));
 		env = data.env;
 		free(line);
 		ft_free_t_input(data.current);
@@ -122,21 +144,17 @@ int	main(int ac, char **av, char **envp)
 		i++;
 	}
 	return (1);
-}*/
-
+}
 // main pour tester le HEREDOC
-
-int	main(int ac, char **av, char **envp)
+/* int	main(int ac, char **av, char **envp)
 {
-	t_data data;
-	t_env	*env;
-	int i = 0;
+	i = 0;
 	(void)ac;
 	(void)av;
 	data.current = NULL;
 	env = NULL;
 	build_or_add_env(envp, &env);
-	data.env= env;
+	data.env = env;
 	while (i < 1)
 	{
 		data.current = initialise_test(data.current, &data, env);
@@ -154,7 +172,7 @@ int	main(int ac, char **av, char **envp)
 		// rl_on_new_line();
 	}
 	return (1);
-}
+} */
 /*
 	test de fonction de l'env avec BUILD_ADD_OR_ENV ET REMOVE_ENV
 int	main(int ac, char **av, char **envp)

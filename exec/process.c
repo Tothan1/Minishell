@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/04/15 17:29:51 by tle-rhun         ###   ########.fr       */
-=======
-/*   Updated: 2026/04/15 17:25:40 by lverschu         ###   ########.fr       */
->>>>>>> origin/Lucien-Parsing
+/*   Updated: 2026/04/15 21:05:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +113,7 @@ void	start_exec(t_data *data, int len_command)
 	int		i;
 	int		pipefd[4];
 	int		status;
-	pid_t	pid[pipefd[3]];
+	pid_t	pid[len_command];
 
 	i = 0;
 	pipefd[3] = len_command;

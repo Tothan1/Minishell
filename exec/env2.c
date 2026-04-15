@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 20:28:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 21:01:05 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	command_in_env(t_input *command, t_env *env)
 	if (env == NULL || ft_strncmp(env->Title, "PATH", 4) != 0)
 		error_exec(command, "No such file or directory", 127);
 	path = ft_split(env->content, ':');
-	while (path[nb_tab_path] != NULL) 	
+	while (path[nb_tab_path] != NULL)
 	{
 		full_path = ft_strjoin3(path[nb_tab_path], "/", command->options[0]);
 		if (access(full_path, X_OK) == 0)
