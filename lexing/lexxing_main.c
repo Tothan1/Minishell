@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 14:19:41 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/15 18:58:49 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,13 @@ int	main_lexxing(char *line, t_data *data)
 	t_token	*first;
 	t_input	*command;
 	int		i;
+	char	*expanded;
 
 	i = 0;
 	first = NULL;
-	first = ft_make_token_list(i, first, line, data);
+	expanded = ft_expander_main(line, data->env);
+	//free(line);
+	first = ft_make_token_list(i, first, expanded, data);
 	if (!first)
 		return (1);
 	if (ft_lexx_checker(first))
@@ -93,6 +96,7 @@ int	main_lexxing(char *line, t_data *data)
 	ft_token_list_cleaner(first);
 	data->first = command;
 	data->current = command;
-	mainv1(data);
+	lstsize_for_t_input(data->current);//les  nombres de commandes
+	start_exec(data);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 15:08:42 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:25:48 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	redirection_in_child_process(t_data *data);
 void	exec_command(t_input *command, t_env *env);
 void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
 			int len_command);
-void	mainv1(t_data *data);
+void	start_exec(t_data *data);
 
 /*built_in_commands*/
 void	print_env(t_env *env);

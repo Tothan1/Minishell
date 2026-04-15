@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 13:43:01 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:39:50 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,9 @@ typedef struct s_token{
 
 //MAIN FUNCTION
 int		main_lexxing(char *line, t_data *data);
+
+//EXPANDER
+char	*ft_expander_main(char *line, t_env *env);
 
 //smaller function
 int		ft_is_redirect(char c);

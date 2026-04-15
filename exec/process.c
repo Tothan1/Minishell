@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 15:15:49 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:25:40 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
 	// exit(WEXITSTATUS(status));
 }
 
-void	mainv1(t_data *data)
+void	start_exec(t_data *data)
 {
 	int i = 0;
 	int status;
