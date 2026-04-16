@@ -6,13 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 16:24:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/16 16:46:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-/* t_input	*initialise_test_here_doc(t_input *command, t_data *data,
+t_input	*initialise_test_here_doc(t_input *command, t_data *data,
 		t_env *env)
 {
 	t_input	*newlst;
@@ -145,16 +145,9 @@ int	main(int ac, char **av, char **envp)
 		i++;
 	}
 	return (1);
-} */
-
-int main (void)
-{
-	
-	char s[]="abc";
-	
-	printf("copy:%s\n", ft_strcpy_d_quote(s));
-	return(0);
 }
+
+
 // main pour tester le HEREDOC
 /* int	main(int ac, char **av, char **envp)
 {
