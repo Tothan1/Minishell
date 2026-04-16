@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/15 20:29:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/16 16:00:56 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,8 @@ int					main_lexxing(char *line, t_data *data);
 
 // EXPANDER
 char				*ft_expander_main(char *line, t_env *env);
+
+char				*ft_strcpy_d_quote(char *s);
 
 // smaller function
 int					ft_is_redirect(char c);

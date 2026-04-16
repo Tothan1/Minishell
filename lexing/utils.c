@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:08:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/09 19:32:11 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/16 16:18:10 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-//finds len until next space/tab/redirect
+// finds len until next space/tab/redirect
 int	ft_len_finder(char *line)
 {
 	int	i;
@@ -20,7 +20,33 @@ int	ft_len_finder(char *line)
 	if (!line)
 		return (0);
 	i = 0;
-	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i]) && !ft_is_quotes(line[i]))
+	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i])
+		&& !ft_is_quotes(line[i]))
 		i++;
 	return (i);
+}
+
+char	*ft_strcpy_d_quote(char *s)
+{
+	int		i;
+	char	*str;
+	char	*dup;
+
+	str = (char *)s;
+	i = 0;
+	while (str[i])
+		i++;
+	dup = (char *)malloc(sizeof(char) * (i + 3));
+	if (dup == NULL)
+		return (NULL);
+	dup[0] = '"';
+	i = 1;
+	while (str[i - 1] != '\0')
+	{
+		dup[i] = str[i - 1];
+		i++;
+	}
+	dup[i] = '"';
+	dup[i + 1] = '\0';
+	return (dup);
 }

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/15 20:29:53 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/16 16:15:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@
 # include "../libft/libft.h"
 # include "exec.h"
 # include "lexxing.h"
+# include <stdio.h>
 # include "struct.h"
 # include <fcntl.h>
 # include <limits.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <sys/types.h>
 # include <sys/wait.h>

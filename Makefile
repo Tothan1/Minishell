@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/15 21:01:08 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/16 16:11:31 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -52,7 +52,7 @@ SRC =	$(D_START)exit.c\
 	$(D_LEX)utils_what_is.c\
 	$(D_LEX)utils.c\
 	$(D_LEX)expander.c\
-	$(D_START)main.c
+	$(D_START)maintest.c
 
 OBJS = $(SRC:.c=.o)
 

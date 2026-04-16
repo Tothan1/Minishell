@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 21:01:05 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/16 16:16:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	command_in_env(t_input *command, t_env *env)
 	char	*full_path;
 	int		nb_tab_path;
 
-	set_signal_action(1);
+	// set_signal_action(1);
 	nb_tab_path = 0;
 	if (access(command->options[0], X_OK) == 0)
 		execve(command->options[0], command->options, NULL);
