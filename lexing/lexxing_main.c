@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 16:32:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/16 20:18:27 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,12 +82,19 @@ int	main_lexxing(char *line, t_data *data)
 	t_input	*command;
 	int		i;
 	char	*expanded;
+	t_token	*test;
 
 	i = 0;
 	first = NULL;
 	expanded = ft_expander_main(line, data->env);
 	// free(line);
 	first = ft_make_token_list(i, first, expanded, data);
+	test = first;
+	while (test)
+	{
+		//printf("contetn -> %s\n", test->value);
+		test = test->next;
+	}
 	if (!first)
 		return (1);
 	if (ft_lexx_checker(first))

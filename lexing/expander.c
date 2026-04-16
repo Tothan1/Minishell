@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 16:43:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/16 20:39:48 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,15 +53,16 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 	return (res);
 }
 
-static char *ft_extract_quoted(char *line, int *line_where, int expand, t_env *env)
+static char *ft_expand_quoted(char *line, int *line_where, int expand, t_env *env)
 {
 	char	*content;
 	char	*tmp;
-	char	*tmp2;
-	int		len;
+	char	*to_free;
+	//int		len;
 	int		start;
+	t_env	*truc;
 
-	(*line_where)++;
+	(*line_where)++; // skip quote
 	start = *line_where;
 	content = ft_strdup("");
 	while (line[*line_where] && line[*line_where] != line[start - 1]) //start - 1 == premiere quote
@@ -69,26 +70,26 @@ static char *ft_extract_quoted(char *line, int *line_where, int expand, t_env *e
 		if (expand && line[*line_where] == '$')
 		{
 			(*line_where)++;
-			len = ft_var_name_len(&line[*line_where]); 
-			tmp2 = ft_substr(line, *line_where, len);
-			tmp = ft_strjoin(content, ft_expander(tmp2, env, &(*line_where)));
-			free(tmp2);
-			free(content);
-			content = tmp;
-			(*line_where) += len;
+			to_free = ft_substr(line, (*line_where), ft_var_name_len(&line[*line_where]));
+			truc = find_in_env(env, to_free);
+			free(to_free);
+			to_free = content;
+			content = ft_strjoin(content, truc->content);
+			free(to_free);
+			(*line_where) += ft_var_name_len(&line[*line_where]);
 		}
 		else
 		{
-			tmp2 = ft_substr(line, *line_where, 1);
-			tmp = ft_strjoin(content, tmp2);
-			free(tmp2);
+			to_free = ft_substr(line, *line_where, 1);
+			tmp = ft_strjoin(content, to_free);
+			free(to_free);
 			free(content);
 			content = tmp;
 			(*line_where)++;
 		}
 	}
 	(*line_where)++; //deuxieme quote skip
-	return (content);
+	return (ft_strcpy_d_quote(content));
 }
 
 static char	*ft_worder(char *line, int *line_where)
@@ -100,7 +101,6 @@ static char	*ft_worder(char *line, int *line_where)
 	start = (*line_where);
 	while (line[*line_where] &&\
 		!ft_is_space_or_tab(line[*line_where])\
-		&& !ft_is_redirect(line[*line_where])\
 		&& !ft_is_quotes(line[*line_where])\
 		&& line[*line_where] != '$')
 		(*line_where)++;
@@ -126,9 +126,9 @@ char	*ft_expander_main(char *line, t_env *env)
 			temp = ft_expander(temp2, env, &line_where);
 		}
 		else if (ft_is_d_quotes(line[line_where]))
-			temp = ft_extract_quoted(line, &line_where, 1, env);
+			temp = ft_expand_quoted(line, &line_where, 1, env);
 		else if (ft_is_s_quotes(line[line_where]))
-			temp = ft_extract_quoted(line, &line_where, 0, env);
+			temp = ft_expand_quoted(line, &line_where, 0, env);
 		else
 			temp = ft_worder(line, &line_where);
 		res = ft_strjoin(res, temp);
@@ -140,8 +140,9 @@ char	*ft_expander_main(char *line, t_env *env)
 		}
 		//printf("line_where -> %d && char -> %c\n", line_where, line[line_where]);
 		//printf("\n\ttemp = %s|\n",temp); 
+		// printf("temp:%s\n", temp);
 		free(temp);
 	}
-	printf("res = %s|\n", res);
+	//printf("res = %s|\n", res);
 	return (res);
 }
