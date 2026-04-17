@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/15 19:10:45 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/16 15:14:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ static char *ft_extract_quoted(char *line, int *line_where, int expand, t_env *e
 			free(tmp2);
 			free(content);
 			content = tmp;
-			(*line_where) += len;
+			//(*line_where) += len;
 		}
 		else
 		{
