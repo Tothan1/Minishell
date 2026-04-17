@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/09 19:11:24 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 19:46:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 15:07:47 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,9 +52,7 @@ t_token	*ft_new_t_token()
 	token = malloc(sizeof(t_token));
 	if (!token)
 		return (NULL);
-	token->value = ft_strdup("");
-	if (!token->value)
-		return (NULL);
+	token->value = NULL;
 	token->next = NULL;
 	return (token);
 }

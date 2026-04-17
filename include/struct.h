@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 12:05:26 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 18:04:05 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ typedef struct s_data
 	t_env			*env;
 	int				new_line;
 	char			*line;
+	int				error_status;
 }					t_data;
 
 #endif

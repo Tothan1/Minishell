@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process2.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 12:14:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/17 18:13:37 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,9 @@ void	redirection_in_child_process(t_data *data)
 		command_pwd();
 	else
 		command_in_env(data->current, data->env);
-	printf("\n");
-	exit(0);
+	if (data->new_line == 1)
+		printf("\n");
+	data->new_line = 1;
 }
 
 void	redirection(t_data *data)

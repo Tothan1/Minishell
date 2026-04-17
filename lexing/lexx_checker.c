@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/08 15:14:57 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 16:08:12 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,10 @@ int	ft_lexx_checker(t_token *first)
 	{
 		next = curr->next;
 		if (ft_is_type_redir(curr) && ft_is_type_redir(next))
+		{
+			printf("bash: syntax error near unexpected token `%s%c\n", curr->value, 39);
 			return (1);
+		}
 		curr = next;
 	}
 	return (0);

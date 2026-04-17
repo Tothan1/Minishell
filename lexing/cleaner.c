@@ -6,22 +6,24 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 13:28:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 13:40:09 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 19:10:59 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 /*
-struct input
-typedef struct	s_input {
+typedef struct s_input
+{
 	char			**options;
 	char			*input;
+	t_redir			type_input;
 	char			*output;
-	t_redir			type;
+	t_redir			type_output;
 	struct s_input	*next;
 	struct s_input	*prev;
-}	t_input;
+	t_redir			type;
+}					t_input;
 */
 
 void	ft_free_t_input(t_input *cmd)
@@ -29,6 +31,8 @@ void	ft_free_t_input(t_input *cmd)
 	int		i;
 	t_input	*tmp;
 
+	if (!cmd)
+		return ;
 	while (cmd)
 	{
 		tmp = cmd;

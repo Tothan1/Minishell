@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 15:33:43 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 19:13:40 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,14 @@ static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 	{
 		cmd->output = ft_strdup(token->value);
 		cmd->type_output = i;
+		open(cmd->output, O_CREAT, 0644);
 	}
 	else if (i == HEREDOC || i == REDIR_IN)
 	{
 		cmd->input = ft_strdup(token->value);
 		cmd->type_input = i;
 	}
+	
 	return (cmd);
 }
 
