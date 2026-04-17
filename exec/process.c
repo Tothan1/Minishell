@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 21:05:42 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/17 15:17:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,7 @@ int	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		redirection(data);
 	else
 	{
+		set_signal_action(1);
 		pid[i] = fork();
 		if (pid[i] < 0)
 			error_command(NULL, "Fork failed\n", 1);
