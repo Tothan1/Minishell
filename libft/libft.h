@@ -6,12 +6,16 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 17:00:12 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/01/26 10:20:07 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 09:59:07 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 9
+# endif
 
 # include <stddef.h>
 # include <string.h>
@@ -94,4 +98,8 @@ int		ft_putbase(unsigned long nbr, char *base);
 int		ft_unsignedputnbr_fd(int n);
 int		ft_putnbr(int n);
 
+/* get_next_line*/
+char	*get_next_line(int fd);
+char	*ft_strjoin_limits(char *s1, char *s2, int limits);
+char	*ft_secondtab_limits(int i, char *newstr, char *s2, int limits);
 #endif /* LIBFT_H */

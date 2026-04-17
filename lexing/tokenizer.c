@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/15 17:46:18 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/16 20:18:44 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,24 +99,17 @@ char	*ft_expand_var(char *str, t_env *env)
 //cherche la fin de guillemet
 //strjoin depuis la derniere expansion jusqu a la ou on est + decaler line_where jusqua apres le $...
 //char valid dans le nom : lettres (maj et min), chiffres, underscore
-static char *ft_extract_quoted(char *line, int *line_where, int expand)
+static char *ft_extract_quoted(char *line, int *line_where)
 {
-	char	*content;
-	char	*tmp;
-	char	*tmp2;
+	char		*content;
 	int		start;
 
-	(void)expand;
 	(*line_where)++;
 	start = *line_where;
-	content = ft_strdup("");
+	content = NULL;
 	while (line[*line_where] && line[*line_where] != line[start - 1])
 		(*line_where)++;
-	tmp2 = ft_substr(line, *line_where, 1);
-	tmp = ft_strjoin(content, tmp2);
-	free(tmp2);
-	free(content);
-	content = tmp;
+	content = ft_substr(line, start , (*line_where) - start);
 	(*line_where)++;
 	return (content);
 }
@@ -135,20 +128,6 @@ static char	*ft_extract_word(char *line, int *line_where)
 			(*line_where)++;
 		content = ft_substr(line, start, *line_where - start);
 	}
-/*	else if (line[*line_where] == '$')
-	{
-		(*line_where)++;
-		start++; //skip le dalleur (amuhrikeune feuk yeauuuhr)
-		while (line[*line_where] && !ft_is_space_or_tab(line[*line_where]) && !ft_is_redirect(line[*line_where]) && !ft_is_quotes(line[*line_where]))
-		{
-			(*line_where)++;
-			if (line[*line_where] == '$')
-				break;
-		}
-		if ((*line_where - start) == 0)
-			return (ft_strdup(""));
-		content = ft_expander(ft_substr(line, start, *line_where - start), env);
-	}*/
 	return (content);
 }
 
@@ -196,21 +175,23 @@ t_token *ft_put_token(char *line, int *line_where, t_env *env )
 	token->value = ft_strdup("");
 	token->type = WORD;
 	i = 0;
+	segment = NULL;
+	//("la line = %s\n", line);
 	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i]))
 	{
-		if (ft_is_d_quotes(line[i]))
-			segment = ft_extract_quoted(line, &i, 1);
-		else if (ft_is_s_quotes(line[i]))
-			segment = ft_extract_quoted(line, &i, 0);
+		if (ft_is_quotes(line[i]))
+			segment = ft_extract_quoted(line, &i);
+		//if (segment)
+			//printf("PRE SEG %s\n", segment);
 		else
 			segment = ft_extract_word(line, &i);
-	//	printf("i = %d le char = %c, le segment = %s\n", i, line[i], segment);
 		if (!segment)
 		{
 			free(token->value);
 			free(token);
 			return (NULL);
 		}
+		//printf("i = %d le char = %c, le segment = %s\n", i, line[i], segment);
 		tmp = ft_strjoin(token->value, segment);
 		free(token->value);
 		free(segment);
@@ -219,22 +200,3 @@ t_token *ft_put_token(char *line, int *line_where, t_env *env )
 	*line_where += i;
 	return (token);
 }
-
-//PROBLEME ICI CA SKIP MAL LES MOTS AVEC LES QUOTES
-//will put in token a char *
-/*OLD ONE
-t_token	*ft_put_token(char *line, int *line_where)
-{
-	t_token	*token;
-
-	token = ft_new_t_token();
-	if (!token)
-		return (NULL);
-	(*line_where) += ft_skip_word(line);
-	token->value = ft_substr(line, 0, ft_len_finder(line));
-	if (!token->value)
-		return (NULL);
-	token->type = WORD;
-	return (token);
-}
-*/

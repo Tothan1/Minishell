@@ -5,12 +5,35 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/08 17:33:16 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/13 15:09:10 by lverschu         ###   ########.fr       */
+/*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
+/*   Updated: 2026/04/17 12:04:44 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+void	set_signal_action(int signal)
+{
+	struct sigaction	act;
+
+	ft_memset(&act, 0, sizeof(act));
+	if (signal == 0)
+		act.sa_handler = SIG_IGN;
+	else
+		act.sa_handler = SIG_DFL;
+	sigaction(SIGQUIT, &act, NULL);
+}
+
+void	initialise_main(t_data *data, t_env **env, char **envp)
+{
+	set_signal_action(0);
+	if (!envp[0])
+		envp = env_empty();
+	build_or_add_env(envp, &(*env));
+	data->env = (*env);
+	data->first = NULL;
+	data->current = NULL;
+}
 
 // FINIR CE MAIN
 int	main(int ac, char **av, char **envp)
@@ -22,10 +45,7 @@ int	main(int ac, char **av, char **envp)
 	(void)ac;
 	(void)av;
 	env = NULL;
-	build_or_add_env(envp, &env);
-	data.env = env;
-	data.first = NULL;
-	data.current = NULL;
+	initialise_main(&data, &env, envp);
 	while (1)
 	{
 		line = readline("Minishell>");
@@ -39,3 +59,51 @@ int	main(int ac, char **av, char **envp)
 	}
 	return (0);
 }
+
+/*
+int	main(int ac, char **av, char **envp)
+{
+	t_utils	utils;
+	t_env	*env;
+	t_input command;
+	int i = 0;
+	(void)ac;
+	(void)av;
+	env = NULL;
+	build_or_add_env(envp, &env);
+	while(i < 1)
+	{
+		utils.line = readline("\x1b[32mMinishell>\x1b[0m");
+		if (utils.line == NULL || ft_strncmp(utils.line, "exit", 4) == 0 )
+			ft_exit(1, utils.line);
+		// printf("test\n");
+		env = utils.env;  // resynchronise la tête
+		add_history(utils.line);
+		// utils.line = NULL;
+		// if(utils.new_line == 1)
+			rl_on_new_line();
+		i++;
+	}
+	i = 0;
+	while(i < 1)
+	{
+		utils.line = readline("\x1b[32mMinishella>\x1b[0m");
+		if (utils.line == NULL || ft_strncmp(utils.line, "exit", 4) == 0 )
+			ft_exit(1, utils.line);
+		// printf("test\n");
+		initialise_test2(&command, &utils, env);
+		start_exec(&command);
+		env = utils.env;  // resynchronise la tête
+		ft_free_tab(command.options);
+	//	if (!main_lexxing(line))
+	//		return(0); //faire un truc ici
+		add_history(utils.line);
+		free(utils.line);
+		// utils.line = NULL;
+		// if(utils.new_line == 1)
+			rl_on_new_line();
+		i++;
+	}
+
+	return (1);
+}*/

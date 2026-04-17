@@ -6,13 +6,18 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 17:25:48 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:04:28 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "struct.h"
 
+/*SIGNAL*/
+void	set_signal_action(int signal);
+
+int		parsing_export(char **verif, int j);
 /*ENV*/
+char	**env_empty(void);
 void	build_or_add_env(char **envp, t_env **env);
 t_env	*find_in_env(t_env *env, char *to_find);
 
@@ -22,10 +27,10 @@ void	error_command(char *command, char *error, int nb_exit);
 void	error_exec(t_input *command, char *msg_error, int status);
 void	redirection(t_data *data);
 void	redirection_in_child_process(t_data *data);
-void	exec_command(t_input *command, t_env *env);
-void	child_process(t_data *data, int *pipefd, int old_pipe, int nb_command,
+void	command_in_env(t_input *command, t_env *env);
+void	child_process(t_data *data, int *pipefd, int nb_command,
 			int len_command);
-void	start_exec(t_data *data);
+void	start_exec(t_data *data, int len_command);
 
 /*built_in_commands*/
 void	print_env(t_env *env);

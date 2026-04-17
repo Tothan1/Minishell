@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 15:08:28 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:04:20 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ t_env	*lstnew(char *title, char *content, int index)
 		return (NULL);
 	newlst->Title = title;
 	newlst->content = content;
-	newlst->next = NULL;
 	newlst->index = index;
+	newlst->next = NULL;
 	newlst->previous = NULL;
 	return (newlst);
 }

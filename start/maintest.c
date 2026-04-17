@@ -6,13 +6,34 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/11 17:06:47 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/16 16:46:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-/*
+t_input	*initialise_test_here_doc(t_input *command, t_data *data,
+		t_env *env)
+{
+	t_input	*newlst;
+
+	newlst = malloc(sizeof(t_input));
+	// if (!newlst)
+	// return (NULL);
+	newlst->options = (char **)malloc(sizeof(char *) * (3));
+	newlst->options[0] = ft_strdup("wc");
+	newlst->options[1] = "-w";
+	newlst->options[2] = NULL;
+	newlst->type_input = HEREDOC;
+	newlst->input = "EOF";
+	newlst->output = NULL;
+	data->env = env;
+	newlst->next = NULL;
+	newlst->prev = NULL;
+	lstadd_back_for_t_input(&command, newlst);
+	return (command);
+}
+
 t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
@@ -21,17 +42,19 @@ t_input	*initialise_test(t_input *command, t_data *data, t_env *env)
 	// if (!newlst)
 	// return (NULL);
 	newlst->options = (char **)malloc(sizeof(char *) * (3));
-	newlst->options[0] = ft_strdup("echo");
-	newlst->options[1] = "test";
+	newlst->options[0] = ft_strdup("wc");
+	newlst->options[1] = "-w";
 	newlst->options[2] = NULL;
+	newlst->type_input = NONE;
 	newlst->input = NULL;
-	newlst->output = "test2.txt";
+	newlst->output = NULL;
 	data->env = env;
 	newlst->next = NULL;
 	newlst->prev = NULL;
 	lstadd_back_for_t_input(&command, newlst);
 	return (command);
 }
+
 t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
 {
 	t_input	*newlst;
@@ -39,11 +62,12 @@ t_input	*initialise_test2(t_input *command, t_data *data, t_env *env)
 	newlst = malloc(sizeof(t_input));
 	// if (!newlst)
 	// return (NULL);
-	newlst->options = (char **)malloc(sizeof(char *) * (3));
+	newlst->options = (char **)malloc(sizeof(char *) * (2));
 	newlst->options[0] = ft_strdup("ls");
-	newlst->options[1] = "-a";
-	newlst->options[2] = NULL;
+	// newlst->options[1] = "-a";
+	newlst->options[1] = NULL;
 	newlst->input = NULL;
+	newlst->type_input = NONE;
 	newlst->output = NULL;
 	data->env = env;
 	newlst->next = NULL;
@@ -91,15 +115,10 @@ t_input	*initialise_test4(t_input *command, t_data *data, t_env *env)
 
 int	main(int ac, char **av, char **envp)
 {
+	char	*line;
 	t_data	data;
 	t_env	*env;
-	char	*line;
 	int		i;
-	t_data	data;
-	t_env	*env;
-	char	*line;
-	int		i;
-	t_data	data;
 
 	i = 0;
 	(void)ac;
@@ -113,11 +132,11 @@ int	main(int ac, char **av, char **envp)
 		if (line == NULL || ft_strncmp(line, "exit", 4) == 0)
 			ft_exit(1, line, env);
 		add_history(line);
+		data.current = initialise_test2(data.current, &data, env);
 		data.current = initialise_test(data.current, &data, env);
-		// data.current = initialise_test2(data.current, &data, env);
-		// data.current = initialise_test3(data.current, &data, env);
 		// data.current = initialise_test4(data.current, &data, env);
-		mainv1(&data);
+		// data.current = initialise_test3(data.current, &data, env);
+		start_exec(&data, lstsize_for_t_input(data.current));
 		env = data.env;
 		free(line);
 		ft_free_t_input(data.current);
@@ -126,32 +145,37 @@ int	main(int ac, char **av, char **envp)
 		i++;
 	}
 	return (1);
-} */
+}
+
+
 // main pour tester le HEREDOC
-
-
-
-int	main(int ac, char **av, char **envp)
+/* int	main(int ac, char **av, char **envp)
 {
-	t_data data;
-
+	i = 0;
 	(void)ac;
 	(void)av;
-	(void)envp;
-	while (1)
+	data.current = NULL;
+	env = NULL;
+	build_or_add_env(envp, &env);
+	data.env = env;
+	while (i < 1)
 	{
-		main_here_doc(&data, "EOF");
+		data.current = initialise_test(data.current, &data, env);
+		// data.current = initialise_test2(data.current, &data, env);
+		// data.current = initialise_test3(data.current, &data, env);
+		// data.current = initialise_test4(data.current, &data, env);
+		// main_here_doc(&data, "EOF");
+		mainv1(&data);
 		// data.current = initialise_test(data.current, &data, env);
 		// data.current = initialise_test2(data.current, &data, env);
 		// data.current = initialise_test3(data.current, &data, env);
 		// data.current = initialise_test4(data.current, &data, env);
-		// mainv1(&data);
 		// ft_free_t_input(data.current);
 		// if(utils.new_line == 1)
 		// rl_on_new_line();
 	}
 	return (1);
-}
+} */
 /*
 	test de fonction de l'env avec BUILD_ADD_OR_ENV ET REMOVE_ENV
 int	main(int ac, char **av, char **envp)

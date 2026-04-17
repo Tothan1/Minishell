@@ -6,20 +6,36 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/11 16:50:37 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/15 15:14:13 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+char	**env_empty(void)
+{
+	char	**envp;
+	char	cwd[PATH_MAX];
+
+	getcwd(cwd, sizeof(cwd));
+	envp = (char **)malloc(sizeof(char *) * (4));
+	envp[0] = ft_strjoin("PWD=", cwd);
+	envp[1] = "SHLVL=1";
+	envp[2] = ft_strjoin3("_=", cwd, "/./minishell");
+	envp[3] = NULL;
+	return (envp);
+}
+
 t_env	*find_in_env(t_env *env, char *to_find)
 {
+	if (env == NULL)
+		return (NULL);
 	while (env->previous != NULL)
 		env = env->previous;
-	while (ft_strncmp(env->Title, to_find, ft_strlen(to_find)) != 0
+	while (ft_strncmp(env->Title, to_find, ft_strlen(env->Title)) != 0
 		&& env->next != NULL)
 		env = env->next;
-	if (ft_strncmp(env->Title, to_find, ft_strlen(to_find)) == 0)
+	if (ft_strncmp(env->Title, to_find, ft_strlen(env->Title)) == 0)
 		return (env);
 	else
 		return (NULL);
@@ -29,30 +45,32 @@ void	build_or_add_env(char **to_add, t_env **env)
 {
 	int		j;
 	int		i;
-	int		index;
+	int		n;
 	char	*title;
 
 	j = 0;
-	index = 0;
+	n = 0;
 	if (lstlast(*env) != NULL)
-		index = lstlast(*env)->index;
+		n = lstlast(*env)->index;
 	while (to_add != NULL && to_add[j] != NULL)
 	{
 		i = 0;
-		if (ft_strchr(to_add[j], '=') != NULL)
+		if (ft_strchr(to_add[j], '=') != NULL && !parsing_export(to_add, j))
 		{
-			if (ft_isalpha(to_add[j][0]) == 0 && to_add[j][0] != '_')
-			{
-				msg_error("export", "not a valid identifier\n");
-				break ;
-			}
 			while (to_add[j][i] != '=')
 				i++;
 			title = ft_substr(to_add[j], 0, i);
-			index++;
-			lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]),
-					index));
-			// free(title);
+			n++;
+			if (find_in_env(*env, title) == NULL)
+				lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]),
+						n));
+			else
+			{
+				free(find_in_env(*env, title)->content);
+				find_in_env(*env, title)->content = ft_strdup(&to_add[j][i
+						+ 1]);
+				free(title);
+			}
 		}
 		j++;
 	}
@@ -100,7 +118,9 @@ void	print_env(t_env *env)
 	{
 		// printf("%d %s=%s\n", current->index, current->Title,
 		// current->content);
-		printf("%s=%s\n", current->Title, current->content);
+		printf("%s=%s", current->Title, current->content);
+		if (j + 1 != len)
+			printf("\n");
 		current = current->next;
 		// free(tempstack_a);
 		// free(tempstack_b);

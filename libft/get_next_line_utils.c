@@ -6,25 +6,14 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 13:49:06 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/12/08 17:51:14 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/14 10:02:54 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "libft.h"
 
-size_t	ft_strlen(char *s)
-{
-	size_t	i;
 
-	i = 0;
-	if (!s)
-		return (0);
-	while (s[i])
-		i++;
-	return (i);
-}
-
-char	*ft_secondtab(int i, char *newstr, char *s2, int limits)
+char	*ft_secondtab_limits(int i, char *newstr, char *s2, int limits)
 {
 	int	b;
 
@@ -39,7 +28,7 @@ char	*ft_secondtab(int i, char *newstr, char *s2, int limits)
 	return (newstr);
 }
 
-char	*ft_strjoin(char *s1, char *s2, int limits)
+char	*ft_strjoin_limits(char *s1, char *s2, int limits)
 {
 	int		i;
 	int		len;
@@ -57,30 +46,5 @@ char	*ft_strjoin(char *s1, char *s2, int limits)
 		newstr[i] = s1[i];
 		i++;
 	}
-	return (ft_secondtab(i, newstr, s2, limits));
-}
-
-char	*ft_substr(char *str, unsigned int start, size_t len)
-{
-	size_t	i;
-	size_t	alloc_len;
-	char	*newstr;
-
-	if (!str)
-		return (NULL);
-	if (len > ft_strlen(str) - start)
-		alloc_len = ft_strlen(str) - start;
-	else
-		alloc_len = len;
-	newstr = (char *)malloc(sizeof(char) * (alloc_len + 1));
-	if (newstr == NULL)
-		return (NULL);
-	i = 0;
-	while (i < alloc_len && i < (ft_strlen(str)))
-	{
-		newstr[i] = str[i + start];
-		i++;
-	}
-	newstr[i] = '\0';
-	return (newstr);
+	return (ft_secondtab_limits(i, newstr, s2, limits));
 }

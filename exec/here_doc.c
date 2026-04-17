@@ -6,41 +6,56 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 16:28:03 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:04:14 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	exec_here_doc(t_data *data, char **input_user)
+void	exec_here_doc(t_data *data, char *last_input_user, char *all_input_user)
 {
-	(void)data;
+	char	*input;
+	int		tmp;
+
+	// (void)data;
 	// à modifier car ça va enlever la commande et les options de l'here doc donc à voire
-	data->first->options = input_user;
-	exec_command(data->first, data->env);
+	// data->first->input = last_input_user;
+	// command_in_env(data->first, data->env);
+	input = "here_doc.txt";
+	tmp = open(input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+	data->current->input = input;
+	ft_putstr_fd(all_input_user, tmp);
+	close(tmp);
+	// printf("last_input_user:%s\n", last_input_user);
+	// printf("all_input_user:%s\n", all_input_user);
+	free(last_input_user);
+	free(all_input_user);
+	// printf("%s", data->first->input);
+	child_process(data, NULL, 1, 1);
+	// utiliser la fonction unlink pour supp mon fichier
 	exit(1);
 }
-
 void	main_here_doc(t_data *data, char *delimiter)
 {
-	char *line;
-	char **input_user;
-	int i = 2;
+	char	*last_input_user;
+	char	*all_input_user;
+	char	*tmp;
 
-	line = readline(">");
-	input_user = (char **)malloc(sizeof(char *) * (2));
-	input_user[0] = line;
-	input_user[1] = NULL;
-	while (ft_strncmp(line, delimiter, ft_strlen(delimiter)) != 0)
+	ft_putchar_fd('>', 0);
+	last_input_user = get_next_line(0);
+	all_input_user = ft_strjoin(last_input_user, "");
+	while (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 	{
-		// ft_free_t_input(data.first);
-		// free(line);
-		line = readline(">");
-		input_user = realloc(input_user, i + 1);
-		input_user[i] = ft_strdup(line);
-		input_user[i + 1] = NULL;
-		i++;
-		free(line);
+		free(last_input_user);
+		ft_putchar_fd('>', 0);
+		last_input_user = get_next_line(0);
+		tmp = all_input_user;
+		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
+		{
+			all_input_user = ft_strjoin(tmp, last_input_user);
+			free(tmp);
+		}
 	}
-	exec_here_doc(data, input_user);
+	// get_next_line(-1);
+	exec_here_doc(data, last_input_user, all_input_user);
 }
