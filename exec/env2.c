@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 15:17:17 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/17 15:44:46 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ void	command_in_env(t_input *command, t_env *env)
 	char	*full_path;
 	int		nb_tab_path;
 
+	set_signal_action_sigquit(1);
 	envp = struct_to_array(env);
 	nb_tab_path = 0;
 	exec_command(command->options[0], command->options, envp);

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/17 15:19:05 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/17 16:09:33 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,24 +29,28 @@ void sigint_handler2(int signal)
 		printf("\n");
 }
 
-void	set_signal_action(int signal)
+void	set_signal_action_sigint(int from)
 {
-	struct sigaction	act;
 	struct sigaction	act_SIGINT;
 
-	ft_memset(&act, 0, sizeof(act));
 	ft_memset(&act_SIGINT, 0, sizeof(act_SIGINT));
-	if (signal == 0)
-		act.sa_handler = SIG_IGN;
-	else
-		act.sa_handler = SIG_DFL;
-	if (signal == 0)
+	if (from == 0)
 		act_SIGINT.sa_handler = sigint_handler;
 	else
 		act_SIGINT.sa_handler = sigint_handler2;
-		// act_SIGINT.sa_handler = SIG_DFL;
-	sigaction(SIGQUIT, &act, NULL);
 	sigaction(SIGINT, &act_SIGINT, NULL);
+}
+
+void	set_signal_action_sigquit(int from)
+{
+	struct sigaction	act;
+
+	ft_memset(&act, 0, sizeof(act));
+	if (from == 0)
+		act.sa_handler = SIG_IGN;
+	else
+		act.sa_handler = SIG_DFL;
+	sigaction(SIGINT, &act, NULL);
 }
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
@@ -69,10 +73,11 @@ int	main(int ac, char **av, char **envp)
 	(void)ac;
 	(void)av;
 	env = NULL;
+	set_signal_action_sigint(0);
+	set_signal_action_sigquit(0);
 	initialise_main(&data, &env, envp);
 	while (1)
 	{
-		set_signal_action(0);
 		line = readline("Minishell>");
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
 			ft_exit(1, line, env);
