@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 19:24:26 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:04:14 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,9 @@ void	exec_here_doc(t_data *data, char *last_input_user, char *all_input_user)
 }
 void	main_here_doc(t_data *data, char *delimiter)
 {
-	char *last_input_user;
-	char *all_input_user;
-	char *tmp;
+	char	*last_input_user;
+	char	*all_input_user;
+	char	*tmp;
 
 	ft_putchar_fd('>', 0);
 	last_input_user = get_next_line(0);

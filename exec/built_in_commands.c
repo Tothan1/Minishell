@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   built_in_commands.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 18:08:23 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/16 20:44:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,26 +29,16 @@ void	command_cd(char *path, t_data *data)
 void	command_echo(t_input *input, char **print, t_data *data)
 {
 	int	j;
-//	int	i;
 
 	j = 0;
 	if (ft_strncmp(input->options[0], "-n", 2) == 0)
 		data->new_line = 0;
 	while (print[j] != NULL)
 	{
-		//i = 0;
-	//	while (print[j]/*[i]*/)
-	//	{
-			//if (print[j][i] == '$')
-		//		i += expender(data->env, &print[j][i + 1]) + 1;
-			ft_putstr_fd(print[j], 1);
-		//	i++;
-	//	}
+		ft_putstr_fd(print[j], 1);
 		j++;
 		if (print[j])
 			ft_putchar_fd(' ', 1);
-		// if (!print[j])
-		// break ;
 	}
 }
 

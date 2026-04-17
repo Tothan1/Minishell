@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 19:24:45 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:04:25 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	int	input;
 	int	output;
 
-	//printf("nb_command%d\n", nb_command);
+	// printf("nb_command%d\n", nb_command);
 	if (data->current->input != NULL)
 		input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
@@ -113,7 +113,7 @@ void	start_exec(t_data *data, int len_command)
 	int		i;
 	int		pipefd[4];
 	int		status;
-	pid_t	pid[pipefd[3]];
+	pid_t	pid[len_command];
 
 	i = 0;
 	pipefd[3] = len_command;

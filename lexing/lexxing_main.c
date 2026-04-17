@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/15 19:25:49 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:04:39 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,17 +42,17 @@ t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
 }
 */
 
-//new one
-t_token *ft_make_token_list(int i, t_token *first, char *line, t_data *data)
+// new one
+t_token	*ft_make_token_list(int i, t_token *first, char *line, t_data *data)
 {
-	t_token *next;
+	t_token	*next;
 	t_token	*prev;
 	t_env	*first_env;
 
 	first_env = data->env;
 	prev = NULL;
 	while (line[i])
-    {
+	{
 		i += ft_skip_space(&line[i]);
 		if (!line[i])
 			break ;
@@ -63,7 +63,7 @@ t_token *ft_make_token_list(int i, t_token *first, char *line, t_data *data)
 		if (!first)
 			first = next;
 		if (!next)
-			return (NULL); //free t_token ici + faire un retour d erreur
+			return (NULL); // free t_token ici + faire un retour d erreur
 		if (prev)
 			prev->next = next;
 		prev = next;
@@ -82,12 +82,19 @@ int	main_lexxing(char *line, t_data *data)
 	t_input	*command;
 	int		i;
 	char	*expanded;
+	t_token	*test;
 
 	i = 0;
 	first = NULL;
 	expanded = ft_expander_main(line, data->env);
-	//free(line);
+	// free(line);
 	first = ft_make_token_list(i, first, expanded, data);
+	test = first;
+	while (test)
+	{
+		//printf("contetn -> %s\n", test->value);
+		test = test->next;
+	}
 	if (!first)
 		return (1);
 	if (ft_lexx_checker(first))

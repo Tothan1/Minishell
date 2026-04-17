@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 18:14:55 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 19:26:30 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/17 12:05:35 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ size_t	ft_strlen(const char *s)
 	size_t	i;
 
 	i = 0;
-	if (!s)
+	if (!s || !s[i])
 		return (0);
 	while (s[i])
 		i++;
@@ -25,7 +25,7 @@ size_t	ft_strlen(const char *s)
 }
 
 /* #include <stdio.h>
-int main(void)
+int	main(void)
 	{
 	const char str[] = "salut";
 	printf("%zu", ft_strlen(str));
