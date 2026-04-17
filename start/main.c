@@ -6,55 +6,48 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/17 16:09:33 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/17 17:43:16 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+int g_status = 0;
 
 void sigint_handler(int signal)
 {
-	if (signal == SIGINT)
+	(void) signal;
+	if (g_status == 0)
 	{
 		printf("\nr");
-		rl_on_new_line(); 
-		rl_replace_line("", 0);
-		rl_redisplay();
+		return ;
 	}
-}
-void sigint_handler2(int signal)
-{
-	if (signal == SIGINT)
-		printf("\n");
-}
-
-void	set_signal_action_sigint(int from)
-{
-	struct sigaction	act_SIGINT;
-
-	ft_memset(&act_SIGINT, 0, sizeof(act_SIGINT));
-	if (from == 0)
-		act_SIGINT.sa_handler = sigint_handler;
-	else
-		act_SIGINT.sa_handler = sigint_handler2;
-	sigaction(SIGINT, &act_SIGINT, NULL);
+	printf("\nr");
+	rl_on_new_line(); 
+	rl_replace_line("", 0);
+	rl_redisplay();
 }
 
-void	set_signal_action_sigquit(int from)
+void	set_signal_action(int signal)
 {
 	struct sigaction	act;
+	struct sigaction	act_SIGINT;
 
 	ft_memset(&act, 0, sizeof(act));
-	if (from == 0)
+	ft_memset(&act_SIGINT, 0, sizeof(act_SIGINT));
+	if (signal == 0)
 		act.sa_handler = SIG_IGN;
 	else
 		act.sa_handler = SIG_DFL;
-	sigaction(SIGINT, &act, NULL);
+	act_SIGINT.sa_handler = sigint_handler;
+		// act_SIGINT.sa_handler = SIG_DFL;
+	sigaction(SIGQUIT, &act, NULL);
+	sigaction(SIGINT, &act_SIGINT, NULL);
 }
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
 {
+	set_signal_action(0);
 	if (!envp[0])
 		envp = env_empty();
 	build_or_add_env(envp, &(*env));
@@ -73,12 +66,12 @@ int	main(int ac, char **av, char **envp)
 	(void)ac;
 	(void)av;
 	env = NULL;
-	set_signal_action_sigint(0);
-	set_signal_action_sigquit(0);
 	initialise_main(&data, &env, envp);
 	while (1)
 	{
+		g_status = 1;
 		line = readline("Minishell>");
+		g_status = 0;
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
 			ft_exit(1, line, env);
 		add_history(line);

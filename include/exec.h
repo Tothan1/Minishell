@@ -6,15 +6,14 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 15:39:50 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/17 17:41:51 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "struct.h"
 
 /*SIGNAL*/
-void	set_signal_action_sigint(int from);
-void	set_signal_action_sigquit(int from);
+void	set_signal_action(int signal);
 
 int		parsing_export(char **verif, int j);
 /*ENV*/
