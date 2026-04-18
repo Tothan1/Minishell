@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 14:17:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 15:08:50 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,7 +125,8 @@ void	start_exec(t_data *data, int len_command)
 		pipefd[2] = pipefd[0];
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
-		if (WIFSIGNALED(data->error_status)
+		if (len_command == 1 && !command_cd_export_or_unset(data)
+			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
 			printf("Quit (core dumped)\n");
 		// if (WIFEXITED(status))
