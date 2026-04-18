@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 12:00:16 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 14:17:40 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		else
 			waitpid(pid[i], &status, 0);
 		data->error_status = WEXITSTATUS(status);
-		printf("\ncode de status de la commande actuelle:%d\n",
+		printf("code de status de la commande actuelle:%d\n",
 			data->error_status);
 	}
 }
