@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 11:21:01 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 15:54:38 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,5 @@ void	command_in_env(t_input *command, t_env *env)
 	}
 	ft_free_tab(path);
 	ft_free_tab(envp);
-	error_exec(command, "command not founda", 127);
+	error_exec(command, "command not found", 127);
 }

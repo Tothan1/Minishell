@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 15:14:57 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 16:14:53 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,16 @@ void	command_cd(char *path, t_data *data)
 			msg_error("cd", "HOME not set");
 	}
 	else if (path != NULL && chdir(path) != 0)
+	{
+		data->error_status = 1;
 		msg_error(join, "No such file or directory");
+	}
 	else
 	{
 		free(find_in_env(data->env, "OLDPWD")->content);
 		find_in_env(data->env, "OLDPWD")->content = find_in_env(data->env,
 				"PWD")->content;
 		getcwd(cwd, sizeof(cwd));
-		// free(find_in_env(data->env, "PWD")->content);
 		find_in_env(data->env, "PWD")->content = ft_strdup(cwd);
 	}
 	free(join);
@@ -53,12 +55,5 @@ void	command_echo(t_input *input, char **print, t_data *data)
 		if (print[j])
 			ft_putchar_fd(' ', 1);
 	}
-}
-
-void	command_pwd(void)
-{
-	char	cwd[PATH_MAX];
-
-	getcwd(cwd, sizeof(cwd));
-	printf("%s", cwd);
+	data->error_status = 0;
 }

@@ -6,24 +6,24 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/18 10:43:14 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 16:45:31 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-int g_status = 0;
+int		g_status = 0;
 
-void sigint_handler(int signal)
+void	sigint_handler(int signal)
 {
-	(void) signal;
+	(void)signal;
 	if (g_status == 0)
 	{
-		printf("\nr");
+		printf("\n");
 		return ;
 	}
-	printf("\nr");
-	rl_on_new_line(); 
+	printf("\n");
+	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
 }
@@ -40,7 +40,7 @@ void	set_signal_action(int signal)
 	else
 		act.sa_handler = SIG_DFL;
 	act_SIGINT.sa_handler = sigint_handler;
-		// act_SIGINT.sa_handler = SIG_DFL;
+	// act_SIGINT.sa_handler = SIG_DFL;
 	sigaction(SIGQUIT, &act, NULL);
 	sigaction(SIGINT, &act_SIGINT, NULL);
 }
@@ -50,7 +50,7 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	set_signal_action(0);
 	if (!envp[0])
 		envp = env_empty();
-	build_or_add_env(envp, &(*env));
+	build_or_add_env(envp, &(*env), data);
 	data->env = (*env);
 	data->first = NULL;
 	data->current = NULL;
@@ -69,6 +69,7 @@ int	main(int ac, char **av, char **envp)
 	initialise_main(&data, &env, envp);
 	while (1)
 	{
+		data.error_status = 0;
 		g_status = 1;
 		line = readline("Minishell> ");
 		g_status = 0;
