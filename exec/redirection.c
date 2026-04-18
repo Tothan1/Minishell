@@ -19,7 +19,7 @@ void	redirection_in_child_process(t_data *data)
 	else if (ft_strncmp(data->current->options[0], "env", 3) == 0)
 		print_env(data->env);
 	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0)
-		printf("%s", find_in_env(data->env, "PWD")->content);
+		printf("%s", data->PWD);
 	else if (command_cd_export_or_unset(data))
 		redirection(data);
 	else

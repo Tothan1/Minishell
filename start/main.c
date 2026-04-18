@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/18 16:45:31 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 17:48:45 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,16 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->current = NULL;
 }
 
+void	initialise_on_while(t_data *data)
+{
+	char	cwd[PATH_MAX];
+
+	getcwd(cwd, sizeof(cwd));
+	data->PWD = ft_strdup(cwd);
+	data->error_status = 0;
+	g_status = 1;
+}
+
 // FINIR CE MAIN
 int	main(int ac, char **av, char **envp)
 {
@@ -69,8 +79,7 @@ int	main(int ac, char **av, char **envp)
 	initialise_main(&data, &env, envp);
 	while (1)
 	{
-		data.error_status = 0;
-		g_status = 1;
+		initialise_on_while(&data);
 		line = readline("Minishell> ");
 		g_status = 0;
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)

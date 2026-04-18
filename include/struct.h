@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 18:08:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 17:42:36 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,8 @@ typedef struct s_data
 	t_env			*env;
 	int				new_line;
 	char			*line;
-	int			error_status;
+	char			*PWD;
+	int				error_status;
 }					t_data;
 
 #endif
