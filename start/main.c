@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/18 17:48:45 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 18:27:11 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,12 +83,13 @@ int	main(int ac, char **av, char **envp)
 		line = readline("Minishell> ");
 		g_status = 0;
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
-			ft_exit(1, line, env);
+			ft_exit(1, line, env, data.PWD);
 		add_history(line);
 		main_lexxing(line, &data);
 		ft_free_t_input(data.first);
 		env = data.env;
 		free(line);
+		free(data.PWD);
 	}
 	return (0);
 }

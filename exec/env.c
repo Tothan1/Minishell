@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 16:41:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 18:39:00 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,11 +84,8 @@ void	remove_env(t_env **env, char **to_remove)
 	while (to_remove[j] != NULL)
 	{
 		current = (*env);
-		while (current != NULL && ft_strncmp(to_remove[j], current->Title,
-				ft_strlen(to_remove[j])) != 0)
-			current = current->next;
-		if (current != NULL && ft_strncmp(to_remove[j], current->Title,
-				ft_strlen(to_remove[j])) == 0)
+		current = find_in_env(current, to_remove[j]);
+		if (current != NULL)
 		{
 			tmp = current;
 			if (current->previous != NULL)
@@ -97,6 +94,8 @@ void	remove_env(t_env **env, char **to_remove)
 				current->next->previous = current->previous;
 			if (current == (*env))
 				(*env) = (*env)->next;
+			free(tmp->content);
+			free(tmp->Title);
 			free(tmp);
 		}
 		j++;

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 17:56:59 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 18:17:51 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,11 @@ void	command_cd(char *path, t_data *data)
 	}
 	else
 	{
-		free(find_in_env(data->env, "OLDPWD")->content);
-		find_in_env(data->env, "OLDPWD")->content = data->PWD;
+		if (find_in_env(data->env, "OLDPWD") != NULL)
+		{
+			free(find_in_env(data->env, "OLDPWD")->content);
+			find_in_env(data->env, "OLDPWD")->content = data->PWD;
+		}
 		getcwd(new_cwd, sizeof(new_cwd));
 		if (find_in_env(data->env, "PWD") != NULL)
 			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
