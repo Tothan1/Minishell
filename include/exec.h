@@ -6,11 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 17:41:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 11:30:16 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "struct.h"
+
+int		command_cd_export_or_unset(t_data *data);
 
 /*SIGNAL*/
 void	set_signal_action(int signal);

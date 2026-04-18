@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/16 20:44:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 10:40:27 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	command_cd(char *path, t_data *data)
 {
-	if (path == NULL)
+	if (path == NULL )
 	{
 		if (find_in_env(data->env, "HOME") != NULL)
 			path = find_in_env(data->env, "HOME")->content;

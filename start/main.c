@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/17 17:43:16 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 10:43:14 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	main(int ac, char **av, char **envp)
 	while (1)
 	{
 		g_status = 1;
-		line = readline("Minishell>");
+		line = readline("Minishell> ");
 		g_status = 0;
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
 			ft_exit(1, line, env);

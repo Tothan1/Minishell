@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 17:42:12 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 12:00:16 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,27 +69,20 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 }
 int	command_cd_export_or_unset(t_data *data)
 {
-	if ((ft_strncmp(data->current->options[0], "cd",
-				ft_strlen(data->current->options[0])) == 0)
-		|| (ft_strncmp(data->current->options[0], "export",
-				ft_strlen(data->current->options[0])) == 0)
-		|| (ft_strncmp(data->current->options[0], "unset",
-				ft_strlen(data->current->options[0])) == 0))
+	if (((ft_strncmp(data->current->options[0], "cd", 2)) == 0)
+		|| ((ft_strncmp(data->current->options[0], "export", 6)) == 0)
+		|| (ft_strncmp(data->current->options[0], "unset", 5)) == 0)
 		return (1);
 	else
 		return (0);
 }
-int	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
+void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
 	int	status;
 
-	status = 0;
-	if (i < pipefd[3] - 1)
-	{
-		if (pipe(pipefd) == -1)
-			error_command(NULL, "Pipe failed\n", 1);
-	}
-	if (command_cd_export_or_unset(data))
+	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
+		error_command(NULL, "Pipe failed\n", 1);
+	if (command_cd_export_or_unset(data) && pipefd[3] == 1)
 		redirection(data);
 	else
 	{
@@ -104,24 +97,27 @@ int	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
-		waitpid(pid[i], &status, 0);
+		else
+			waitpid(pid[i], &status, 0);
+		data->error_status = WEXITSTATUS(status);
+		printf("\ncode de status de la commande actuelle:%d\n",
+			data->error_status);
 	}
-	return (status);
 }
 
 void	start_exec(t_data *data, int len_command)
 {
 	int		i;
 	int		pipefd[4];
-	int		status;
 	pid_t	pid[len_command];
 
 	i = 0;
 	pipefd[3] = len_command;
-	printf("len_command:%d\n", pipefd[3]);
+	// printf("len_command:%d\n", pipefd[3]);
 	while (i < pipefd[3])
 	{
-		status = start_process(data, pipefd, i, pid);
+		// printf("command:%s\n", data->current->options[0]);
+		start_process(data, pipefd, i, pid);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
 		if (i > 0)
@@ -129,7 +125,8 @@ void	start_exec(t_data *data, int len_command)
 		pipefd[2] = pipefd[0];
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
-		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGQUIT)
+		if (WIFSIGNALED(data->error_status)
+			&& WTERMSIG(data->error_status) == SIGQUIT)
 			printf("Quit (core dumped)\n");
 		// if (WIFEXITED(status))
 		// exit(WEXITSTATUS(status));
