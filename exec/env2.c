@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 15:54:38 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/18 19:02:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,18 @@ char	**struct_to_array(t_env *env)
 	envp[a] = NULL;
 	return (envp);
 }
-void	exec_command(char *path, char **options, char **envp)
+void	exec_command(char *path, char **options, char **envp, t_input *command)
 {
-	if (access(path, X_OK) == 0)
-		execve(path, options, envp);
+	if(access(path, F_OK) == 0)
+	{
+		if (access(path, X_OK) == 0)
+			execve(path, options, envp);
+		else
+		{
+			free(path);
+			error_exec(command, "Permission denied", 126);
+		}
+	}
 }
 void	command_in_env(t_input *command, t_env *env)
 {
@@ -48,7 +56,7 @@ void	command_in_env(t_input *command, t_env *env)
 
 	envp = struct_to_array(env);
 	nb_tab_path = 0;
-	exec_command(command->options[0], command->options, envp);
+	exec_command(ft_strdup(command->options[0]) , command->options, envp, command);
 	while (env->index <= lstsize(env) && ft_strncmp(env->Title, "PATH", 4) != 0)
 		env = env->next;
 	if (env == NULL || ft_strncmp(env->Title, "PATH", 4) != 0)
@@ -57,7 +65,7 @@ void	command_in_env(t_input *command, t_env *env)
 	while (path[nb_tab_path] != NULL)
 	{
 		full_path = ft_strjoin3(path[nb_tab_path], "/", command->options[0]);
-		exec_command(full_path, command->options, envp);
+		exec_command(full_path, command->options, envp, command);
 		nb_tab_path++;
 		free(full_path);
 	}
