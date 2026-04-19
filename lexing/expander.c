@@ -124,7 +124,7 @@ static char	*ft_expander_main2(char *line, int *line_where, t_env *env)
 
 	if (line[*line_where] == '$')
 	{
-		line_where += 1;
+		(*line_where) += 1;
 		temp2 = ft_substr(line, (*line_where), ft_var_name_len(&line[*line_where]));
 		temp = ft_expander(temp2, env, line_where);
 		free(temp2);
