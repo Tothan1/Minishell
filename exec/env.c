@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 14:57:50 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:31:12 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,14 +116,10 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		// printf("%d %s=%s\n", current->index, current->Title,
-		// current->content);
 		printf("%s=%s", current->title, current->content);
 		if (j + 1 != len)
 			printf("\n");
 		current = current->next;
-		// free(tempstack_a);
-		// free(tempstack_b);
 		j++;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 12:41:59 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:30:50 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ void	command_echo(t_input *input, char **print, t_data *data)
 	j = 0;
 	if (input->options[1] && ft_strncmp(input->options[1], "-n", ft_strlen(input->options[1])) == 0)
 	{
-		//printf("no nl\n");
 		data->new_line = 0;
 		j++;
 	}

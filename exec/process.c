@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 12:41:19 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:32:11 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,6 @@ void	start_exec(t_data *data, int len_command)
 
 	i = 0;
 	pipefd[3] = len_command;
-	//printf("len_command:%d\n", pipefd[3]);
 	while (i < pipefd[3])
 	{
 		status = start_process(data, pipefd, i, pid);
