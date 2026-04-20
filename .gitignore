@@ -1,2 +1,11 @@
+# Binaires compilés
+*.o
+a.out
+minishell
+exec/process.o
+
+# Fichiers de crash Valgrind
+vgcore.*
+# Autres
 maintest.c
 en.subject.pdf

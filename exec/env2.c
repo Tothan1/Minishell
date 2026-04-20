@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env2.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 14:25:20 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:15:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,21 @@ char	**struct_to_array(t_env *env)
 	envp[a] = NULL;
 	return (envp);
 }
-void	exec_command(char *path, char **options, char **envp)
+void	exec_command(char *path, char **envp, t_input *command, char *to_free)
 {
-	if (access(path, X_OK) == 0)
-		execve(path, options, envp);
+	if(access(path, F_OK) == 0)
+	{
+		if (access(path, X_OK) == 0)
+			execve(path, command->options, envp);
+		else
+		{
+			if(!to_free)
+				free(to_free);
+			free(path);
+			ft_free_tab(envp);
+			error_exec(command, "Permission denied", 126);
+		}
+	}
 }
 void	command_in_env(t_input *command, t_env *env)
 {
@@ -46,19 +57,16 @@ void	command_in_env(t_input *command, t_env *env)
 	char	*full_path;
 	int		nb_tab_path;
 
-	set_signal_action(1);
 	envp = struct_to_array(env);
 	nb_tab_path = 0;
-	exec_command(command->options[0], command->options, envp);
-	while (env->index <= lstsize(env) && ft_strncmp(env->title, "PATH", 4) != 0)
-		env = env->next;
-	if (env == NULL || ft_strncmp(env->title, "PATH", 4) != 0)
+	exec_command(ft_strdup(command->options[0]), envp, command, NULL);
+	if(find_in_env(env, "PATH") == NULL)
 		error_exec(command, "No such file or directory", 127);
-	path = ft_split(env->content, ':');
+	path = ft_split(find_in_env(env, "PATH")->content, ':');
 	while (path[nb_tab_path] != NULL)
 	{
 		full_path = ft_strjoin3(path[nb_tab_path], "/", command->options[0]);
-		exec_command(full_path, command->options, envp);
+		exec_command(full_path, envp, command, full_path);
 		nb_tab_path++;
 		free(full_path);
 	}

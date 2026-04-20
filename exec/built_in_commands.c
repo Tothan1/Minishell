@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 16:30:50 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 19:01:19 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,34 @@
 
 void	command_cd(char *path, t_data *data)
 {
-	if (path == NULL)
+	char	*join;
+	char	new_cwd[PATH_MAX];
+
+	join = ft_strjoin("cd: ", path);
+	if (path == NULL || (path[0] == '~' && path[1] == '\0'))
 	{
 		if (find_in_env(data->env, "HOME") != NULL)
 			path = find_in_env(data->env, "HOME")->content;
 		else
 			msg_error("cd", "HOME not set");
 	}
-	if (path != NULL && chdir(path) != 0)
-		msg_error("cd", "No such file or directory");
-	// chdir(path);
+	else if (path != NULL && chdir(path) != 0)
+	{
+		data->error_status = 1;
+		msg_error(join, "No such file or directory");
+	}
+	else
+	{
+		if (find_in_env(data->env, "OLDPWD") != NULL)
+		{
+			free(find_in_env(data->env, "OLDPWD")->content);
+			find_in_env(data->env, "OLDPWD")->content = data->PWD;
+		}
+		getcwd(new_cwd, sizeof(new_cwd));
+		if (find_in_env(data->env, "PWD") != NULL)
+			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
+	}
+	free(join);
 }
 
 void	command_echo(t_input *input, char **print, t_data *data)
@@ -43,12 +61,4 @@ void	command_echo(t_input *input, char **print, t_data *data)
 		if (print[j])
 			ft_putchar_fd(' ', 1);
 	}
-}
-
-void	command_pwd(void)
-{
-	char	cwd[PATH_MAX];
-
-	getcwd(cwd, sizeof(cwd));
-	printf("%s", cwd);
 }

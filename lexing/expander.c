@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 15:57:17 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:08:24 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,7 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 	curr = first;
 	while (curr)
 	{
-		if (ft_strncmp(curr->title, to_find, ft_strlen(curr->title)) == 0
-			&& ft_strlen(curr->title) == ft_strlen(to_find))
+		if (ft_strncmp(curr->title, to_find, ft_strlen(curr->title)) == 0 && ft_strlen(curr->title) == ft_strlen(to_find))
 		{
 			free(res);
 			res = ft_strdup(curr->content);

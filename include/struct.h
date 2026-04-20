@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 14:20:54 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:07:48 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ typedef struct s_data
 	t_env			*env;
 	int				new_line;
 	char			*line;
+	char			*PWD;
 	int				error_status;
 }					t_data;
 

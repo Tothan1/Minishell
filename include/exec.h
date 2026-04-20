@@ -3,22 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 12:04:28 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:07:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "struct.h"
 
+int		command_cd_export_or_unset(t_data *data);
+
 /*SIGNAL*/
 void	set_signal_action(int signal);
 
-int		parsing_export(char **verif, int j);
+int		parsing_export(char **verif, int j, t_data *data);
 /*ENV*/
 char	**env_empty(void);
-void	build_or_add_env(char **envp, t_env **env);
+void	build_or_add_env(char **envp, t_env **env, t_data *data);
 t_env	*find_in_env(t_env *env, char *to_find);
 
 /*EXEC*/
@@ -38,7 +40,6 @@ void	add_env(t_env *env, char **options);
 void	command_echo(t_input *input, char **print, t_data *data);
 void	command_cd(char *path, t_data *data);
 void	remove_env(t_env **env, char **to_remove);
-void	command_pwd(void);
 int		expender(t_env *env, char *to_check);
 
 /*LISTE UTILS*/

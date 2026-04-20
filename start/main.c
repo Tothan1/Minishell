@@ -3,25 +3,46 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 15:51:27 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:09:11 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+int		g_status = 0;
+
+void	sigint_handler(int signal)
+{
+	(void)signal;
+	if (g_status == 0)
+	{
+		printf("\n");
+		return ;
+	}
+	printf("\n");
+	rl_on_new_line();
+	rl_replace_line("", 0);
+	rl_redisplay();
+}
+
 void	set_signal_action(int signal)
 {
 	struct sigaction	act;
+	struct sigaction	act_SIGINT;
 
 	ft_memset(&act, 0, sizeof(act));
+	ft_memset(&act_SIGINT, 0, sizeof(act_SIGINT));
 	if (signal == 0)
 		act.sa_handler = SIG_IGN;
 	else
 		act.sa_handler = SIG_DFL;
+	act_SIGINT.sa_handler = sigint_handler;
+	// act_SIGINT.sa_handler = SIG_DFL;
 	sigaction(SIGQUIT, &act, NULL);
+	sigaction(SIGINT, &act_SIGINT, NULL);
 }
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
@@ -29,12 +50,22 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	set_signal_action(0);
 	if (!envp[0])
 		envp = env_empty();
-	build_or_add_env(envp, &(*env));
+	build_or_add_env(envp, &(*env), data);
 	data->env = (*env);
 	data->first = NULL;
 	data->current = NULL;
 	data->error_status = 0;
 	data->new_line = 1;
+}
+
+void	initialise_on_while(t_data *data)
+{
+	char	cwd[PATH_MAX];
+
+	getcwd(cwd, sizeof(cwd));
+	data->PWD = ft_strdup(cwd);
+	data->error_status = 0;
+	g_status = 1;
 }
 
 // FINIR CE MAIN
@@ -50,15 +81,18 @@ int	main(int ac, char **av, char **envp)
 	initialise_main(&data, &env, envp);
 	while (1)
 	{
-		line = readline("Minishell>");
-		if (line == NULL || ft_strncmp(line, "exit", 4) == 0)
-			ft_exit(1, line, env);
+		initialise_on_while(&data);
+		line = readline("Minishell> ");
+		g_status = 0;
+		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
+			ft_exit(1, line, &data);
 		add_history(line);
 		main_lexxing(line, &data);
 		if (data.first)
 			ft_free_t_input(data.first);
 		env = data.env;
 		free(line);
+		free(data.PWD);
 	}
 	return (0);
 }

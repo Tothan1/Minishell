@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/17 12:04:34 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:26:01 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@
 # include "../libft/libft.h"
 # include "exec.h"
 # include "lexxing.h"
-# include <stdio.h>
 # include "struct.h"
 # include <fcntl.h>
 # include <limits.h>
+# include <stdio.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
@@ -31,6 +31,8 @@
 /*FUNCTIONS*/
 
 // in exit.c
-void	ft_exit(int status, char *line, t_env *env);
+void	ft_exit(int status, char *line, t_data *data);
+void free_env(t_env *env);
+void free_all(t_data *data, char *first);
 
 #endif

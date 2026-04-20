@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   process2.c                                         :+:      :+:    :+:   */
+/*   redirection.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -14,34 +14,30 @@
 
 void	redirection_in_child_process(t_data *data)
 {
-	if (ft_strncmp(data->current->options[0], "echo",
-			ft_strlen(data->current->options[0])) == 0)
+	if (ft_strncmp(data->current->options[0], "echo", 4) == 0)
 		command_echo(data->current, &data->current->options[1], data);
-	else if (ft_strncmp(data->current->options[0], "env",
-			ft_strlen(data->current->options[0])) == 0)
+	else if (ft_strncmp(data->current->options[0], "env", 3) == 0)
 		print_env(data->env);
-	else if (ft_strncmp(data->current->options[0], "pwd",
-			ft_strlen(data->current->options[0])) == 0)
-		command_pwd();
+	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0)
+		printf("%s", data->PWD);
+	else if (command_cd_export_or_unset(data))
+		redirection(data);
 	else
 		command_in_env(data->current, data->env);
-	if (data->new_line == 1)
+	if (!command_cd_export_or_unset(data))
 		printf("\n");
-	data->new_line = 1;
+	free_all(data, "to_free");
 }
 
 void	redirection(t_data *data)
 {
-	if (ft_strncmp(data->current->options[0], "cd",
-			ft_strlen(data->current->options[0])) == 0)
+	if (ft_strncmp(data->current->options[0], "cd", 2) == 0)
 		command_cd(data->current->options[1], data);
-	else if (ft_strncmp(data->current->options[0], "export",
-			ft_strlen(data->current->options[0])) == 0)
+	else if (ft_strncmp(data->current->options[0], "export", 6) == 0)
 	{
-		build_or_add_env(&data->current->options[1], &data->env);
+		build_or_add_env(&data->current->options[1], &data->env, data);
 		// printf("\n\n\n\nexport arg:%s\n\n\n\n", data->current->options[2]);
 	}
-	else if (ft_strncmp(data->current->options[0], "unset",
-			ft_strlen(data->current->options[0])) == 0)
+	else if (ft_strncmp(data->current->options[0], "unset", 5) == 0)
 		remove_env(&data->env, &data->current->options[1]);
 }

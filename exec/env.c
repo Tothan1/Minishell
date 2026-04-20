@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 16:31:12 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 19:02:38 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ t_env	*find_in_env(t_env *env, char *to_find)
 		return (NULL);
 }
 
-void	build_or_add_env(char **to_add, t_env **env)
+void	build_or_add_env(char **to_ad, t_env **env, t_data *data)
 {
 	int		j;
 	int		i;
@@ -52,23 +52,21 @@ void	build_or_add_env(char **to_add, t_env **env)
 	n = 0;
 	if (lstlast(*env) != NULL)
 		n = lstlast(*env)->index;
-	while (to_add != NULL && to_add[j] != NULL)
+	while (to_ad != NULL && to_ad[j] != NULL)
 	{
 		i = 0;
-		if (ft_strchr(to_add[j], '=') != NULL && !parsing_export(to_add, j))
+		if (!parsing_export(to_ad, j, data))
 		{
-			while (to_add[j][i] != '=')
+			while (to_ad[j][i] != '=')
 				i++;
-			title = ft_substr(to_add[j], 0, i);
+			title = ft_substr(to_ad[j], 0, i);
 			n++;
 			if (find_in_env(*env, title) == NULL)
-				lstadd_back(env, lstnew(title, ft_strdup(&to_add[j][i + 1]),
-						n));
+				lstadd_back(env, lstnew(title, ft_strdup(&to_ad[j][i + 1]), n));
 			else
 			{
 				free(find_in_env(*env, title)->content);
-				find_in_env(*env, title)->content = ft_strdup(&to_add[j][i
-						+ 1]);
+				find_in_env(*env, title)->content = ft_strdup(&to_ad[j][i + 1]);
 				free(title);
 			}
 		}
@@ -86,11 +84,8 @@ void	remove_env(t_env **env, char **to_remove)
 	while (to_remove[j] != NULL)
 	{
 		current = (*env);
-		while (current != NULL && ft_strncmp(to_remove[j], current->title,
-				ft_strlen(to_remove[j])) != 0)
-			current = current->next;
-		if (current != NULL && ft_strncmp(to_remove[j], current->title,
-				ft_strlen(to_remove[j])) == 0)
+		current = find_in_env(current, to_remove[j]);
+		if (current != NULL)
 		{
 			tmp = current;
 			if (current->previous != NULL)
@@ -99,6 +94,8 @@ void	remove_env(t_env **env, char **to_remove)
 				current->next->previous = current->previous;
 			if (current == (*env))
 				(*env) = (*env)->next;
+			free(tmp->content);
+			free(tmp->title);
 			free(tmp);
 		}
 		j++;
@@ -116,6 +113,8 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
+		// printf("%d %s=%s\n", current->index, current->title,
+		// current->content);
 		printf("%s=%s", current->title, current->content);
 		if (j + 1 != len)
 			printf("\n");

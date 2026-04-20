@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 12:18:01 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:15:57 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../include/minishell.h"
 
@@ -40,8 +39,10 @@ int	main(int ac, char **av, char **envp)
 {
 	t_utils	utils;
 	t_env	*env;
-	t_input command;
-	int i = 0;
+	t_input	command;
+	int		i;
+
+	i = 0;
 	(void)ac;
 	(void)av;
 	env = NULL;
@@ -79,13 +80,12 @@ int	main(int ac, char **av, char **envp)
 			rl_on_new_line();
 		i++;
 	}
-
 	return (1);
 }*/
-
 void	error_exec(t_input *command, char *msg, int status)
 {
 	msg_error(command->options[0], msg);
 	ft_free_t_input(command);
+	// printf("status:%d", status);
 	exit(status);
 }
