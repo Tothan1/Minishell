@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/17 18:05:14 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 15:57:17 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,23 +37,24 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 
 	res = ft_strdup("");
 	while (first->previous)
-	first = first->previous;
+		first = first->previous;
 	curr = first;
 	while (curr)
 	{
-		if (ft_strncmp(curr->Title, to_find, ft_strlen(curr->Title)) == 0 && ft_strlen(curr->Title) == ft_strlen(to_find))
+		if (ft_strncmp(curr->title, to_find, ft_strlen(curr->title)) == 0
+			&& ft_strlen(curr->title) == ft_strlen(to_find))
 		{
 			free(res);
 			res = ft_strdup(curr->content);
 			(*line_where) += ft_strlen(to_find);
 			break ;
-		}	
+		}
 		curr = curr->next;
 	}
 	return (res);
 }
 
-static char *ft_expand_quoted(char *line, int *line_where, int expand, t_env *env)
+static char	*ft_expand_quoted(char *line, int *line_where, int expand, t_env *env)
 {
 	char	*content;
 	char	*tmp;
@@ -61,10 +62,10 @@ static char *ft_expand_quoted(char *line, int *line_where, int expand, t_env *en
 	int		start;
 	t_env	*truc;
 
-	(*line_where)++; // skip quote
+	(*line_where)++;
 	start = *line_where;
 	content = ft_strdup("");
-	while (line[*line_where] && line[*line_where] != line[start - 1]) //start - 1 == premiere quote
+	while (line[*line_where] && line[*line_where] != line[start - 1])
 	{
 		if (expand && line[*line_where] == '$')
 		{
@@ -87,7 +88,7 @@ static char *ft_expand_quoted(char *line, int *line_where, int expand, t_env *en
 			(*line_where)++;
 		}
 	}
-	(*line_where)++; //deuxieme quote skip
+	(*line_where)++;
 	return (ft_strcpy_d_quote(content));
 }
 
@@ -98,9 +99,9 @@ static char	*ft_worder(char *line, int *line_where)
 
 	content = NULL;
 	start = (*line_where);
-	while (line[*line_where] &&\
-		!ft_is_space_or_tab(line[*line_where])\
-		&& !ft_is_quotes(line[*line_where])\
+	while (line[*line_where]
+		&& !ft_is_space_or_tab(line[*line_where])
+		&& !ft_is_quotes(line[*line_where])
 		&& line[*line_where] != '$')
 		(*line_where)++;
 	content = ft_substr(line, start, *line_where - start);
@@ -114,10 +115,10 @@ char	*ft_str_append(char *s1, char *s2)
 	res = ft_strjoin(s1, s2);
 	free(s1);
 	free(s2);
-	return(res);
+	return (res);
 }
 
-static char	*ft_expander_main2(char *line, int *line_where, t_env *env)
+static char	*ft_expander_main2(char *line, int *line_where, t_env *env, t_data *data)
 {
 	char	*temp;
 	char	*temp2;
@@ -125,9 +126,17 @@ static char	*ft_expander_main2(char *line, int *line_where, t_env *env)
 	if (line[*line_where] == '$')
 	{
 		(*line_where) += 1;
-		temp2 = ft_substr(line, (*line_where), ft_var_name_len(&line[*line_where]));
-		temp = ft_expander(temp2, env, line_where);
-		free(temp2);
+		if (line[*line_where] == '?')
+		{
+			temp = ft_itoa(data->error_status);
+			(*line_where) += 1;
+		}
+		else
+		{
+			temp2 = ft_substr(line, (*line_where), ft_var_name_len(&line[*line_where]));
+			temp = ft_expander(temp2, env, line_where);
+			free(temp2);
+		}
 	}
 	else if (ft_is_d_quotes(line[*line_where]))
 		temp = ft_expand_quoted(line, line_where, 1, env);
@@ -135,10 +144,10 @@ static char	*ft_expander_main2(char *line, int *line_where, t_env *env)
 		temp = ft_expand_quoted(line, line_where, 0, env);
 	else
 		temp = ft_worder(line, line_where);
-	return (temp);	
+	return (temp);
 }
 
-char	*ft_expander_main(char *line, t_env *env)
+char	*ft_expander_main(char *line, t_env *env, t_data *data)
 {
 	int		line_where;
 	char	*res;
@@ -147,7 +156,7 @@ char	*ft_expander_main(char *line, t_env *env)
 	line_where = 0;
 	while (line[line_where])
 	{
-		res = ft_str_append(res, ft_expander_main2(line, &line_where, env));
+		res = ft_str_append(res, ft_expander_main2(line, &line_where, env, data));
 		if (!res)
 			return (NULL);
 		if (ft_is_space_or_tab(line[line_where]))

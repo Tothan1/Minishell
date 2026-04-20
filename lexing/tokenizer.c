@@ -3,105 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 20:18:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:35:01 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-//line_where c est le i de quand on appelle la fonction, en gros c est la ou on
-//en est vraiment quoi :} dans la fonction qui appellen en somme
-//va tokenizer (womanizer aah (la chanson la`)) des que y a des quotes
-/*t_token	*ft_put_quotes(char *line, int *line_where)
-{
-	t_token	*token;
-	int		j;
-
-	token = ft_new_t_token();
-	if (!token)
-		return (NULL);
-	j = ft_skip_to_next_quote(line) + 1;
-	if (!j)
-		return (NULL);
-	if (ft_is_s_quotes(line[0]))
-		token->type = S_QUOTE;
-	else if (ft_is_d_quotes(line[0]))
-		token->type = D_QUOTE;
-	token->value = ft_substr(line, 1, j - 2);
-	(*line_where) += j;
-	return (token);
-}*/
-/*
-char	*ft_getenv(char *name, t_env *env)
-{
-	t_env	*curr;
-
-	curr = env;
-	while (curr)
-	{
-		if (ft_strncmp(curr->Title, name, ft_strlen(name)) == 0 && ft_strlen(curr->Title) == ft_strlen(name))
-			return (curr->content);
-		curr = curr->next;
-	}
-	return (NULL);
-}
-
-static char	*ft_extract_var_name(char *str, int *i)
-{
-	int	start;
-
-	start = *i;
-	while (str[*i] && (ft_isalnum(str[*i]) || str[*i] == '_'))
-		(*i)++;
-	return (ft_substr(str, start, *i - start));
-}
-
-char	*ft_expand_var(char *str, t_env *env)
-{
-	char	*result;
-	char	*var_name;
-	char	*var_val;
-	char	*tmp;
-	char	buf[2];
-	int		i;
-
-	result = ft_strdup("");
-	i = 0;
-	while (str[i])
-	{
-		if (str[i] == '$' && str[i + 1] && str[i + 1] != ' ')
-		{
-			i++;
-			var_name = ft_extract_var_name(str, &i);
-			var_val = ft_getenv(var_name, env); // cherche dans env
-			free(var_name);
-			tmp = ft_strjoin(result, var_val ? var_val : "");
-			free(result);
-			result = tmp;
-		}
-		else
-		{
-			buf[0] = str[i];
-			buf[1] = '\0';
-			tmp = ft_strjoin(result, buf);
-			free(result);
-			result = tmp;
-			i++;
-		}
-	}
-	return (result);
-}
-*/
-
 //cherche la fin de guillemet
 //strjoin depuis la derniere expansion jusqu a la ou on est + decaler line_where jusqua apres le $...
 //char valid dans le nom : lettres (maj et min), chiffres, underscore
-static char *ft_extract_quoted(char *line, int *line_where)
+static char	*ft_extract_quoted(char *line, int *line_where)
 {
-	char		*content;
+	char	*content;
 	int		start;
 
 	(*line_where)++;
@@ -109,7 +25,7 @@ static char *ft_extract_quoted(char *line, int *line_where)
 	content = NULL;
 	while (line[*line_where] && line[*line_where] != line[start - 1])
 		(*line_where)++;
-	content = ft_substr(line, start , (*line_where) - start);
+	content = ft_substr(line, start, (*line_where) - start);
 	(*line_where)++;
 	return (content);
 }
@@ -161,7 +77,7 @@ t_token	*ft_put_redirect(char *line, int *line_where)
 }
 
 //NEW ONE
-t_token *ft_put_token(char *line, int *line_where, t_env *env )
+t_token	*ft_put_token(char *line, int *line_where, t_env *env )
 {
 	t_token	*token;
 	char	*segment;
@@ -176,13 +92,10 @@ t_token *ft_put_token(char *line, int *line_where, t_env *env )
 	token->type = WORD;
 	i = 0;
 	segment = NULL;
-	//("la line = %s\n", line);
 	while (line[i] && !ft_is_space_or_tab(line[i]) && !ft_is_redirect(line[i]))
 	{
 		if (ft_is_quotes(line[i]))
 			segment = ft_extract_quoted(line, &i);
-		//if (segment)
-			//printf("PRE SEG %s\n", segment);
 		else
 			segment = ft_extract_word(line, &i);
 		if (!segment)
@@ -191,7 +104,6 @@ t_token *ft_put_token(char *line, int *line_where, t_env *env )
 			free(token);
 			return (NULL);
 		}
-		//printf("i = %d le char = %c, le segment = %s\n", i, line[i], segment);
 		tmp = ft_strjoin(token->value, segment);
 		free(token->value);
 		free(segment);

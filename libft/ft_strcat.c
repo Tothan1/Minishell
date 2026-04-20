@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strcat.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 20:17:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/09/17 20:17:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:23:33 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@ char	*ft_strcat(char *dest, char *src)
 	i = 0;
 	while (dest[len] != '\0')
 	{
-	len++;
+		len++;
 	}
 	while (src[i] != '\0')
 	{
-	dest[len + i] = src[i];
-	i++ ;
+		dest[len + i] = src[i];
+		i++ ;
 	}
 	dest[len + i] = '\0';
 	return (dest);

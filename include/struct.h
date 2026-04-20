@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 18:04:05 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:20:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 typedef struct s_env
 {
 	int				index;
-	char			*Title;
+	char			*title;
 	char			*content;
 	struct s_env	*next;
 	struct s_env	*previous;
@@ -72,7 +72,8 @@ typedef struct s_data
 
 #endif
 
-// en bouclant dans l'env si elle n'y est pas alors regarder si elle fait partie de celle-la:
+// en bouclant dans l'env si elle n'y est pas alors regarder 
+//si elle fait partie de celle-la:
 
 // echo with option -n
 // cd with only a relative or absolute path
@@ -87,5 +88,6 @@ typedef struct s_data
 // 3 - verif si l input existe,
 
 // test.txt < ls | wc -w > test.txt
-// access(path, option ) pour determiner si c est un fichier ou commande
+// access(path, option ) pour determiner si c est un 
+//fichier ou commande
 // t_input[0]		t_input[1]

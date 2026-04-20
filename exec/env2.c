@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 12:04:07 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:25:20 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ char	**struct_to_array(t_env *env)
 		env = env->previous;
 	while (a < len)
 	{
-		envp[a] = ft_strjoin3(env->Title, "=", env->content);
+		envp[a] = ft_strjoin3(env->title, "=", env->content);
 		a++;
 		env = env->next;
 	}
@@ -50,9 +50,9 @@ void	command_in_env(t_input *command, t_env *env)
 	envp = struct_to_array(env);
 	nb_tab_path = 0;
 	exec_command(command->options[0], command->options, envp);
-	while (env->index <= lstsize(env) && ft_strncmp(env->Title, "PATH", 4) != 0)
+	while (env->index <= lstsize(env) && ft_strncmp(env->title, "PATH", 4) != 0)
 		env = env->next;
-	if (env == NULL || ft_strncmp(env->Title, "PATH", 4) != 0)
+	if (env == NULL || ft_strncmp(env->title, "PATH", 4) != 0)
 		error_exec(command, "No such file or directory", 127);
 	path = ft_split(env->content, ':');
 	while (path[nb_tab_path] != NULL)

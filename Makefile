@@ -6,7 +6,7 @@
 #    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/17 12:03:45 by lverschu         ###   ########.fr        #
+#    Updated: 2026/04/20 15:28:43 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -52,6 +52,7 @@ SRC =	$(D_START)exit.c\
 	$(D_LEX)utils_what_is.c\
 	$(D_LEX)utils.c\
 	$(D_LEX)expander.c\
+	$(D_LEX)command_helper.c\
 	$(D_START)main.c
 
 OBJS = $(SRC:.c=.o)

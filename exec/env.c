@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 15:14:13 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:57:50 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,10 @@ t_env	*find_in_env(t_env *env, char *to_find)
 		return (NULL);
 	while (env->previous != NULL)
 		env = env->previous;
-	while (ft_strncmp(env->Title, to_find, ft_strlen(env->Title)) != 0
+	while (ft_strncmp(env->title, to_find, ft_strlen(env->title)) != 0
 		&& env->next != NULL)
 		env = env->next;
-	if (ft_strncmp(env->Title, to_find, ft_strlen(env->Title)) == 0)
+	if (ft_strncmp(env->title, to_find, ft_strlen(env->title)) == 0)
 		return (env);
 	else
 		return (NULL);
@@ -86,10 +86,10 @@ void	remove_env(t_env **env, char **to_remove)
 	while (to_remove[j] != NULL)
 	{
 		current = (*env);
-		while (current != NULL && ft_strncmp(to_remove[j], current->Title,
+		while (current != NULL && ft_strncmp(to_remove[j], current->title,
 				ft_strlen(to_remove[j])) != 0)
 			current = current->next;
-		if (current != NULL && ft_strncmp(to_remove[j], current->Title,
+		if (current != NULL && ft_strncmp(to_remove[j], current->title,
 				ft_strlen(to_remove[j])) == 0)
 		{
 			tmp = current;
@@ -118,7 +118,7 @@ void	print_env(t_env *env)
 	{
 		// printf("%d %s=%s\n", current->index, current->Title,
 		// current->content);
-		printf("%s=%s", current->Title, current->content);
+		printf("%s=%s", current->title, current->content);
 		if (j + 1 != len)
 			printf("\n");
 		current = current->next;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/15 15:26:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:25:24 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,12 @@ void	ft_exit(int status, char *line, t_env *env)
 	while (env != NULL)
 	{
 		tmp = env;
-		free(env->Title);
+		free(env->title);
 		free(env->content);
 		env = env->next;
 		free(tmp);
 		i++;
 	}
-	// printf("nb_of_free:%d", i);
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);

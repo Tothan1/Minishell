@@ -6,41 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 12:33:20 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 15:53:04 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-/* OLD ONE
-t_token	*ft_make_token_list(int i, t_token *first, t_token *prev, char *line)
-{
-	t_token	*next;
-
-	while (line[i])
-	{
-		i += ft_skip_space(&line[i]);
-		if (!line[i])
-			break ;
-		if (ft_is_redirect(line[i]) == 1)
-			next = ft_put_redirect(&line[i], &i);
-		else if (ft_is_quotes(line[i]) == 1)
-			next = ft_put_quotes(&line[i], &i);
-		else
-			next = ft_put_token(&line[i], &i);
-		if (!next)
-			return (NULL);
-		if (!first)
-			first = next;
-		if (prev)
-			prev->next = next;
-		prev = next;
-		printf("%s -%d| ", next->value, next->type);
-	}
-	printf("\n");
-	return (first);
-}
-*/
 
 // new one
 t_token	*ft_make_token_list(int i, t_token *first, char *line, t_data *data)
@@ -63,7 +33,7 @@ t_token	*ft_make_token_list(int i, t_token *first, char *line, t_data *data)
 		if (!first)
 			first = next;
 		if (!next)
-			return (NULL); // free t_token ici + faire un retour d erreur
+			return (NULL);
 		if (prev)
 			prev->next = next;
 		prev = next;
@@ -85,7 +55,7 @@ int	main_lexxing(char *line, t_data *data)
 
 	i = 0;
 	first = NULL;
-	expanded = ft_expander_main(line, data->env);
+	expanded = ft_expander_main(line, data->env, data);
 	first = ft_make_token_list(i, first, expanded, data);
 	free(expanded);
 	if (!first)
@@ -99,6 +69,5 @@ int	main_lexxing(char *line, t_data *data)
 	data->first = command;
 	data->current = command;
 	start_exec(data, lstsize_for_t_input(data->current));
-	//ft_free_t_input(data->first);
 	return (0);
 }

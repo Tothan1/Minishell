@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 13:47:11 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/11/21 12:28:56 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:21:20 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,11 @@ int	ft_atoi(const char *str)
 	signe = 1;
 	nombre = 0;
 	while (ft_isspace (str[i]))
-	i++;
+		i++;
 	if (str[i] == '-' || str[i] == '+' )
 	{
 		if (str[i] == '-')
-		signe *= -1;
+			signe *= -1;
 		i++;
 	}
 	while (str[i] <= '9' && str[i] >= '0')
