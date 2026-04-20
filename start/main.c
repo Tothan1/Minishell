@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:09:11 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 19:45:28 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,7 @@ int	main(int ac, char **av, char **envp)
 			ft_exit(1, line, &data);
 		add_history(line);
 		main_lexxing(line, &data);
-		if (data.first)
-			ft_free_t_input(data.first);
+	//	ft_free_t_input(data.first);
 		env = data.env;
 		free(line);
 		free(data.PWD);

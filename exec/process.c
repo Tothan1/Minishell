@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 19:02:43 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 19:36:27 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
 	int	status;
 	
-	printf("enter\n");
+	//printf("enter\n");
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	if (command_cd_export_or_unset(data) && pipefd[3] == 1)
@@ -94,7 +94,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
 			{
-				printf("enter");
+				//printf("enter");
 				main_here_doc(data, data->current->input);
 			}
 			else
