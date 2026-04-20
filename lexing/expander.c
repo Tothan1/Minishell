@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 20:39:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:21:26 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 	curr = first;
 	while (curr)
 	{
-		if (ft_strncmp(curr->Title, to_find, ft_strlen(curr->Title)) == 0 && ft_strlen(curr->Title) == ft_strlen(to_find))
+		if (ft_strncmp(curr->title, to_find, ft_strlen(curr->title)) == 0 && ft_strlen(curr->title) == ft_strlen(to_find))
 		{
 			free(res);
 			res = ft_strdup(curr->content);

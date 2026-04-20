@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 20:18:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:21:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ char	*ft_getenv(char *name, t_env *env)
 	curr = env;
 	while (curr)
 	{
-		if (ft_strncmp(curr->Title, name, ft_strlen(name)) == 0 && ft_strlen(curr->Title) == ft_strlen(name))
+		if (ft_strncmp(curr->title, name, ft_strlen(name)) == 0 && ft_strlen(curr->title) == ft_strlen(name))
 			return (curr->content);
 		curr = curr->next;
 	}

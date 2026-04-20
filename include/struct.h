@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 17:42:36 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:22:21 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 typedef struct s_env
 {
 	int				index;
-	char			*Title;
+	char			*title;
 	char			*content;
 	struct s_env	*next;
 	struct s_env	*previous;

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/18 18:25:41 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:34:51 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@
 /*FUNCTIONS*/
 
 // in exit.c
-void	ft_exit(int status, char *line, t_env *env, char *pwd);
+void	ft_exit(int status, char *line, t_data *data);
+void free_env(t_env *env);
+void free_all(t_data *data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/15 20:28:54 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:21:23 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ t_env	*lstnew(char *title, char *content, int index)
 	newlst = malloc(sizeof(t_env));
 	if (!newlst)
 		return (NULL);
-	newlst->Title = title;
+	newlst->title = title;
 	newlst->content = content;
 	newlst->index = index;
 	newlst->next = NULL;
