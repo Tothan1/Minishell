@@ -27,7 +27,6 @@ void	redirection_in_child_process(t_data *data)
 	if (!command_cd_export_or_unset(data))
 		printf("\n");
 	free_all(data, "to_free");
-	exit(0);
 }
 
 void	redirection(t_data *data)
