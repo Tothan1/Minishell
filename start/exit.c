@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:26:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:40:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,9 @@ void free_env(t_env *env)
 }
 void free_all(t_data *data, char *first)
 {
-	if(first)
-		ft_free_t_input(data->first);
+	(void) first;
+	// if(first)
+		// ft_free_t_input(data->first);
 	free_env(data->env);
 	free(data->PWD);
 }

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 16:07:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:53:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	redirection_in_child_process(data);
 	close(input);
 	close(output);
-	exit(0);
+	exit(data->error_status);
 }
 
 void	child_process(t_data *data, int *pipefd, int nb_command,
@@ -78,7 +78,8 @@ int	command_cd_export_or_unset(t_data *data)
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
 	int	status;
-
+	
+	printf("enter\n");
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	if (command_cd_export_or_unset(data) && pipefd[3] == 1)
@@ -92,17 +93,31 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		{
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
+			{
+				printf("enter");
 				main_here_doc(data, data->current->input);
+			}
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
 			waitpid(pid[i], &status, 0);
-		data->error_status = WEXITSTATUS(status);
+		data->error_status = status;
 	}
-	printf("code de status de la commande actuelle:%d\n", data->error_status);
 }
-
+void error_status(t_data *data, int len_command)
+{
+	if(WIFSIGNALED(data->error_status))
+	{
+		if (len_command == 1 && !command_cd_export_or_unset(data)
+		&& WIFSIGNALED(data->error_status)
+		&& WTERMSIG(data->error_status) == SIGQUIT)
+			printf("Quit (core dumped)\n");
+		data->error_status = 128 + WTERMSIG(data->error_status);
+	}
+	else
+		data->error_status = WEXITSTATUS(data->error_status);
+}
 void	start_exec(t_data *data, int len_command)
 {
 	int		i;
@@ -123,10 +138,8 @@ void	start_exec(t_data *data, int len_command)
 		pipefd[2] = pipefd[0];
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
-		if (len_command == 1 && !command_cd_export_or_unset(data)
-			&& WIFSIGNALED(data->error_status)
-			&& WTERMSIG(data->error_status) == SIGQUIT)
-			printf("Quit (core dumped)\n");
+		error_status(data, len_command);
+		printf("code de status de la commande actuelle:%d\n", data->error_status);
 		// if (WIFEXITED(status))
 		// exit(WEXITSTATUS(status));
 		data->current = data->current->next;

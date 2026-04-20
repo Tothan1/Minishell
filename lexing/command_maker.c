@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command_maker.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 15:31:41 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:41:20 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 	else if (i == HEREDOC || i == REDIR_IN)
 	{
 		cmd->input = ft_strdup(token->value);
-		if (!cmd->output)
+		if (!cmd->input)
 			return (NULL);
 		cmd->type_input = i;
 	}
