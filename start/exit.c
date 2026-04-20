@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/04/20 14:34:40 by tle-rhun         ###   ########.fr       */
-=======
-/*   Updated: 2026/04/20 14:25:24 by lverschu         ###   ########.fr       */
->>>>>>> main
+/*   Updated: 2026/04/20 16:26:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +35,17 @@ void free_env(t_env *env)
 	}
 	// printf("nb_of_free:%d", i);
 }
-void free_all(t_data *data)
+void free_all(t_data *data, char *first)
 {
+	if(first)
+		ft_free_t_input(data->first);
 	free_env(data->env);
 	free(data->PWD);
 }
 
 void	ft_exit(int status, char *line, t_data *data)
 {
-	free_all(data);
+	free_all(data, NULL);
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);

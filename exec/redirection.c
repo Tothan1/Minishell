@@ -26,7 +26,7 @@ void	redirection_in_child_process(t_data *data)
 		command_in_env(data->current, data->env);
 	if (!command_cd_export_or_unset(data))
 		printf("\n");
-	free_all(data);
+	free_all(data, "to_free");
 	exit(0);
 }
 
