@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 18:22:21 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/03/25 17:18:33 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:24:17 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ static char	**ft_remplir(char const *s, char c, int i, char **bigtab)
 				return (NULL);
 			i++;
 		}
-			a++;
+		a++;
 	}
 	bigtab[a] = NULL;
 	return (bigtab);

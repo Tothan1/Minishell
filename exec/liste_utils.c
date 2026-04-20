@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 14:21:23 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:07:20 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ int	lstsize_for_t_input(t_input *lst)
 	int	i;
 
 	i = 0;
+	if (!lst)
+		return (i);
 	while (lst->prev != NULL)
 		lst = lst->prev;
 	while (lst != NULL)

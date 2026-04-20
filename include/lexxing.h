@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexxing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 16:00:56 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 15:56:15 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ typedef struct s_token
 int					main_lexxing(char *line, t_data *data);
 
 // EXPANDER
-char				*ft_expander_main(char *line, t_env *env);
+char	*ft_expander_main(char *line, t_env *env, t_data *data);
 
 char				*ft_strcpy_d_quote(char *s);
 
@@ -108,5 +108,8 @@ char				*ft_strdup(const char *s);
 // test.c
 int					print_test(t_token *first);
 int					print_test2(t_input *first);
+
+//cmd helper
+t_input	*cmdhlp_pipe(t_input *cmd);
 
 //#endif

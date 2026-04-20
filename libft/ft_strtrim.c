@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strtrim.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 17:17:03 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/11/21 12:33:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:23:49 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	ft_start(char const *set, char const *s1)
 static int	ft_last(int last, char const *set, char const *s1)
 {
 	while ((last - 1) > 0 && ft_isset(last - 1, set, s1))
-			last--;
+		last--;
 	return (last);
 }
 

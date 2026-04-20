@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/09 19:11:24 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/14 19:46:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:35:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@
 //	struct s_input	*prev;
 //	t_redir			type;
 //}	t_input;
-t_input	*ft_new_t_input()
+t_input	*ft_new_t_input(void)
 {
-	t_input *cmd;
+	t_input	*cmd;
 
 	cmd = malloc(sizeof(t_input));
 	if (!cmd)
@@ -45,16 +45,14 @@ t_input	*ft_new_t_input()
 //	char			*value;
 //	struct s_token	*next;
 //}	t_token;
-t_token	*ft_new_t_token()
+t_token	*ft_new_t_token(void)
 {
 	t_token	*token;
 
 	token = malloc(sizeof(t_token));
 	if (!token)
 		return (NULL);
-	token->value = ft_strdup("");
-	if (!token->value)
-		return (NULL);
+	token->value = NULL;
 	token->next = NULL;
 	return (token);
 }

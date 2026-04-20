@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_super_strjoin.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 10:18:43 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/13 19:16:55 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:24:37 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ char	*ft_remplir_concat(int size, char *concat, char *sep, char **strs)
 			concat [c++] = sep[a++];
 		b++;
 	}
-		concat [c] = '\0';
+	concat [c] = '\0';
 	return (concat);
 }
 

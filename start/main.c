@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 14:39:13 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:09:11 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->env = (*env);
 	data->first = NULL;
 	data->current = NULL;
+	data->error_status = 0;
+	data->new_line = 1;
 }
 
 void	initialise_on_while(t_data *data)
@@ -86,7 +88,8 @@ int	main(int ac, char **av, char **envp)
 			ft_exit(1, line, &data);
 		add_history(line);
 		main_lexxing(line, &data);
-		ft_free_t_input(data.first);
+		if (data.first)
+			ft_free_t_input(data.first);
 		env = data.env;
 		free(line);
 		free(data.PWD);

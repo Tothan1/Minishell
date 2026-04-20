@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strncat.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 20:44:38 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/09/18 14:25:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 14:27:19 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@ char	*ft_strncat(char *dest, char *src, unsigned int nb)
 	i = 0;
 	while (dest[len] != '\0')
 	{
-	len++;
+		len++;
 	}
 	while (src[i] != '\0' && i < nb)
 	{
-	dest[len + i] = src[i];
-	i++ ;
+		dest[len + i] = src[i];
+		i++ ;
 	}
 	dest[len + i] = '\0';
 	return (dest);

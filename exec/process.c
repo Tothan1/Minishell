@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 13:57:59 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/20 16:07:24 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,6 @@ void	manage_input_and_output(t_data *data, int input, int output)
 			msg_error = ft_strjoin("Minishell: ", data->current->output);
 		perror(msg_error);
 		free(msg_error);
-		if (input == -1)
-			close(input);
-		else
-			close(output);
 		exit(EXIT_FAILURE);
 	}
 	// close(pipefd[fd.nb_dup1]);
@@ -40,6 +36,9 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	if (output != 1)
 		close(output);
 	redirection_in_child_process(data);
+	close(input);
+	close(output);
+	exit(0);
 }
 
 void	child_process(t_data *data, int *pipefd, int nb_command,
@@ -112,7 +111,7 @@ void	start_exec(t_data *data, int len_command)
 
 	i = 0;
 	pipefd[3] = len_command;
-	printf("len_command:%d\n", pipefd[3]);
+	//printf("len_command:%d\n", pipefd[3]);
 	while (i < pipefd[3])
 	{
 		// printf("command:%s\n", data->current->options[0]);
