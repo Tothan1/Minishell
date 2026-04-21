@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 15:36:25 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 16:55:36 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ static char	*ft_expander_main2(char *line, int *line_where, t_env *env, t_data *
 		(*line_where) += 1;
 		if (line[*line_where] == '?')
 		{
-			temp = ft_itoa(data->error_status);
+			temp = ft_itoa(data->old_error_status);
 			(*line_where) += 1;
 		}
 		else
