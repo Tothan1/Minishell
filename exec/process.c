@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 16:33:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 16:43:02 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,8 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
 			{
-				printf("enter");
-				main_here_doc(data, data->current->input, pipefd, i+1);
+				//printf("enter");
+				main_here_doc(data, data->current->input);
 			}
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
@@ -127,7 +127,6 @@ void	start_exec(t_data *data, int len_command)
 
 	i = 0;
 	pipefd[3] = len_command;
-	//printf("len_command:%d\n", pipefd[3]);
 	while (i < pipefd[3])
 	{
 		start_process(data, pipefd, i, pid);

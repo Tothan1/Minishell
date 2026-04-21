@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:00:16 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/20 19:38:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,26 @@ int	ft_lexx_checker(t_token *first)
 {
 	t_token	*next;
 	t_token	*curr;
+	char	*c;
+	int		i;
 
+	i = 0;
 	curr = first;
 	while (curr)
 	{
 		next = curr->next;
-		if (ft_is_type_redir(curr) && ft_is_type_redir(next))
+		if (ft_is_type_redir(curr) && (!next || ft_is_type_redir(next)))
 		{
-			printf("bash: syntax error near unexpected token `%s%c\n",
-				curr->value, 39);
-			return (1);
+			ft_putstr_fd("bash: syntax error near unexpected token `", 2);
+			if (!next)
+				c = "newline";
+			else
+				c = curr->value;
+			ft_putstr_fd(c, 2);
+			return (ft_putstr_fd("\'\n", 2), 1);
 		}
+		if (curr->type == PIPE && i == 0)
+			return (ft_putstr_fd("bash: syntax error near unexpected token `|\'\n", 2), 1);
 		curr = next;
 	}
 	return (0);
