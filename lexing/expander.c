@@ -3,31 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:08:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 15:36:25 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-static int	ft_is_valid_name_char(char c)
-{
-	if (ft_isalnum(c) || c == '_')
-		return (1);
-	return (0);
-}
-
-static int	ft_var_name_len(char *line)
-{
-	int	i;
-
-	i = 0;
-	while (line[i] && ft_is_valid_name_char(line[i]))
-		i++;
-	return (i);
-}
 
 //reprendre find_in_env dans env.c
 static char	*ft_expander(char *to_find, t_env *first, int *line_where)
@@ -41,7 +24,8 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 	curr = first;
 	while (curr)
 	{
-		if (ft_strncmp(curr->title, to_find, ft_strlen(curr->title)) == 0 && ft_strlen(curr->title) == ft_strlen(to_find))
+		if (ft_strncmp(curr->title, to_find, ft_strlen(curr->title)) == 0
+			&& ft_strlen(curr->title) == ft_strlen(to_find))
 		{
 			free(res);
 			res = ft_strdup(curr->content);
@@ -53,39 +37,22 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 	return (res);
 }
 
-static char	*ft_expand_quoted(char *line, int *line_where, int expand, t_env *env)
+static char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 {
 	char	*content;
-	char	*tmp;
-	char	*to_free;
 	int		start;
-	t_env	*truc;
 
 	(*line_where)++;
 	start = *line_where;
 	content = ft_strdup("");
 	while (line[*line_where] && line[*line_where] != line[start - 1])
 	{
-		if (expand && line[*line_where] == '$')
-		{
-			(*line_where)++;
-			to_free = ft_substr(line, (*line_where), ft_var_name_len(&line[*line_where]));
-			truc = find_in_env(env, to_free);
-			free(to_free);
-			to_free = content;
-			content = ft_strjoin(content, truc->content);
-			free(to_free);
-			(*line_where) += ft_var_name_len(&line[*line_where]);
-		}
+		if (exp && line[*line_where] == '$')
+			content = exphlp_quoted(line, line_where, content, env);
 		else
-		{
-			to_free = ft_substr(line, *line_where, 1);
-			tmp = ft_strjoin(content, to_free);
-			free(to_free);
-			free(content);
-			content = tmp;
-			(*line_where)++;
-		}
+			content = exphlp_quoted_nodollar(line, line_where, content);
+		if (!content)
+			return (NULL);
 	}
 	(*line_where)++;
 	return (ft_strcpy_d_quote(content));
@@ -142,7 +109,7 @@ static char	*ft_expander_main2(char *line, int *line_where, t_env *env, t_data *
 	else if (ft_is_s_quotes(line[*line_where]))
 		temp = ft_expand_quoted(line, line_where, 0, env);
 	else
-		temp = ft_worder(line, line_where);
+		temp = ft_worder(line, line_where);	
 	return (temp);
 }
 
@@ -157,7 +124,10 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 	{
 		res = ft_str_append(res, ft_expander_main2(line, &line_where, env, data));
 		if (!res)
+		{
+			write(2, "Malloc: Error\n", 15);
 			return (NULL);
+		}
 		if (ft_is_space_or_tab(line[line_where]))
 		{
 			while (ft_is_space_or_tab(line[line_where]))
