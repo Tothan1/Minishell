@@ -3,14 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 17:06:56 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:36:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+static int	ft_is_valid_name_char(char c)
+{
+	if (ft_isalnum(c) || c == '_')
+		return (1);
+	return (0);
+}
+
+int	ft_var_name_len(char *line)
+{
+	int	i;
+
+	i = 0;
+	while (line[i] && ft_is_valid_name_char(line[i]))
+		i++;
+	return (i);
+}
 
 //reprendre find_in_env dans env.c
 static char	*ft_expander(char *to_find, t_env *first, int *line_where)

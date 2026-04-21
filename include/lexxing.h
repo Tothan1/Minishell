@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexxing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 15:33:08 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:36:10 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,4 +115,6 @@ char	*exphlp_quoted_nodollar(char *line, int *line_where, char *content);
 int		ft_is_valid_name_char(char c);
 int		ft_var_name_len(char *line);
 
+int	ft_var_name_len(char *line);
+char	*ft_str_append(char *s1, char *s2);
 //#endif
