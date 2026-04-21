@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 19:51:05 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 20:07:29 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ char	**struct_to_array(t_env *env)
 	envp[a] = NULL;
 	return (envp);
 }
-void	exec_command(char *path, char **envp, t_data * data, char *to_free)
+
+void	exec_command(char *path, char **envp, t_data *data, char *to_free)
 {
 	if (access(path, F_OK) == 0)
 	{
@@ -47,9 +48,10 @@ void	exec_command(char *path, char **envp, t_data * data, char *to_free)
 			error_exec("Permission denied", 126, data);
 		}
 	}
-	if(!to_free)
+	if (!to_free)
 		free(path);
 }
+
 void	command_in_env(t_input *command, t_env *env, t_data *data)
 {
 	char	**path;
@@ -60,7 +62,7 @@ void	command_in_env(t_input *command, t_env *env, t_data *data)
 	envp = struct_to_array(env);
 	nb_tab_path = 0;
 	exec_command(ft_strdup(command->options[0]), envp, data, NULL);
-	if(find_in_env(env, "PATH") == NULL)
+	if (find_in_env(env, "PATH") == NULL)
 		error_exec("No such file or directory", 127, data);
 	path = ft_split(find_in_env(env, "PATH")->content, ':');
 	while (path[nb_tab_path] != NULL)

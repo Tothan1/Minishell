@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 19:52:18 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 20:02:49 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,6 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 		else
 			output = open(data->current->output, O_WRONLY | O_TRUNC
 					| O_CREAT, 0644);
-		// close(pipefd[1]);
 	}
 	else if (nb_command == len_command)
 		output = 1;
@@ -96,7 +95,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		{
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
-				main_here_doc(data, data->current->input, pipefd, i+1);
+				main_here_doc(data, data->current->input, pipefd, i + 1);
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 19:51:51 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 20:03:42 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,15 +45,15 @@ void	main_here_doc(t_data *data, char *delimiter,
 
 	ft_putchar_fd('>', 0);
 	last_input_user = get_next_line(0);
-	if(ft_strchr(last_input_user, '$') != NULL)
-			last_input_user = expender(data->env, last_input_user);
+	if (ft_strchr(last_input_user, '$') != NULL)
+		last_input_user = expender(data->env, last_input_user);
 	all_input_user = ft_strjoin(last_input_user, "");
 	while (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 	{
 		free(last_input_user);
 		ft_putchar_fd('>', 0);
 		last_input_user = get_next_line(0);
-		if(ft_strchr(last_input_user, '$') != NULL)
+		if (ft_strchr(last_input_user, '$') != NULL)
 			last_input_user = expender(data->env, last_input_user);
 		tmp = all_input_user;
 		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)

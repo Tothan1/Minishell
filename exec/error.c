@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 17:41:37 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 20:06:29 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	main(int ac, char **av, char **envp)
 	}
 	return (1);
 }*/
-void	error_exec(char *msg, int status, t_data * data)
+void	error_exec(char *msg, int status, t_data *data)
 {
 	msg_error(data->current->options[0], msg);
 	free_all(data, "to free");

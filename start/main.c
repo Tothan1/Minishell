@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 19:53:26 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:57:10 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,12 @@ void	initialise_on_while(t_data *data)
 	g_status = 1;
 }
 
+void	ft_nothing(int ac, char **av)
+{
+	(void)ac;
+	(void)av;
+}
+
 // FINIR CE MAIN
 int	main(int ac, char **av, char **envp)
 {
@@ -86,8 +92,7 @@ int	main(int ac, char **av, char **envp)
 	t_data	data;
 	char	*line;
 
-	(void)ac;
-	(void)av;
+	ft_nothing(ac, av);
 	env = NULL;
 	initialise_main(&data, &env, envp);
 	while (1)
