@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 18:54:52 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:51:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,15 +45,16 @@ void	main_here_doc(t_data *data, char *delimiter,
 
 	ft_putchar_fd('>', 0);
 	last_input_user = get_next_line(0);
+	if(ft_strchr(last_input_user, '$') != NULL)
+			last_input_user = expender(data->env, last_input_user);
 	all_input_user = ft_strjoin(last_input_user, "");
 	while (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 	{
 		free(last_input_user);
 		ft_putchar_fd('>', 0);
-		tmp = get_next_line(0);
-		printf("tmp:%s\n", tmp);
-		last_input_user = ft_expander_main(tmp, data->env, data);
-		printf("last_input_user:%s\n", last_input_user);
+		last_input_user = get_next_line(0);
+		if(ft_strchr(last_input_user, '$') != NULL)
+			last_input_user = expender(data->env, last_input_user);
 		tmp = all_input_user;
 		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 		{
@@ -62,6 +63,5 @@ void	main_here_doc(t_data *data, char *delimiter,
 		}
 	}
 	free(last_input_user);
-	// get_next_line(-1);
 	exec_here_doc(data, all_input_user, pipefd, nb_command);
 }

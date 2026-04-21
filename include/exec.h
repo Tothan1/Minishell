@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 17:42:55 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:52:25 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,10 @@ t_env	*find_in_env(t_env *env, char *to_find);
 /*EXEC*/
 void	msg_error(char *command, char *error);
 void	error_command(char *command, char *error, int nb_exit);
-void	error_exec(t_input *command, char *msg_error, int status);
+void	error_exec(char *msg, int status, t_data * data);
 void	redirection(t_data *data);
 void	redirection_in_child_process(t_data *data);
-void	command_in_env(t_input *command, t_env *env);
+void	command_in_env(t_input *command, t_env *env, t_data *data);
 void	child_process(t_data *data, int *pipefd, int nb_command,
 			int len_command);
 void	start_exec(t_data *data, int len_command);
@@ -40,7 +40,7 @@ void	add_env(t_env *env, char **options);
 void	command_echo(t_input *input, char **print, t_data *data);
 void	command_cd(char *path, t_data *data);
 void	remove_env(t_env **env, char **to_remove);
-int		expender(t_env *env, char *to_check);
+char *		expender(t_env *env, char *to_check);
 
 /*LISTE UTILS*/
 t_env	*lstnew(char *title, char *content, int index);

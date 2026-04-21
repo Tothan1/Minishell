@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 18:42:21 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:53:26 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,9 @@ int	main(int ac, char **av, char **envp)
 			ft_exit(1, line, &data);
 		add_history(line);
 		main_lexxing(line, &data);
+		if (data.first)
+			ft_free_t_input(data.first);
+		data.old_error_status = data.error_status;
 		env = data.env;
 		free(line);
 		free(data.pwd);

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 18:53:06 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:52:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,10 +96,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		{
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
-			{
-				//printf("enter");
-				main_here_doc(data, data->current->input, pipefd, i + 1);
-			}
+				main_here_doc(data, data->current->input, pipefd, i+1);
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
@@ -141,8 +138,6 @@ void	start_exec(t_data *data, int len_command)
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
 		error_status(data, len_command);
-		printf("code de status de la commande actuelle:%d\n",
-			data->old_error_status);
 		data->current = data->current->next;
 		i++;
 	}

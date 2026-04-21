@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 18:32:12 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:52:38 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,4 +116,6 @@ int		ft_is_valid_name_char(char c);
 int		ft_var_name_len(char *line);
 char	*ft_str_append(char *s1, char *s2);
 
+int		ft_var_name_len(char *line);
+char	*ft_str_append(char *s1, char *s2);
 //#endif
