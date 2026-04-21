@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 19:36:27 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 16:43:02 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+
 
 void	manage_input_and_output(t_data *data, int input, int output)
 {
@@ -27,17 +29,19 @@ void	manage_input_and_output(t_data *data, int input, int output)
 		free(msg_error);
 		exit(EXIT_FAILURE);
 	}
-	// close(pipefd[fd.nb_dup1]);
-	dup2(input, 0);
-	dup2(output, 1);
-	// close(pipefd[fd.nb_dup2]);
+	if (input != 0)
+		dup2(input, 0);
+	if (output != 1)
+		dup2(output, 1);
+	redirection_in_child_process(data);
 	if (input != 0)
 		close(input);
+	if (input != 0)
+		close(0);
 	if (output != 1)
 		close(output);
-	redirection_in_child_process(data);
-	close(input);
-	close(output);
+	if (output != 1)
+		close(1);
 	exit(data->error_status);
 }
 
@@ -47,7 +51,6 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	int	input;
 	int	output;
 
-	// printf("nb_command%d\n", nb_command);
 	if (data->current->input != NULL)
 		input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
@@ -56,9 +59,11 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 		input = pipefd[2];
 	if (data->current->output != NULL)
 	{
-		output = open(data->current->output, O_WRONLY | O_TRUNC | O_CREAT,
-				0644);
-		close(pipefd[1]);
+		if(data->current->type_output == APPEND)
+			output = open(data->current->output, O_WRONLY | O_APPEND);
+		else
+			output = open(data->current->output, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+		// close(pipefd[1]);
 	}
 	else if (nb_command == len_command)
 		output = 1;
@@ -77,9 +82,6 @@ int	command_cd_export_or_unset(t_data *data)
 }
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
-	int	status;
-	
-	//printf("enter\n");
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	if (command_cd_export_or_unset(data) && pipefd[3] == 1)
@@ -101,8 +103,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
-			waitpid(pid[i], &status, 0);
-		data->error_status = status;
+			waitpid(pid[i], &data->error_status, 0);
 	}
 }
 void error_status(t_data *data, int len_command)
@@ -128,7 +129,6 @@ void	start_exec(t_data *data, int len_command)
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
-		// printf("command:%s\n", data->current->options[0]);
 		start_process(data, pipefd, i, pid);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
@@ -138,7 +138,8 @@ void	start_exec(t_data *data, int len_command)
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
 		error_status(data, len_command);
-		printf("code de status de la commande actuelle:%d\n", data->error_status);
+		printf("code de status de la commande actuelle:%d\n", data->old_error_status);
+		data->old_error_status = data->error_status;
 		// if (WIFEXITED(status))
 		// exit(WEXITSTATUS(status));
 		data->current = data->current->next;

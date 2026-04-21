@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 14:59:01 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 16:52:58 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,7 @@
 //plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
 static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 {
-	int	fd;
-
+	int fd;
 	if (i == APPEND || i == REDIR_OUT)
 	{
 		cmd->output = ft_strdup(token->value);

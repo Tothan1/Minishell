@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 12:04:14 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 10:44:50 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	exec_here_doc(t_data *data, char *last_input_user, char *all_input_user)
+void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_command)
 {
 	char	*input;
 	int		tmp;
@@ -28,14 +28,12 @@ void	exec_here_doc(t_data *data, char *last_input_user, char *all_input_user)
 	close(tmp);
 	// printf("last_input_user:%s\n", last_input_user);
 	// printf("all_input_user:%s\n", all_input_user);
-	free(last_input_user);
 	free(all_input_user);
 	// printf("%s", data->first->input);
-	child_process(data, NULL, 1, 1);
+	child_process(data, pipefd, nb_command, pipefd[3]);
 	// utiliser la fonction unlink pour supp mon fichier
-	exit(1);
 }
-void	main_here_doc(t_data *data, char *delimiter)
+void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
 {
 	char	*last_input_user;
 	char	*all_input_user;
@@ -56,6 +54,7 @@ void	main_here_doc(t_data *data, char *delimiter)
 			free(tmp);
 		}
 	}
+	free(last_input_user);
 	// get_next_line(-1);
-	exec_here_doc(data, last_input_user, all_input_user);
+	exec_here_doc(data, all_input_user, pipefd, nb_command);
 }
