@@ -6,12 +6,12 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:04:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 14:31:57 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:43:14 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
+/*
 t_input	*initialise_test_here_doc(t_input *command, t_data *data,
 		t_env *env)
 {
@@ -134,7 +134,7 @@ int	main(int ac, char **av, char **envp)
 	}
 	return (1);
 }
-
+*/
 // main pour tester le HEREDOC
 /* int	main(int ac, char **av, char **envp)
 {

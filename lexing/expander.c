@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 17:06:56 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:04:13 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,42 +74,32 @@ static char	*ft_worder(char *line, int *line_where)
 	return (content);
 }
 
-char	*ft_str_append(char *s1, char *s2)
-{
-	char	*res;
-
-	res = ft_strjoin(s1, s2);
-	free(s1);
-	free(s2);
-	return (res);
-}
-
-static char	*ft_expander_main2(char *line, int *line_where, t_env *env, t_data *data)
+static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 {
 	char	*temp;
 	char	*temp2;
 
-	if (line[*line_where] == '$')
+	if (line[*lw] == '$')
 	{
-		(*line_where) += 1;
-		if (line[*line_where] == '?')
+		(*lw) += 1;
+		if (line[*lw] == '?')
 		{
 			temp = ft_itoa(data->old_error_status);
-			(*line_where) += 1;
+			(*lw) += 1;
 		}
 		else
 		{
-			temp2 = ft_substr(line, (*line_where), ft_var_name_len(&line[*line_where]));
-			temp = ft_expander(temp2, env, line_where);
+			temp2 = ft_substr(line, (*lw), ft_var_name_len(&line[*lw]));
+			temp = ft_expander(temp2, env, lw);
 			free(temp2);
 		}
 	}
-	else if (ft_is_d_quotes(line[*line_where]))
-		temp = ft_expand_quoted(line, line_where, 1, env);
-	else if (ft_is_s_quotes(line[*line_where]))
-		temp = ft_expand_quoted(line, line_where, 0, env);
+	else if (ft_is_d_quotes(line[*lw]))
+		temp = ft_expand_quoted(line, lw, 1, env);
+	else if (ft_is_s_quotes(line[*lw]))
+		temp = ft_expand_quoted(line, lw, 0, env);
 	else
-		temp = ft_worder(line, line_where);	
+		temp = ft_worder(line, lw);
 	return (temp);
 }
 
@@ -122,7 +112,7 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 	line_where = 0;
 	while (line[line_where])
 	{
-		res = ft_str_append(res, ft_expander_main2(line, &line_where, env, data));
+		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));
 		if (!res)
 		{
 			write(2, "Malloc: Error\n", 15);

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   redirection.c                                         :+:      :+:    :+:   */
+/*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 18:13:37 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:57:10 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	redirection_in_child_process(t_data *data)
 	else if (ft_strncmp(data->current->options[0], "env", 3) == 0)
 		print_env(data->env);
 	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0)
-		printf("%s", data->PWD);
+		printf("%s", data->pwd);
 	else if (command_cd_export_or_unset(data))
 		redirection(data);
 	else

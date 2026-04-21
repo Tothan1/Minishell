@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 19:42:44 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:31:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ t_token	*ft_make_token_list(int i, t_token *first, char *line, t_data *data)
 		if (ft_is_redirect(line[i]))
 			next = ft_put_redirect(&line[i], &i);
 		else
-			next = ft_put_token(&line[i], &i, first_env);
+			next = ft_put_token(&line[i], &i);
 		if (!first)
 			first = next;
 		if (!next)

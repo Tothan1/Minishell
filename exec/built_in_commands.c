@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 19:01:19 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:57:25 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	command_cd(char *path, t_data *data)
 		if (find_in_env(data->env, "OLDPWD") != NULL)
 		{
 			free(find_in_env(data->env, "OLDPWD")->content);
-			find_in_env(data->env, "OLDPWD")->content = data->PWD;
+			find_in_env(data->env, "OLDPWD")->content = data->pwd;
 		}
 		getcwd(new_cwd, sizeof(new_cwd));
 		if (find_in_env(data->env, "PWD") != NULL)
@@ -49,7 +49,8 @@ void	command_echo(t_input *input, char **print, t_data *data)
 	int	j;
 
 	j = 0;
-	if (input->options[1] && ft_strncmp(input->options[1], "-n", ft_strlen(input->options[1])) == 0)
+	if (input->options[1] && ft_strncmp(input->options[1],
+			"-n", ft_strlen(input->options[1])) == 0)
 	{
 		data->new_line = 0;
 		j++;

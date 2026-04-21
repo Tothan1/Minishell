@@ -3,22 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 17:03:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:54:52 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_command)
+void	exec_here_doc(t_data *data, char *all_input_user,
+		int *pipefd, int nb_command)
 {
 	char	*input;
 	int		tmp;
 
 	// (void)data;
-	// à modifier car ça va enlever la commande et les options de l'here doc donc à voire
+	// à modifier car ça va enlever la commande et les options de
+	//l'here doc donc à voire
 	// data->first->input = last_input_user;
 	// command_in_env(data->first, data->env);
 	input = "here_doc.txt";
@@ -33,7 +35,9 @@ void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_comm
 	child_process(data, pipefd, nb_command, pipefd[3]);
 	// utiliser la fonction unlink pour supp mon fichier
 }
-void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
+
+void	main_here_doc(t_data *data, char *delimiter,
+		int *pipefd, int nb_command)
 {
 	char	*last_input_user;
 	char	*all_input_user;
@@ -48,7 +52,7 @@ void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
 		ft_putchar_fd('>', 0);
 		tmp = get_next_line(0);
 		printf("tmp:%s\n", tmp);
-		last_input_user =ft_expander_main(tmp, data->env, data);
+		last_input_user = ft_expander_main(tmp, data->env, data);
 		printf("last_input_user:%s\n", last_input_user);
 		tmp = all_input_user;
 		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)

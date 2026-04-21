@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 10:43:15 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 17:42:55 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,5 @@ t_env	*lstlast(t_env *lst);
 t_env	*lstfirst(t_env *lst);
 
 /*HERE_DOC*/
-void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command);
+void	main_here_doc(t_data *data, char *delimiter, int *pipefd,
+			int nb_command);

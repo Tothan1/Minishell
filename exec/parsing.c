@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 18:13:36 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 17:18:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:56:29 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ int	error_export(char **verif, int j, t_data *data)
 	data->error_status = 1;
 	return (1);
 }
+
 int	parsing_export(char **verif, int j, t_data *data)
 {
 	int	i;

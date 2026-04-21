@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 10:51:39 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:39:11 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,7 @@
 // ft_exit(int status), status est le code d'erreur
 // cette fonction clear l'history, ecrit exit, quitte le minishell,
 // free line et free la liste chaînée de l'env.
-
-void free_env(t_env *env)
+void	free_env(t_env *env)
 {
 	t_env	*tmp;
 	int		i;
@@ -33,15 +32,15 @@ void free_env(t_env *env)
 		free(tmp);
 		i++;
 	}
-	// printf("nb_of_free:%d", i);
 }
-void free_all(t_data *data, char *first)
+
+void	free_all(t_data *data, char *first)
 {
 	(void) first;
-	if(first)
+	if (first)
 		ft_free_t_input(data->first);
 	free_env(data->env);
-	free(data->PWD);
+	free(data->pwd);
 }
 
 void	ft_exit(int status, char *line, t_data *data)

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 15:33:08 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:32:12 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ int		ft_token_list_cleaner(t_token *first);
 void	*ft_free_one_token(t_token *token);
 
 // tokenizer
-t_token	*ft_put_token(char *line, int *line_where, t_env *data);
+t_token	*ft_put_token(char *line, int *line_where);
 t_token	*ft_put_redirect(char *line, int *line_where);
 t_token	*ft_put_quotes(char *line, int *line_where);
 
@@ -114,5 +114,6 @@ char	*exphlp_quoted(char *line, int *line_where, char *content, t_env *env);
 char	*exphlp_quoted_nodollar(char *line, int *line_where, char *content);
 int		ft_is_valid_name_char(char c);
 int		ft_var_name_len(char *line);
+char	*ft_str_append(char *s1, char *s2);
 
 //#endif

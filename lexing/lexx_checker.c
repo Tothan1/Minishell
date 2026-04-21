@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 17:16:59 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:32:32 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,13 @@ int	ft_is_type_redir(t_token *first)
 	if (first->type != WORD && first->type != S_QUOTE && first->type != D_QUOTE)
 		return (1);
 	return (0);
+}
+
+static void	ft_put_error(char *token)
+{
+	ft_putstr_fd("bash: syntax error near unexpected token `", 2);
+	ft_putstr_fd(token, 2);
+	ft_putstr_fd("\'\n", 2);
 }
 
 //ici verifier si d autres cas(aziii chiiil)
@@ -37,16 +44,15 @@ int	ft_lexx_checker(t_token *first)
 		next = curr->next;
 		if (ft_is_type_redir(curr) && (!next || ft_is_type_redir(next)))
 		{
-			ft_putstr_fd("bash: syntax error near unexpected token `", 2);
 			if (!next)
 				c = "newline";
 			else
 				c = curr->value;
-			ft_putstr_fd(c, 2);
-			return (ft_putstr_fd("\'\n", 2), 1);
+			ft_put_error(c);
+			return (1);
 		}
 		if (curr->type == PIPE && i == 0)
-			return (ft_putstr_fd("bash: syntax error near unexpected token `|\'\n", 2), 1);
+			return (ft_put_error("|"), 1);
 		curr = next;
 		i++;
 	}
