@@ -6,20 +6,18 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 18:31:54 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 20:10:52 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 // new one
-t_token	*ft_make_token_list(int i, t_token *first, char *line, t_data *data)
+static t_token	*ft_make_token_list(int i, t_token *first, char *line)
 {
 	t_token	*next;
 	t_token	*prev;
-	t_env	*first_env;
 
-	first_env = data->env;
 	prev = NULL;
 	while (line[i])
 	{
@@ -54,7 +52,7 @@ int	main_lexxing(char *line, t_data *data)
 
 	first = NULL;
 	expanded = ft_expander_main(line, data->env, data);
-	first = ft_make_token_list(0, first, expanded, data);
+	first = ft_make_token_list(0, first, expanded);
 	free(expanded);
 	if (!first)
 		return (1);
