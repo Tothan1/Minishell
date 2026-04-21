@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 18:53:58 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 11:00:17 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 				0644);
 		close(pipefd[1]);
 	}
+	// else if (nb_command == len_command && ata->current->type_input == APPEND)
+	// 
 	else if (nb_command == len_command)
 		output = 1;
 	else
@@ -79,7 +81,6 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
 	int	status;
 	
-	printf("enter\n");
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	if (command_cd_export_or_unset(data) && pipefd[3] == 1)
@@ -95,7 +96,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			if (data->current->type_input == HEREDOC)
 			{
 				printf("enter");
-				main_here_doc(data, data->current->input);
+				main_here_doc(data, data->current->input, pipefd, i+1);
 			}
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
@@ -129,7 +130,6 @@ void	start_exec(t_data *data, int len_command)
 	//printf("len_command:%d\n", pipefd[3]);
 	while (i < pipefd[3])
 	{
-		// printf("command:%s\n", data->current->options[0]);
 		start_process(data, pipefd, i, pid);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
@@ -139,7 +139,8 @@ void	start_exec(t_data *data, int len_command)
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
 		error_status(data, len_command);
-		printf("code de status de la commande actuelle:%d\n", data->error_status);
+		printf("code de status de la commande actuelle:%d\n", data->old_error_status);
+		data->old_error_status = data->error_status;
 		// if (WIFEXITED(status))
 		// exit(WEXITSTATUS(status));
 		data->current = data->current->next;

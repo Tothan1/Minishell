@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:09:11 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 10:49:00 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,23 +16,30 @@ int		g_status = 0;
 
 void	sigint_handler(int signal)
 {
-	(void)signal;
+	int status;
+	status = 0;
+	if(signal== SIGINT)
+		status = 130;
 	if (g_status == 0)
 	{
 		printf("\n");
+		g_status = status;
 		return ;
 	}
 	printf("\n");
 	rl_on_new_line();
 	rl_replace_line("", 0);
 	rl_redisplay();
+	g_status = status;
 }
 
 void	set_signal_action(int signal)
 {
+	// int error_status;
 	struct sigaction	act;
 	struct sigaction	act_SIGINT;
 
+	// error_status = 0;
 	ft_memset(&act, 0, sizeof(act));
 	ft_memset(&act_SIGINT, 0, sizeof(act_SIGINT));
 	if (signal == 0)
@@ -43,11 +50,11 @@ void	set_signal_action(int signal)
 	// act_SIGINT.sa_handler = SIG_DFL;
 	sigaction(SIGQUIT, &act, NULL);
 	sigaction(SIGINT, &act_SIGINT, NULL);
+	
 }
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
 {
-	set_signal_action(0);
 	if (!envp[0])
 		envp = env_empty();
 	build_or_add_env(envp, &(*env), data);
@@ -55,6 +62,7 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->first = NULL;
 	data->current = NULL;
 	data->error_status = 0;
+	data->old_error_status = 0;
 	data->new_line = 1;
 }
 
@@ -65,6 +73,12 @@ void	initialise_on_while(t_data *data)
 	getcwd(cwd, sizeof(cwd));
 	data->PWD = ft_strdup(cwd);
 	data->error_status = 0;
+	set_signal_action(0);
+	if(g_status==130)
+	{
+		printf("entera\n");
+		data->error_status=130;
+	}
 	g_status = 1;
 }
 

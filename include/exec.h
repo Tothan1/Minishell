@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 16:07:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 10:43:15 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,4 @@ t_env	*lstlast(t_env *lst);
 t_env	*lstfirst(t_env *lst);
 
 /*HERE_DOC*/
-void	main_here_doc(t_data *data, char *delimiter);
+void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command);
