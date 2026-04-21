@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexxing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 15:56:15 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:29:22 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,4 +112,6 @@ int					print_test2(t_input *first);
 //cmd helper
 t_input	*cmdhlp_pipe(t_input *cmd);
 
+int	ft_var_name_len(char *line);
+char	*ft_str_append(char *s1, char *s2);
 //#endif

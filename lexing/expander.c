@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:08:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:05:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	ft_is_valid_name_char(char c)
 	return (0);
 }
 
-static int	ft_var_name_len(char *line)
+int	ft_var_name_len(char *line)
 {
 	int	i;
 

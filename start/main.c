@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 10:49:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:02:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,7 @@ int	main(int ac, char **av, char **envp)
 		main_lexxing(line, &data);
 		if (data.first)
 			ft_free_t_input(data.first);
+		data.old_error_status = data.error_status;
 		env = data.env;
 		free(line);
 		free(data.PWD);
