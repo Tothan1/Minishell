@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 16:43:02 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 17:14:45 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			if (data->current->type_input == HEREDOC)
 			{
 				//printf("enter");
-				main_here_doc(data, data->current->input);
+				main_here_doc(data, data->current->input, pipefd, i+1);
 			}
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);

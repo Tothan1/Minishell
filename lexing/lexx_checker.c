@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 19:38:18 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/21 17:16:59 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ int	ft_lexx_checker(t_token *first)
 		if (curr->type == PIPE && i == 0)
 			return (ft_putstr_fd("bash: syntax error near unexpected token `|\'\n", 2), 1);
 		curr = next;
+		i++;
 	}
 	return (0);
 }
