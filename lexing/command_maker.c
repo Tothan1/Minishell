@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 18:41:20 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 14:59:57 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,15 @@
 //plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
 static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 {
+	int fd;
 	if (i == APPEND || i == REDIR_OUT)
 	{
 		cmd->output = ft_strdup(token->value);
 		if (!cmd->output)
 			return (NULL);
 		cmd->type_output = i;
-		open(cmd->output, O_CREAT, 0644);
+		fd = open(cmd->output, O_CREAT, 0644);
+		close(fd);
 	}
 	else if (i == HEREDOC || i == REDIR_IN)
 	{
