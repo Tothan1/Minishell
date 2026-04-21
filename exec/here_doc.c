@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 10:44:50 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 17:03:27 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,10 @@ void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
 	{
 		free(last_input_user);
 		ft_putchar_fd('>', 0);
-		last_input_user = get_next_line(0);
+		tmp = get_next_line(0);
+		printf("tmp:%s\n", tmp);
+		last_input_user =ft_expander_main(tmp, data->env, data);
+		printf("last_input_user:%s\n", last_input_user);
 		tmp = all_input_user;
 		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 		{
