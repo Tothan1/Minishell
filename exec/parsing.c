@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 18:13:36 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/18 17:18:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 12:23:56 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	parsing_export(char **verif, int j, t_data *data)
 	else
 	{
 		while ((ft_isalpha(verif[j][i]) == 1 || verif[j][i] == '_'
-				|| ft_isdigit(verif[j][i]) == 1) && verif[j][i] != '=')
+				|| ft_isdigit(verif[j][i]) == 1 || (verif[j][i] == '+' && verif[j][i + 1] == '=')) && verif[j][i] != '=')
 			i++;
 		if (verif[j][i] != '=')
 			return (error_export(verif, j, data));
