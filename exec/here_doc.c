@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 18:47:31 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 11:37:24 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@ void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_comm
 	char	*input;
 	int		tmp;
 
+	if(ft_strncmp(all_input_user, data->current->input, ft_strlen(data->current->input)) == 0)
+	{
+		free(all_input_user);
+		all_input_user = ft_substr("",0,1);
+	}
 	// (void)data;
 	// à modifier car ça va enlever la commande et les options de l'here doc donc à voire
 	// data->first->input = last_input_user;
@@ -42,8 +47,8 @@ void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
 	ft_putchar_fd('>', 0);
 	last_input_user = get_next_line(0);
 	if(ft_strchr(last_input_user, '$') != NULL)
-			last_input_user = expender(data->env, last_input_user);
-	all_input_user = ft_strjoin(last_input_user, "");
+		last_input_user = expender(data->env, last_input_user);
+	all_input_user = ft_strdup(last_input_user);
 	while (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 	{
 		free(last_input_user);
@@ -51,9 +56,9 @@ void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
 		last_input_user = get_next_line(0);
 		if(ft_strchr(last_input_user, '$') != NULL)
 			last_input_user = expender(data->env, last_input_user);
-		tmp = all_input_user;
 		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 		{
+			tmp = all_input_user;
 			all_input_user = ft_strjoin(tmp, last_input_user);
 			free(tmp);
 		}
