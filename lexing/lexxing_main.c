@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:41:22 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:18:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,5 +69,6 @@ int	main_lexxing(char *line, t_data *data)
 	data->first = command;
 	data->current = command;
 	start_exec(data, lstsize_for_t_input(data->current));
+	ft_free_t_input(data->first);
 	return (0);
 }
