@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 11:37:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 11:41:56 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,8 @@ void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_comm
 	data->current->input = input;
 	ft_putstr_fd(all_input_user, tmp);
 	close(tmp);
-	// printf("last_input_user:%s\n", last_input_user);
-	// printf("all_input_user:%s\n", all_input_user);
 	free(all_input_user);
-	// printf("%s", data->first->input);
 	child_process(data, pipefd, nb_command, pipefd[3]);
-	// utiliser la fonction unlink pour supp mon fichier
 }
 void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
 {

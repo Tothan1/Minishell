@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 18:02:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 12:07:24 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,16 +63,17 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->current = NULL;
 	data->error_status = 0;
 	data->old_error_status = 0;
-	data->new_line = 1;
 }
 
-void	initialise_on_while(t_data *data)
+void	initialise_on_while(t_data *data, t_env **env)
 {
 	char	cwd[PATH_MAX];
 
+	data->new_line = 1;
 	getcwd(cwd, sizeof(cwd));
 	data->PWD = ft_strdup(cwd);
 	data->error_status = 0;
+	(*env) = data->env;
 	set_signal_action(0);
 	if(g_status==130)
 	{
@@ -95,7 +96,7 @@ int	main(int ac, char **av, char **envp)
 	initialise_main(&data, &env, envp);
 	while (1)
 	{
-		initialise_on_while(&data);
+		initialise_on_while(&data, &env);
 		line = readline("Minishell> ");
 		g_status = 0;
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
@@ -105,7 +106,6 @@ int	main(int ac, char **av, char **envp)
 		if (data.first)
 			ft_free_t_input(data.first);
 		data.old_error_status = data.error_status;
-		env = data.env;
 		free(line);
 		free(data.PWD);
 	}
