@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 15:06:42 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 15:51:46 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	exit(data->error_status);
 }
 
-void	child_process(t_data *data, int *pipefd, int nb_command,
-		int len_command)
+void	child_process(t_data *data, int *pipefd, int nb_command, int len_command)
 {
 	int	input;
 	int	output;
@@ -47,7 +46,8 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	else if (nb_command == 1)
 	{
 		input = 0;
-		close(pipefd[0]);
+		if (len_command > 1)
+			close(pipefd[0]);
 	}
 	else
 		input = pipefd[2];
@@ -68,7 +68,7 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 
 
 
-void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
+void	start_process(t_data *data, int *pipefd, int i)
 {
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
@@ -76,10 +76,10 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		redirection(data);
 	else
 	{
-		pid[i] = fork();
-		if (pid[i] < 0)
+		data->pid[i] = fork();
+		if (data->pid[i] < 0)
 			error_command(NULL, "Fork failed\n", 1);
-		if (pid[i] == 0)
+		if (data->pid[i] == 0)
 		{
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
@@ -88,7 +88,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
-			waitpid(pid[i], &data->error_status, 0);
+			waitpid(data->pid[i], &data->error_status, 0);
 	}
 }
 
@@ -110,13 +110,15 @@ void	start_exec(t_data *data, int len_command)
 {
 	int		i;
 	int		pipefd[4];
-	pid_t	pid[len_command];
 
+	data->pid = malloc(sizeof(pid_t) * len_command);
+	if(!data->pid)
+		return ;
 	i = 0;
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
-		start_process(data, pipefd, i, pid);
+		start_process(data, pipefd, i);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
 		if (i > 0)
@@ -128,4 +130,6 @@ void	start_exec(t_data *data, int len_command)
 		data->current = data->current->next;
 		i++;
 	}
+	free(data->pid);
+	data->pid = NULL;
 }
