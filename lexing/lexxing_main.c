@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 20:10:52 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:20:06 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,6 @@ int	main_lexxing(char *line, t_data *data)
 	data->first = command;
 	data->current = command;
 	start_exec(data, lstsize_for_t_input(data->current));
-	ft_free_t_input(command);
+	ft_free_t_input(data->first);
 	return (0);
 }
