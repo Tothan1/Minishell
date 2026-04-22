@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
+#    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/21 15:20:53 by lverschu         ###   ########.fr        #
+#    Updated: 2026/04/22 14:54:15 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,6 +38,7 @@ SRC =	$(D_START)exit.c\
 	$(D_EXEC)built_in_commands.c\
 	$(D_EXEC)error.c\
 	$(D_EXEC)process.c\
+	$(D_EXEC)process_utils.c\
 	$(D_EXEC)redirection.c\
 	$(D_EXEC)env2.c\
 	$(D_EXEC)here_doc.c\

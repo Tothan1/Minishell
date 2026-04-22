@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/22 14:25:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:37:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,7 @@ void	initialise_on_while(t_data *data, t_env **env)
 	(*env) = data->env;
 	set_signal_action(0);
 	if (g_status == 130)
-	{
-		printf("entera\n");
 		data->error_status = 130;
-	}
 	g_status = 1;
 }
 
@@ -102,13 +99,12 @@ int	main(int ac, char **av, char **envp)
 		line = readline("Minishell> ");
 		g_status = 0;
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
-			ft_exit(1, line, &data);
+			ft_exit(data.old_error_status, line, &data);
 		add_history(line);
 		main_lexxing(line, &data);
 		data.old_error_status = data.error_status;
 		free(line);
 		free(data.pwd);
-		data.old_error_status = data.error_status;
 	}
 	return (0);
 }

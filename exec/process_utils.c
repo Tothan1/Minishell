@@ -1,0 +1,35 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   process_utils.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
+/*   Updated: 2026/04/22 15:06:48 by tle-rhun         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../include/minishell.h"
+
+int	command_cd_export_or_unset(t_data *data)
+{
+	if (((ft_strncmp(data->current->options[0], "cd", 2)) == 0)
+		|| ((ft_strncmp(data->current->options[0], "export", 6)) == 0)
+		|| (ft_strncmp(data->current->options[0], "unset", 5)) == 0)
+		return (1);
+	else
+		return (0);
+}
+
+void	ft_close(int input, int output)
+{
+	if (input != 0)
+		close(input);
+	if (input != 0)
+		close(0);
+	if (output != 1)
+		close(output);
+	if (output != 1)
+		close(1);
+}

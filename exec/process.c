@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 14:26:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 15:06:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	if (output != 1)
 		dup2(output, 1);
 	redirection_in_child_process(data);
-	if (input != 0)
-		close(input);
-	if (input != 0)
-		close(0);
-	if (output != 1)
-		close(output);
-	if (output != 1)
-		close(1);
+	ft_close(input, output);
 	exit(data->error_status);
 }
 
@@ -52,7 +45,10 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	if (data->current->input != NULL)
 		input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
+	{
 		input = 0;
+		close(pipefd[0]);
+	}
 	else
 		input = pipefd[2];
 	if (data->current->output != NULL)
@@ -70,15 +66,7 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	manage_input_and_output(data, input, output);
 }
 
-int	command_cd_export_or_unset(t_data *data)
-{
-	if (((ft_strncmp(data->current->options[0], "cd", 2)) == 0)
-		|| ((ft_strncmp(data->current->options[0], "export", 6)) == 0)
-		|| (ft_strncmp(data->current->options[0], "unset", 5)) == 0)
-		return (1);
-	else
-		return (0);
-}
+
 
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
