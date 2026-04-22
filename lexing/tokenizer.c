@@ -3,17 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:08:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 18:36:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 //cherche la fin de guillemet
-//strjoin depuis la derniere expansion jusqu a la ou on est + decaler line_where jusqua apres le $...
+//strjoin depuis la derniere expansion jusqu a la ou on est + 
+//decaler line_where jusqua apres le $...
 //char valid dans le nom : lettres (maj et min), chiffres, underscore
 static char	*ft_extract_quoted(char *line, int *line_where)
 {
@@ -40,7 +41,9 @@ static char	*ft_extract_word(char *line, int *line_where)
 	start = *line_where;
 	if (line[start] != '$')
 	{
-		while (line[*line_where] && !ft_is_space_or_tab(line[*line_where]) && !ft_is_redirect(line[*line_where]) && !ft_is_quotes(line[*line_where]))
+		while (line[*line_where] && !ft_is_space_or_tab(line[*line_where])
+			&& !ft_is_redirect(line[*line_where])
+			&& !ft_is_quotes(line[*line_where]))
 			(*line_where)++;
 		content = ft_substr(line, start, *line_where - start);
 	}
@@ -77,14 +80,12 @@ t_token	*ft_put_redirect(char *line, int *line_where)
 }
 
 //NEW ONE
-t_token	*ft_put_token(char *line, int *line_where, t_env *env )
+t_token	*ft_put_token(char *line, int *line_where)
 {
 	t_token	*token;
 	char	*segment;
-	char	*tmp;
 	int		i;
 
-	(void)env;
 	token = ft_new_t_token();
 	if (!token)
 		return (NULL);
@@ -99,15 +100,10 @@ t_token	*ft_put_token(char *line, int *line_where, t_env *env )
 		else
 			segment = ft_extract_word(line, &i);
 		if (!segment)
-		{
-			free(token->value);
-			free(token);
+			return (ft_free_one_token(token));
+		token->value = ft_str_append(token->value, segment);
+		if (!token->value)
 			return (NULL);
-		}
-		tmp = ft_strjoin(token->value, segment);
-		free(token->value);
-		free(segment);
-		token->value = tmp;
 	}
 	*line_where += i;
 	return (token);

@@ -6,20 +6,18 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/22 14:18:42 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:25:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 // new one
-t_token	*ft_make_token_list(int i, t_token *first, char *line, t_data *data)
+static t_token	*ft_make_token_list(int i, t_token *first, char *line)
 {
 	t_token	*next;
 	t_token	*prev;
-	t_env	*first_env;
 
-	first_env = data->env;
 	prev = NULL;
 	while (line[i])
 	{
@@ -29,7 +27,7 @@ t_token	*ft_make_token_list(int i, t_token *first, char *line, t_data *data)
 		if (ft_is_redirect(line[i]))
 			next = ft_put_redirect(&line[i], &i);
 		else
-			next = ft_put_token(&line[i], &i, first_env);
+			next = ft_put_token(&line[i], &i);
 		if (!first)
 			first = next;
 		if (!next)
@@ -50,21 +48,22 @@ int	main_lexxing(char *line, t_data *data)
 {
 	t_token	*first;
 	t_input	*command;
-	int		i;
 	char	*expanded;
 
-	i = 0;
 	first = NULL;
 	expanded = ft_expander_main(line, data->env, data);
-	first = ft_make_token_list(i, first, expanded, data);
+	first = ft_make_token_list(0, first, expanded);
 	free(expanded);
 	if (!first)
 		return (1);
 	if (ft_lexx_checker(first))
-		return (1);
+	{
+		data->error_status = 2;
+		return (ft_token_list_cleaner(first), 1);
+	}
 	command = ft_put_in_command(first);
 	if (!command)
-		return (perror("Malloc"), 1);
+		return (ft_putstr_fd("Malloc error\n", 2), 1);
 	ft_token_list_cleaner(first);
 	data->first = command;
 	data->current = command;

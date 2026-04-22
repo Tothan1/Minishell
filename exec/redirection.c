@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   redirection.c                                         :+:      :+:    :+:   */
+/*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 18:13:37 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:26:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ void	redirection(t_data *data)
 	else if (ft_strncmp(data->current->options[0], "export", 6) == 0 && ft_strlen(data->current->options[0]) == 6)
 	{
 		build_or_add_env(&data->current->options[1], &data->env, data);
-		// printf("\n\n\n\nexport arg:%s\n\n\n\n", data->current->options[2]);
 	}
 	else if (ft_strncmp(data->current->options[0], "unset", 5 && ft_strlen(data->current->options[0]) == 5) == 0)
 		remove_env(&data->env, &data->current->options[1]);

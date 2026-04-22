@@ -6,13 +6,14 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 11:41:56 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:25:38 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_command)
+void	exec_here_doc(t_data *data, char *all_input_user,
+		int *pipefd, int nb_command)
 {
 	char	*input;
 	int		tmp;
@@ -23,7 +24,8 @@ void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_comm
 		all_input_user = ft_substr("",0,1);
 	}
 	// (void)data;
-	// à modifier car ça va enlever la commande et les options de l'here doc donc à voire
+	// à modifier car ça va enlever la commande et les options de
+	//l'here doc donc à voire
 	// data->first->input = last_input_user;
 	// command_in_env(data->first, data->env);
 	input = "here_doc.txt";
@@ -34,7 +36,9 @@ void	exec_here_doc(t_data *data, char *all_input_user, int * pipefd, int nb_comm
 	free(all_input_user);
 	child_process(data, pipefd, nb_command, pipefd[3]);
 }
-void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
+
+void	main_here_doc(t_data *data, char *delimiter,
+		int *pipefd, int nb_command)
 {
 	char	*last_input_user;
 	char	*all_input_user;
@@ -50,7 +54,7 @@ void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command)
 		free(last_input_user);
 		ft_putchar_fd('>', 0);
 		last_input_user = get_next_line(0);
-		if(ft_strchr(last_input_user, '$') != NULL)
+		if (ft_strchr(last_input_user, '$') != NULL)
 			last_input_user = expender(data->env, last_input_user);
 		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 		{

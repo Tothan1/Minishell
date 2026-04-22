@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 16:26:01 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 17:40:01 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 
 // in exit.c
 void	ft_exit(int status, char *line, t_data *data);
-void free_env(t_env *env);
-void free_all(t_data *data, char *first);
+void	free_env(t_env *env);
+void	free_all(t_data *data, char *first);
 
 #endif

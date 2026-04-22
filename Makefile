@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
+#    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/20 16:06:33 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/04/21 15:20:53 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -53,6 +53,7 @@ SRC =	$(D_START)exit.c\
 	$(D_LEX)utils.c\
 	$(D_LEX)expander.c\
 	$(D_LEX)command_helper.c\
+	$(D_LEX)expander_helper.c\
 	$(D_START)main.c
 
 OBJS = $(SRC:.c=.o)

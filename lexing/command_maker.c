@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command_maker.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 14:59:57 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 17:53:46 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 //plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
 static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 {
-	int fd;
+	int	fd;
+
 	if (i == APPEND || i == REDIR_OUT)
 	{
 		cmd->output = ft_strdup(token->value);
@@ -61,6 +62,13 @@ static t_input	*ft_cmd_add_option(t_token *curr, t_input *cmd)
 	return (cmd);
 }
 
+static int	ft_is_type_io(t_redir i)
+{
+	if (i == APPEND || i == REDIR_OUT || i == REDIR_IN || i == HEREDOC)
+		return (1);
+	return (0);
+}
+
 t_input	*ft_put_in_command(t_token *first)
 {
 	t_token	*curr;
@@ -75,7 +83,7 @@ t_input	*ft_put_in_command(t_token *first)
 	{
 		if (curr->type == WORD)
 			cmd = ft_cmd_add_option(curr, cmd);
-		else if (curr->type == APPEND || curr->type == REDIR_OUT || curr->type == REDIR_IN || curr->type == HEREDOC)
+		else if (ft_is_type_io(curr->type))
 		{
 			i = curr->type;
 			curr = curr->next;

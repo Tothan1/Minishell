@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/22 14:17:20 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:25:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,10 @@ int		g_status = 0;
 
 void	sigint_handler(int signal)
 {
-	int status;
+	int	status;
+
 	status = 0;
-	if(signal== SIGINT)
+	if (signal == SIGINT)
 		status = 130;
 	if (g_status == 0)
 	{
@@ -35,22 +36,18 @@ void	sigint_handler(int signal)
 
 void	set_signal_action(int signal)
 {
-	// int error_status;
 	struct sigaction	act;
-	struct sigaction	act_SIGINT;
+	struct sigaction	act_sigint;
 
-	// error_status = 0;
 	ft_memset(&act, 0, sizeof(act));
-	ft_memset(&act_SIGINT, 0, sizeof(act_SIGINT));
+	ft_memset(&act_sigint, 0, sizeof(act_sigint));
 	if (signal == 0)
 		act.sa_handler = SIG_IGN;
 	else
 		act.sa_handler = SIG_DFL;
-	act_SIGINT.sa_handler = sigint_handler;
-	// act_SIGINT.sa_handler = SIG_DFL;
+	act_sigint.sa_handler = sigint_handler;
 	sigaction(SIGQUIT, &act, NULL);
-	sigaction(SIGINT, &act_SIGINT, NULL);
-	
+	sigaction(SIGINT, &act_sigint, NULL);
 }
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
@@ -71,16 +68,22 @@ void	initialise_on_while(t_data *data, t_env **env)
 
 	data->new_line = 1;
 	getcwd(cwd, sizeof(cwd));
-	data->PWD = ft_strdup(cwd);
+	data->pwd = ft_strdup(cwd);
 	data->error_status = 0;
 	(*env) = data->env;
 	set_signal_action(0);
-	if(g_status==130)
+	if (g_status == 130)
 	{
 		printf("entera\n");
-		data->error_status=130;
+		data->error_status = 130;
 	}
 	g_status = 1;
+}
+
+void	ft_nothing(int ac, char **av)
+{
+	(void)ac;
+	(void)av;
 }
 
 // FINIR CE MAIN
@@ -90,8 +93,7 @@ int	main(int ac, char **av, char **envp)
 	t_data	data;
 	char	*line;
 
-	(void)ac;
-	(void)av;
+	ft_nothing(ac, av);
 	env = NULL;
 	initialise_main(&data, &env, envp);
 	while (1)
@@ -105,7 +107,8 @@ int	main(int ac, char **av, char **envp)
 		main_lexxing(line, &data);
 		data.old_error_status = data.error_status;
 		free(line);
-		free(data.PWD);
+		free(data.pwd);
+		data.old_error_status = data.error_status;
 	}
 	return (0);
 }

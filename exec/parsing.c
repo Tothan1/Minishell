@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 18:13:36 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 12:23:56 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:26:06 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ int	error_export(char **verif, int j, t_data *data)
 	data->error_status = 1;
 	return (1);
 }
+
 int	parsing_export(char **verif, int j, t_data *data)
 {
 	int	i;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 18:40:17 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/21 19:58:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ t_env	*find_in_env(t_env *env, char *to_find);
 /*EXEC*/
 void	msg_error(char *command, char *error);
 void	error_command(char *command, char *error, int nb_exit);
-void	error_exec(char *msg, int status, t_data * data);
+void	error_exec(char *msg, int status, t_data *data);
 void	redirection(t_data *data);
 void	redirection_in_child_process(t_data *data);
 void	command_in_env(t_input *command, t_env *env, t_data *data);
@@ -40,7 +40,7 @@ void	add_env(t_env *env, char **options);
 void	command_echo(t_input *input, char **print, t_data *data);
 void	command_cd(char *path, t_data *data);
 void	remove_env(t_env **env, char **to_remove);
-char *		expender(t_env *env, char *to_check);
+char	*expender(t_env *env, char *to_check);
 
 /*LISTE UTILS*/
 t_env	*lstnew(char *title, char *content, int index);
@@ -53,4 +53,5 @@ t_env	*lstlast(t_env *lst);
 t_env	*lstfirst(t_env *lst);
 
 /*HERE_DOC*/
-void	main_here_doc(t_data *data, char *delimiter, int * pipefd, int nb_command);
+void	main_here_doc(t_data *data, char *delimiter, int *pipefd,
+			int nb_command);
