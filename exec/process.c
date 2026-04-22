@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 11:41:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 12:13:38 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,6 +125,7 @@ void	start_exec(t_data *data, int len_command)
 	i = 0;
 	pipefd[3] = len_command;
 	//printf("len_command:%d\n", pipefd[3]);
+	// printf("data.current.options[0]:%s\n", data->current->options[0]);
 	while (i < pipefd[3])
 	{
 		start_process(data, pipefd, i, pid);
