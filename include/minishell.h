@@ -34,5 +34,7 @@
 void	ft_exit(int status, char *line, t_data *data);
 void	free_env(t_env *env);
 void	free_all(t_data *data, char *first);
+void	ft_nothing(int ac, char **av);
+int		ft_quote_check(char *line);
 
 #endif
