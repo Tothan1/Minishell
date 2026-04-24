@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 18:32:32 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/22 17:07:07 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,28 @@ int	ft_lexx_checker(t_token *first)
 		i++;
 	}
 	return (0);
+}
+
+int	ft_quote_check(char *line)
+{
+	int		i;
+	char	c;
+
+	i = 0;
+	while (line[i])
+	{
+		if (ft_is_quotes(line[i]))
+		{
+			c = line[i];
+			i++;
+			while (line[i] && line[i] != c)
+				i++;
+			if (!line[i])
+				return (0);
+			i++;
+		}
+		else
+			i++;
+	}
+	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 19:54:59 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/22 17:00:56 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,8 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 
 	res = ft_strdup("");
 	line_where = 0;
+	if (ft_quote_check(line) == 0)
+		return (free(res), NULL);
 	while (line[line_where])
 	{
 		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));

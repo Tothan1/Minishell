@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:08:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/16 18:24:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:46:49 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,10 @@ char	*ft_strcpy_d_quote(char *s)
 	dup[i + 1] = '\0';
 	free(s);
 	return (dup);
+}
+
+void	ft_nothing(int ac, char **av)
+{
+	(void)ac;
+	(void)av;
 }

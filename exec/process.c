@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 20:02:49 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/24 14:45:00 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,6 +125,7 @@ void	start_exec(t_data *data, int len_command)
 	pid_t	pid[len_command];
 
 	i = 0;
+//	pid = malloc(sizeof(pid_t) * len_command);
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
