@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 15:06:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/24 19:09:55 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,18 @@ int	command_cd_export_or_unset(t_data *data)
 
 void	ft_close(int input, int output)
 {
-	if (input != 0)
-		close(input);
-	if (input != 0)
-		close(0);
-	if (output != 1)
-		close(output);
-	if (output != 1)
-		close(1);
+	if (input != -1)
+	{
+		if (input != 0)
+			close(input);
+		if (input != 0)
+			close(0);
+	}
+	if (output != -1)
+	{
+		if (output != 1)
+			close(output);
+		if (output != 1)
+			close(1);
+	}
 }

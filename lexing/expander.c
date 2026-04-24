@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/22 17:00:56 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/24 17:07:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 		}
 		curr = curr->next;
 	}
+	free(to_find);
 	return (res);
 }
 
@@ -77,7 +78,6 @@ static char	*ft_worder(char *line, int *line_where)
 static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 {
 	char	*temp;
-	char	*temp2;
 
 	if (line[*lw] == '$')
 	{
@@ -87,12 +87,15 @@ static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 			temp = ft_itoa(data->old_error_status);
 			(*lw) += 1;
 		}
-		else
+		else if (!ft_is_valid_name_char(line[*lw]))
 		{
-			temp2 = ft_substr(line, (*lw), ft_var_name_len(&line[*lw]));
-			temp = ft_expander(temp2, env, lw);
-			free(temp2);
+			temp = ft_substr(line, (*lw) - 1, 2);
+			if (line[*lw])
+				(*lw)++;
 		}
+		else
+			temp = ft_expander(ft_substr(line, (*lw),
+				ft_var_name_len(&line[*lw])), env, lw);
 	}
 	else if (ft_is_d_quotes(line[*lw]))
 		temp = ft_expand_quoted(line, lw, 1, env);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   built_in_commands.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 14:23:56 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/24 16:32:29 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	command_echo(t_input *input, char **print, t_data *data)
 
 	j = 0;
 	if (input->options[1] && ft_strncmp(input->options[1],
-			"-n", ft_strlen(input->options[1])) == 0)
+			"-n", 2) == 0)
 	{
 		data->new_line = 0;
 		j++;

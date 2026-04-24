@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 15:41:06 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/24 19:08:00 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ typedef struct s_input
 	t_redir			type_output;
 	struct s_input	*next;
 	struct s_input	*prev;
+	char			**delimiter;
 	t_redir			type;
 }					t_input;
 
@@ -70,7 +71,7 @@ typedef struct s_data
 	char			*pwd;
 	int				error_status;
 	int				old_error_status;
-	pid_t	*pid;
+	pid_t			*pid;
 }					t_data;
 
 #endif

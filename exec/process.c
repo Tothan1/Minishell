@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/24 14:57:52 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/24 19:28:00 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,12 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	{
 		if (input == -1)
 			msg_error = ft_strjoin("Minishell: ", data->current->input);
-		else
+		else if (output == -1)
 			msg_error = ft_strjoin("Minishell: ", data->current->output);
 		perror(msg_error);
 		free(msg_error);
+		free_all(data, "to_free");
+		ft_close(input, output);
 		exit(EXIT_FAILURE);
 	}
 	if (input != 0)
@@ -63,10 +65,16 @@ void	child_process(t_data *data, int *pipefd, int nb_command, int len_command)
 		output = 1;
 	else
 		output = pipefd[1];
+	if (nb_command < len_command)  // Si pas la dernière commande
+    {
+        if (output != pipefd[1])
+            close(pipefd[1]);  // Ferme écriture si on ne l'utilise pas
+        close(pipefd[0]);      // Ferme toujours la lecture du pipe courant
+    }
+    if (nb_command > 1 && input != pipefd[2])  // Si pas la première commande
+		close(pipefd[2]);  // Ferme le pipe précédent si on ne l'utilise pas
 	manage_input_and_output(data, input, output);
 }
-
-
 
 void	start_process(t_data *data, int *pipefd, int i)
 {
@@ -88,7 +96,19 @@ void	start_process(t_data *data, int *pipefd, int i)
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
+		{
+			            // Fermer l'ancien pipe précédent si il existe
+            if (i > 0)
+                close(pipefd[2]);
+            
+            // Si on a créé un nouveau pipe
+            if (i < pipefd[3] - 1)
+            {
+                pipefd[2] = pipefd[0];  // Sauvegarder lecture pour le prochain enfant
+                close(pipefd[1]);        // Fermer écriture (parent ne l'utilise pas)
+            }
 			waitpid(data->pid[i], &data->error_status, 0);
+		}
 	}
 }
 
@@ -115,7 +135,6 @@ void	start_exec(t_data *data, int len_command)
 	if(!data->pid)
 		return ;
 	i = 0;
-//	pid = malloc(sizeof(pid_t) * len_command);
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
