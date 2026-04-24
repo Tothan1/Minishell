@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redirection.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 20:02:21 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:28:31 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,29 +14,29 @@
 
 void	redirection_in_child_process(t_data *data)
 {
-	if (ft_strncmp(data->current->options[0], "echo", 4) == 0)
+	if (ft_strncmp(data->current->options[0], "echo", 4) == 0 && ft_strlen(data->current->options[0]) == 4)
 		command_echo(data->current, &data->current->options[1], data);
-	else if (ft_strncmp(data->current->options[0], "env", 3) == 0)
+	else if (ft_strncmp(data->current->options[0], "env", 3) == 0 && ft_strlen(data->current->options[0]) == 3)
 		print_env(data->env);
-	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0)
+	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0 && ft_strlen(data->current->options[0]) == 3)
 		printf("%s", data->pwd);
 	else if (command_cd_export_or_unset(data))
 		redirection(data);
 	else
 		command_in_env(data->current, data->env, data);
-	if (!command_cd_export_or_unset(data))
+	if (!command_cd_export_or_unset(data) && data->new_line == 1)
 		printf("\n");
 	free_all(data, "to_free");
 }
 
 void	redirection(t_data *data)
 {
-	if (ft_strncmp(data->current->options[0], "cd", 2) == 0)
+	if (ft_strncmp(data->current->options[0], "cd", 2) == 0 && ft_strlen(data->current->options[0]) == 2)
 		command_cd(data->current->options[1], data);
-	else if (ft_strncmp(data->current->options[0], "export", 6) == 0)
+	else if (ft_strncmp(data->current->options[0], "export", 6) == 0 && ft_strlen(data->current->options[0]) == 6)
 	{
 		build_or_add_env(&data->current->options[1], &data->env, data);
 	}
-	else if (ft_strncmp(data->current->options[0], "unset", 5) == 0)
+	else if (ft_strncmp(data->current->options[0], "unset", 5 && ft_strlen(data->current->options[0]) == 5) == 0)
 		remove_env(&data->env, &data->current->options[1]);
 }

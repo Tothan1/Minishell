@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/22 14:47:04 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/24 14:54:23 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,22 +60,20 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->current = NULL;
 	data->error_status = 0;
 	data->old_error_status = 0;
-	data->new_line = 1;
 }
 
-void	initialise_on_while(t_data *data)
+void	initialise_on_while(t_data *data, t_env **env)
 {
 	char	cwd[PATH_MAX];
 
+	data->new_line = 1;
 	getcwd(cwd, sizeof(cwd));
 	data->pwd = ft_strdup(cwd);
 	data->error_status = 0;
+	(*env) = data->env;
 	set_signal_action(0);
 	if (g_status == 130)
-	{
-		printf("entera\n");
 		data->error_status = 130;
-	}
 	g_status = 1;
 }
 
@@ -91,18 +89,16 @@ int	main(int ac, char **av, char **envp)
 	initialise_main(&data, &env, envp);
 	while (1)
 	{
-		initialise_on_while(&data);
+		initialise_on_while(&data, &env);
 		line = readline("Minishell> ");
 		g_status = 0;
 		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
-			ft_exit(1, line, &data);
+			ft_exit(data.old_error_status, line, &data);
 		add_history(line);
 		main_lexxing(line, &data);
 		data.old_error_status = data.error_status;
-		env = data.env;
 		free(line);
 		free(data.pwd);
-		data.old_error_status = data.error_status;
 	}
 	return (0);
 }

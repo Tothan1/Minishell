@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 19:50:15 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:24:05 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,10 @@ void	build_or_add_env(char **to_ad, t_env **env, t_data *data)
 		{
 			while (to_ad[j][i] != '=')
 				i++;
-			title = ft_substr(to_ad[j], 0, i);
+			if(to_ad[j][i - 1] == '+')
+				title = ft_substr(to_ad[j], 0, i-1);
+			else
+				title = ft_substr(to_ad[j], 0, i);
 			n++;
 			if (find_in_env(*env, title) == NULL)
 				lstadd_back(env, lstnew(title, ft_strdup(&to_ad[j][i + 1]), n));
