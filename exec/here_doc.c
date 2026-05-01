@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 14:25:38 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 17:34:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,26 +15,27 @@
 void	exec_here_doc(t_data *data, char *all_input_user,
 		int *pipefd, int nb_command)
 {
-	char	*input;
 	int		tmp;
 
+	get_next_line(-1);
 	if(ft_strncmp(all_input_user, data->current->input, ft_strlen(data->current->input)) == 0)
 	{
 		free(all_input_user);
 		all_input_user = ft_substr("",0,1);
 	}
-	// (void)data;
-	// à modifier car ça va enlever la commande et les options de
-	//l'here doc donc à voire
-	// data->first->input = last_input_user;
-	// command_in_env(data->first, data->env);
-	input = "here_doc.txt";
-	tmp = open(input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
-	data->current->input = input;
+	free(data->current->input);
+	data->current->input = ft_strdup("here_doc.txt");
+	tmp = open(data->current->input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	ft_putstr_fd(all_input_user, tmp);
 	close(tmp);
 	free(all_input_user);
-	child_process(data, pipefd, nb_command, pipefd[3]);
+	if(data->current->options != NULL)
+		child_process(data, pipefd, nb_command, pipefd[3]);
+	else
+	{
+		free_all(data, "to_free");
+		exit(0);
+	}
 }
 
 void	main_here_doc(t_data *data, char *delimiter,

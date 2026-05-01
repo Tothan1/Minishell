@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 15:51:46 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/22 17:19:09 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void	start_process(t_data *data, int *pipefd, int i)
 {
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
-	if (command_cd_export_or_unset(data) && pipefd[3] == 1)
+	if (data->current->type_input != HEREDOC && command_cd_export_or_unset(data) && pipefd[3] == 1)
 		redirection(data);
 	else
 	{
