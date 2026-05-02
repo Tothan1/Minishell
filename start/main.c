@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/24 14:54:23 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/29 16:35:40 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->env = (*env);
 	data->first = NULL;
 	data->current = NULL;
+	data->pid = NULL;
 	data->error_status = 0;
 	data->old_error_status = 0;
 }

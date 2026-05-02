@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 14:24:05 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/27 12:52:24 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,8 @@ void	build_or_add_env(char **to_ad, t_env **env, t_data *data)
 		{
 			while (to_ad[j][i] != '=')
 				i++;
-			if(to_ad[j][i - 1] == '+')
-				title = ft_substr(to_ad[j], 0, i-1);
+			if (to_ad[j][i - 1] == '+')
+				title = ft_substr(to_ad[j], 0, i - 1);
 			else
 				title = ft_substr(to_ad[j], 0, i);
 			n++;
@@ -116,8 +116,6 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		// printf("%d %s=%s\n", current->index, current->title,
-		// current->content);
 		printf("%s=%s", current->title, current->content);
 		if (j + 1 != len)
 			printf("\n");

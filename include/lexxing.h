@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 19:52:38 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 15:20:31 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ int		ft_is_space_or_tab(char c);
 int		ft_is_quotes(char c);
 int		ft_is_d_quotes(char c);
 int		ft_is_s_quotes(char c);
+int		ft_is_type_io(t_redir i);
 
 // token_maker
 t_token	*ft_token_make_pipe(t_token *token);
@@ -97,6 +98,7 @@ int		ft_is_type_redir(t_token *first);
 // struct maker
 t_input	*ft_new_t_input(void);
 t_token	*ft_new_t_token(void);
+t_env	*ft_new_t_env(void);
 
 // LIBFT
 char	*ft_substr(char const *s, unsigned int start, size_t len);

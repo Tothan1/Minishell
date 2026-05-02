@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 13:28:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/20 19:09:10 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 11:37:53 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ typedef struct s_input
 
 void	ft_free_t_input(t_input *cmd)
 {
-	int		i;
 	t_input	*tmp;
 
 	if (!cmd)
@@ -37,19 +36,20 @@ void	ft_free_t_input(t_input *cmd)
 	{
 		tmp = cmd;
 		cmd = cmd->next;
-		i = 0;
-		while (tmp->options[i])
-		{
-			free(tmp->options[i]);
-			i++;
-		}
-		free(tmp->options);
+		if (tmp->options)
+			ft_free_tab(tmp->options);
 		tmp->prev = NULL;
 		tmp->next = NULL;
 		if (tmp->input)
+		{
 			free(tmp->input);
+			tmp->input = NULL;
+		}
 		if (tmp->output)
+		{
 			free(tmp->output);
+			tmp->output = NULL;
+		}
 		free(tmp);
 	}
 }

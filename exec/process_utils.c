@@ -6,14 +6,18 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/24 19:09:55 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/29 16:45:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+//TODO cas ou : << EOF, pas de commande
+
 int	command_cd_export_or_unset(t_data *data)
 {
+	if (!data->current->options)
+		return (0);
 	if (((ft_strncmp(data->current->options[0], "cd", 2)) == 0)
 		|| ((ft_strncmp(data->current->options[0], "export", 6)) == 0)
 		|| (ft_strncmp(data->current->options[0], "unset", 5)) == 0)

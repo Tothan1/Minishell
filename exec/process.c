@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/24 19:28:00 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 11:06:19 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,17 +38,18 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	exit(data->error_status);
 }
 
-void	child_process(t_data *data, int *pipefd, int nb_command, int len_command)
+void	child_process(t_data *data, int *pipefd, int nb_command,
+		int len_command)
 {
 	int	input;
 	int	output;
 
-	if (data->current->input != NULL)
+	if (data->current->input != NULL && data->current->type_input == REDIR_IN)
 		input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
 	{
 		input = 0;
-		if (len_command > 1)
+		if (nb_command < len_command)
 			close(pipefd[0]);
 	}
 	else
@@ -65,18 +66,12 @@ void	child_process(t_data *data, int *pipefd, int nb_command, int len_command)
 		output = 1;
 	else
 		output = pipefd[1];
-	if (nb_command < len_command)  // Si pas la dernière commande
-    {
-        if (output != pipefd[1])
-            close(pipefd[1]);  // Ferme écriture si on ne l'utilise pas
-        close(pipefd[0]);      // Ferme toujours la lecture du pipe courant
-    }
-    if (nb_command > 1 && input != pipefd[2])  // Si pas la première commande
-		close(pipefd[2]);  // Ferme le pipe précédent si on ne l'utilise pas
 	manage_input_and_output(data, input, output);
 }
 
-void	start_process(t_data *data, int *pipefd, int i)
+
+//TODO ici, gerer les "heredoc only"
+void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
@@ -84,10 +79,10 @@ void	start_process(t_data *data, int *pipefd, int i)
 		redirection(data);
 	else
 	{
-		data->pid[i] = fork();
-		if (data->pid[i] < 0)
+		pid[i] = fork();
+		if (pid[i] < 0)
 			error_command(NULL, "Fork failed\n", 1);
-		if (data->pid[i] == 0)
+		if (pid[i] == 0)
 		{
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
@@ -96,19 +91,7 @@ void	start_process(t_data *data, int *pipefd, int i)
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
-		{
-			            // Fermer l'ancien pipe précédent si il existe
-            if (i > 0)
-                close(pipefd[2]);
-            
-            // Si on a créé un nouveau pipe
-            if (i < pipefd[3] - 1)
-            {
-                pipefd[2] = pipefd[0];  // Sauvegarder lecture pour le prochain enfant
-                close(pipefd[1]);        // Fermer écriture (parent ne l'utilise pas)
-            }
-			waitpid(data->pid[i], &data->error_status, 0);
-		}
+			waitpid(pid[i], &data->error_status, 0);
 	}
 }
 
@@ -126,19 +109,21 @@ void	error_status(t_data *data, int len_command)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
+//TODO modif de pipefd
 void	start_exec(t_data *data, int len_command)
 {
 	int		i;
 	int		pipefd[4];
 
 	data->pid = malloc(sizeof(pid_t) * len_command);
-	if(!data->pid)
+	if (!data->pid)
 		return ;
 	i = 0;
+	pipefd[2] = 0;
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
-		start_process(data, pipefd, i);
+		start_process(data, pipefd, i, data->pid);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
 		if (i > 0)

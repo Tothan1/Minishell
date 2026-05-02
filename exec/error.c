@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/21 20:06:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/27 12:55:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,12 @@ void	error_command(char *command, char *error, int nb_exit)
 	exit(nb_exit);
 }
 
+void	error_exec(char *msg, int status, t_data *data)
+{
+	msg_error(data->current->options[0], msg);
+	free_all(data, "to free");
+	exit(status);
+}
 /*
 int	main(int ac, char **av, char **envp)
 {
@@ -82,11 +88,3 @@ int	main(int ac, char **av, char **envp)
 	}
 	return (1);
 }*/
-void	error_exec(char *msg, int status, t_data *data)
-{
-	msg_error(data->current->options[0], msg);
-	free_all(data, "to free");
-	// ft_free_t_input(data->current);
-	// printf("status:%d", status);
-	exit(status);
-}

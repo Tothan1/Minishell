@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
+#    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/04/22 14:54:15 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/05/02 14:55:28 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
 VAL = valgrind
-LEAKS = -s --leak-check=full --show-leak-kinds=all --track-fds=yes
+LEAKS = -s --leak-check=full --show-leak-kinds=all --track-fds=yes --track-origins=yes
 SUPP = --suppressions=$(PWD)/readline.supp
 INCLUDE = -I $(LIBFT_DIR)
 
@@ -42,6 +42,7 @@ SRC =	$(D_START)exit.c\
 	$(D_EXEC)redirection.c\
 	$(D_EXEC)env2.c\
 	$(D_EXEC)here_doc.c\
+	$(D_EXEC)t_input_utils.c\
 	$(D_LEX)cleaner.c\
 	$(D_LEX)command_maker.c\
 	$(D_LEX)constructer.c\
@@ -51,6 +52,7 @@ SRC =	$(D_START)exit.c\
 	$(D_LEX)utils_skip.c\
 	$(D_LEX)utils_token_maker.c\
 	$(D_LEX)utils_what_is.c\
+	$(D_LEX)utils_what_is_2.c\
 	$(D_LEX)utils.c\
 	$(D_LEX)expander.c\
 	$(D_LEX)command_helper.c\

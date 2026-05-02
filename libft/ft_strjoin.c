@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 10:47:24 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/17 15:22:57 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 15:12:40 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static char	*ft_secondtab(int i, char *newstr, char *str2)
 	int	b;
 
 	b = 0;
-	while (str2[b])
+	while (str2 && str2[b])
 	{
 		newstr[i] = str2[b];
 		i++;
@@ -42,7 +42,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	if (newstr == NULL)
 		return (NULL);
 	i = 0;
-	while (str1[i])
+	while (str1 && str1[i])
 	{
 		newstr[i] = str1[i];
 		i++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 14:50:03 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/04/27 13:49:59 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,7 @@ void	error_exec(char *msg, int status, t_data *data);
 void	redirection(t_data *data);
 void	redirection_in_child_process(t_data *data);
 void	command_in_env(t_input *command, t_env *env, t_data *data);
-void	child_process(t_data *data, int *pipefd, int nb_command,
-			int len_command);
+void	child_process(t_data *data, int *pipefd, int nb_c, int len_c);
 void	start_exec(t_data *data, int len_command);
 
 /*built_in_commands*/

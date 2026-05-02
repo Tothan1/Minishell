@@ -6,29 +6,74 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 17:53:46 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 14:59:39 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-//plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
-static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
+
+static void	ft_fd_creat(char *output)
 {
 	int	fd;
 
+	fd = open(output, O_CREAT, 0644);
+	close(fd);
+}
+
+char	**ft_add_strstr(t_token *token, char **delimiter)
+{
+	char	**res;
+	int		i;
+
+	i = 0;
+	res = NULL;
+	if (!delimiter)
+	{
+		res = malloc(sizeof(char *) * 2); // 2 car nouveau + NULL
+		if (!res)
+			return (NULL);
+		res[0] = ft_strdup(token->value);
+		res[1] = NULL;
+		return (res);
+	}
+	while (delimiter[i])
+		i++;
+	res = malloc(sizeof(char *) * (i + 2)); // 2 car nouveau + NULL
+	if (!res)
+		return (NULL);
+			i = 0;
+	while (delimiter[i])
+	{
+		res[i] = delimiter[i];
+		i++;
+	}
+	res[i] = ft_strdup(token->value);
+	free(delimiter);
+	return (res);
+}
+
+//plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
+static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
+{
 	if (i == APPEND || i == REDIR_OUT)
 	{
 		cmd->output = ft_strdup(token->value);
 		if (!cmd->output)
 			return (NULL);
 		cmd->type_output = i;
-		fd = open(cmd->output, O_CREAT, 0644);
-		close(fd);
+		ft_fd_creat(cmd->output);
 	}
-	else if (i == HEREDOC || i == REDIR_IN)
+	else if (i == REDIR_IN)
 	{
 		cmd->input = ft_strdup(token->value);
 		if (!cmd->input)
+			return (NULL);
+		cmd->type_input = i;
+	}
+	else if (i == HEREDOC)
+	{
+		cmd->delimiter = ft_add_strstr(token, cmd->delimiter);
+		if (!cmd->delimiter)
 			return (NULL);
 		cmd->type_input = i;
 	}
@@ -60,13 +105,6 @@ static t_input	*ft_cmd_add_option(t_token *curr, t_input *cmd)
 	free(cmd->options);
 	cmd->options = new;
 	return (cmd);
-}
-
-static int	ft_is_type_io(t_redir i)
-{
-	if (i == APPEND || i == REDIR_OUT || i == REDIR_IN || i == HEREDOC)
-		return (1);
-	return (0);
 }
 
 t_input	*ft_put_in_command(t_token *first)

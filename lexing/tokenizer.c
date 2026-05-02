@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 22:20:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/24 17:04:06 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/04/27 12:51:14 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,11 @@ static char	*ft_extract_word(char *line, int *line_where)
 
 	content = NULL;
 	start = *line_where;
-		while (line[*line_where] && !ft_is_space_or_tab(line[*line_where])
-			&& !ft_is_redirect(line[*line_where])
-			&& !ft_is_quotes(line[*line_where]))
-			(*line_where)++;
-		content = ft_substr(line, start, *line_where - start);
+	while (line[*line_where] && !ft_is_space_or_tab(line[*line_where])
+		&& !ft_is_redirect(line[*line_where])
+		&& !ft_is_quotes(line[*line_where]))
+		(*line_where)++;
+	content = ft_substr(line, start, *line_where - start);
 	return (content);
 }
 

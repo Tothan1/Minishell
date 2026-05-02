@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/24 17:07:18 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 15:54:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 	content = ft_strdup("");
 	while (line[*line_where] && line[*line_where] != line[start - 1])
 	{
-		if (exp && line[*line_where] == '$')
+		if (exp == 34 && line[*line_where] == '$')
 			content = exphlp_quoted(line, line_where, content, env);
 		else
 			content = exphlp_quoted_nodollar(line, line_where, content);
@@ -59,17 +59,36 @@ static char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 	return (ft_strcpy_d_quote(content));
 }
 
+static char	*ft_heredoc_expd(char *line, int *lw)
+{
+	char	*res;
+	int		start;
+
+	res = strdup("<< ");
+	(*lw) += 2;
+	while (line[*lw] && ft_is_space_or_tab(line[*lw]))
+		(*lw)++;
+	start = (*lw);
+	while (line[*lw] && !ft_is_redirect(line[*lw] && !ft_is_space_or_tab(line[*lw])))
+		(*lw)++;
+	res = ft_str_append(res, ft_substr(line, start, *lw - start));
+	return (res);
+}
+
 static char	*ft_worder(char *line, int *line_where)
 {
 	char	*content;
 	int		start;
 
 	content = NULL;
+	if (ft_strncmp(&line[*line_where], "<<", 2) == 0)
+		return (ft_heredoc_expd(line, line_where));
 	start = (*line_where);
 	while (line[*line_where]
 		&& !ft_is_space_or_tab(line[*line_where])
 		&& !ft_is_quotes(line[*line_where])
-		&& line[*line_where] != '$')
+		&& line[*line_where] != '$'
+		&& !ft_is_redirect(line[*line_where]))
 		(*line_where)++;
 	content = ft_substr(line, start, *line_where - start);
 	return (content);
@@ -95,12 +114,10 @@ static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 		}
 		else
 			temp = ft_expander(ft_substr(line, (*lw),
-				ft_var_name_len(&line[*lw])), env, lw);
+						ft_var_name_len(&line[*lw])), env, lw);
 	}
-	else if (ft_is_d_quotes(line[*lw]))
-		temp = ft_expand_quoted(line, lw, 1, env);
-	else if (ft_is_s_quotes(line[*lw]))
-		temp = ft_expand_quoted(line, lw, 0, env);
+	else if (ft_is_quotes(line[*lw]))
+		temp = ft_expand_quoted(line, lw, line[*lw], env);
 	else
 		temp = ft_worder(line, lw);
 	return (temp);
@@ -118,6 +135,7 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 	while (line[line_where])
 	{
 		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));
+		printf("res = |%s|\n", res);
 		if (!res)
 		{
 			write(2, "Malloc: Error\n", 15);

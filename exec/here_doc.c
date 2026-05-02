@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/22 14:25:38 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/02 11:48:13 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+//TODO CORRIGER TOUT
 
 void	exec_here_doc(t_data *data, char *all_input_user,
 		int *pipefd, int nb_command)
@@ -18,18 +20,16 @@ void	exec_here_doc(t_data *data, char *all_input_user,
 	char	*input;
 	int		tmp;
 
-	if(ft_strncmp(all_input_user, data->current->input, ft_strlen(data->current->input)) == 0)
-	{
-		free(all_input_user);
-		all_input_user = ft_substr("",0,1);
-	}
-	// (void)data;
-	// à modifier car ça va enlever la commande et les options de
-	//l'here doc donc à voire
-	// data->first->input = last_input_user;
-	// command_in_env(data->first, data->env);
-	input = "here_doc.txt";
+	//if (ft_strncmp(all_input_user, data->current->input,
+	//		ft_strlen(data->current->input)) == 0)
+	//{
+	//	free (all_input_user);
+//		all_input_user = ft_substr("", 0, 1);
+//	}
+	input = ft_strdup("here_doc.txt");
 	tmp = open(input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+	if (data->current->input)
+		free(data->current->input);
 	data->current->input = input;
 	ft_putstr_fd(all_input_user, tmp);
 	close(tmp);
@@ -46,16 +46,12 @@ void	main_here_doc(t_data *data, char *delimiter,
 
 	ft_putchar_fd('>', 0);
 	last_input_user = get_next_line(0);
-	if(ft_strchr(last_input_user, '$') != NULL)
-		last_input_user = expender(data->env, last_input_user);
 	all_input_user = ft_strdup(last_input_user);
 	while (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 	{
 		free(last_input_user);
 		ft_putchar_fd('>', 0);
 		last_input_user = get_next_line(0);
-		if (ft_strchr(last_input_user, '$') != NULL)
-			last_input_user = expender(data->env, last_input_user);
 		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
 		{
 			tmp = all_input_user;
@@ -63,6 +59,7 @@ void	main_here_doc(t_data *data, char *delimiter,
 			free(tmp);
 		}
 	}
+	get_next_line(-1);
 	free(last_input_user);
 	exec_here_doc(data, all_input_user, pipefd, nb_command);
 }

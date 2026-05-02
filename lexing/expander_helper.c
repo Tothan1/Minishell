@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 15:08:49 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/21 18:36:15 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 15:24:01 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,16 @@ char	*exphlp_quoted(char *line, int *line_where, char *content, t_env *env)
 			ft_var_name_len(&line[*line_where]));
 	truc = find_in_env(env, to_free);
 	free(to_free);
+	if (!truc)
+	{
+		truc = ft_new_t_env();
+		if (!truc)
+			return (NULL);
+	}
 	to_free = content;
 	content = ft_strjoin(content, truc->content);
+	if (truc->index == -1)
+		free (truc);
 	free(to_free);
 	(*line_where) += ft_var_name_len(&line[*line_where]);
 	return (content);
