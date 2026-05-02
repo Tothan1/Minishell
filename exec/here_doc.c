@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 16:02:45 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/02 16:28:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ void	exec_here_doc(t_data *data, char *all_input_user,
 		free(all_input_user);
 		all_input_user = ft_substr("",0,1);
 	}
-	free(data->current->input);
 	data->current->input = ft_strdup("here_doc.txt");
 	tmp = open(data->current->input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	ft_putstr_fd(all_input_user, tmp);
@@ -49,16 +48,16 @@ void	exec_here_doc(t_data *data, char *all_input_user,
 		exit(0);
 	}
 }
-
-void	main_here_doc(t_data *data, char *delimiter,
-		int *pipefd, int nb_command)
+char *fill_delimiter(t_data * data, char *delimiter)
 {
-	char	*last_input_user;
-	char	*all_input_user;
 	char	*tmp;
+	char	*all_input_user;
+	char	*last_input_user;
 
 	ft_putchar_fd('>', 0);
 	last_input_user = get_next_line(0);
+	if(ft_strchr(last_input_user, '$') != NULL)
+		last_input_user = expender(data->env, last_input_user);
 	all_input_user = ft_strdup(last_input_user);
 	while (!is_delimiter(last_input_user, delimiter))
 	{
@@ -75,5 +74,25 @@ void	main_here_doc(t_data *data, char *delimiter,
 		}
 	}
 	free(last_input_user);
+	return (all_input_user);
+}
+void	main_here_doc(t_data *data, char **delimiter,
+		int *pipefd, int nb_command)
+{
+	char	*all_input_user;
+	int i;
+	
+	i = 0;
+	while (delimiter[i] != NULL)
+	{
+		all_input_user = fill_delimiter(data, delimiter[i]);
+		if(delimiter[i + 1] != NULL)
+		{
+			free(all_input_user);
+			all_input_user = NULL;
+		}
+		i++;
+	}
 	exec_here_doc(data, all_input_user, pipefd, nb_command);
 }
+

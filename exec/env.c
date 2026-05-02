@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/27 12:52:24 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 18:22:00 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,8 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		printf("%s=%s", current->title, current->content);
+		printf("%d   %s=%s", current->index, current->title, current->content);
+		// printf("%s=%s", current->title, current->content);
 		if (j + 1 != len)
 			printf("\n");
 		current = current->next;

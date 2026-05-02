@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 16:02:55 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/02 16:08:57 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		{
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
-				main_here_doc(data, data->current->input, pipefd, i + 1);
+				main_here_doc(data, data->current->delimiter, pipefd, i + 1);
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}

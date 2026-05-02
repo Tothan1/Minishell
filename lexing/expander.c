@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 15:54:51 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 18:17:02 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,8 +87,7 @@ static char	*ft_worder(char *line, int *line_where)
 	while (line[*line_where]
 		&& !ft_is_space_or_tab(line[*line_where])
 		&& !ft_is_quotes(line[*line_where])
-		&& line[*line_where] != '$'
-		&& !ft_is_redirect(line[*line_where]))
+		&& line[*line_where] != '$')
 		(*line_where)++;
 	content = ft_substr(line, start, *line_where - start);
 	return (content);
@@ -135,7 +134,7 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 	while (line[line_where])
 	{
 		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));
-		printf("res = |%s|\n", res);
+		// printf("res = |%s|\n", res);
 		if (!res)
 		{
 			write(2, "Malloc: Error\n", 15);
