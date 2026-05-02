@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 14:59:39 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 18:30:03 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,8 @@ static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 {
 	if (i == APPEND || i == REDIR_OUT)
 	{
+		if (cmd->output)
+			free(cmd->output);
 		cmd->output = ft_strdup(token->value);
 		if (!cmd->output)
 			return (NULL);
@@ -65,6 +67,8 @@ static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 	}
 	else if (i == REDIR_IN)
 	{
+		if (cmd->input)
+			free(cmd->input);
 		cmd->input = ft_strdup(token->value);
 		if (!cmd->input)
 			return (NULL);

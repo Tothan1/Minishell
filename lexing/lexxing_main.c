@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/29 17:45:35 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 18:18:20 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	main_lexxing(char *line, t_data *data)
 	t_token	*first;
 	t_input	*command;
 	char	*expanded;
-
+	
 	expanded = ft_expander_main(line, data->env, data);
 	if (!expanded)
 		return (1);
@@ -58,10 +58,7 @@ int	main_lexxing(char *line, t_data *data)
 	if (!first)
 		return (1);
 	if (ft_lexx_checker(first))
-	{
-		data->error_status = 2;
-		return (ft_token_list_cleaner(first), 1);
-	}
+		return (data->error_status = 2, ft_token_list_cleaner(first), 1);
 	command = ft_put_in_command(first);
 	if (!command)
 		return (ft_putstr_fd("Malloc error\n", 2), 1);
