@@ -6,19 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 18:30:03 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 19:04:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-static void	ft_fd_creat(char *output)
-{
-	int	fd;
-
-	fd = open(output, O_CREAT, 0644);
-	close(fd);
-}
 
 char	**ft_add_strstr(t_token *token, char **delimiter)
 {
@@ -28,20 +20,13 @@ char	**ft_add_strstr(t_token *token, char **delimiter)
 	i = 0;
 	res = NULL;
 	if (!delimiter)
-	{
-		res = malloc(sizeof(char *) * 2); // 2 car nouveau + NULL
-		if (!res)
-			return (NULL);
-		res[0] = ft_strdup(token->value);
-		res[1] = NULL;
-		return (res);
-	}
+		return (ez_init(token->value));
 	while (delimiter[i])
 		i++;
-	res = malloc(sizeof(char *) * (i + 2)); // 2 car nouveau + NULL
+	res = malloc(sizeof(char *) * (i + 2));
 	if (!res)
 		return (NULL);
-			i = 0;
+	i = 0;
 	while (delimiter[i])
 	{
 		res[i] = delimiter[i];
@@ -52,13 +37,11 @@ char	**ft_add_strstr(t_token *token, char **delimiter)
 	return (res);
 }
 
-//plein de trucs a reparer ici, boucle infini qq part + ca marche juste pas
 static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 {
+	ft_free_if_io(cmd, i);
 	if (i == APPEND || i == REDIR_OUT)
 	{
-		if (cmd->output)
-			free(cmd->output);
 		cmd->output = ft_strdup(token->value);
 		if (!cmd->output)
 			return (NULL);
@@ -67,8 +50,6 @@ static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 	}
 	else if (i == REDIR_IN)
 	{
-		if (cmd->input)
-			free(cmd->input);
 		cmd->input = ft_strdup(token->value);
 		if (!cmd->input)
 			return (NULL);

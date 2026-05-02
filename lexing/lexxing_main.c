@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 18:18:20 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 18:49:44 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,35 @@ static t_token	*ft_make_token_list(int i, t_token *first, char *line)
 	return (first);
 }
 
+char	*ft_expander_main(char *line, t_env *env, t_data *data)
+{
+	int		line_where;
+	char	*res;
+
+	if (!ft_quote_check(line))
+		return (write(2, "Error: Unclosed Quotes\n", 24), NULL);
+	res = ft_strdup("");
+	line_where = 0;
+	if (!line)
+		return (free(res), NULL);
+	while (line[line_where])
+	{
+		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));
+		if (!res)
+		{
+			write(2, "Malloc: Error\n", 15);
+			return (NULL);
+		}
+		if (ft_is_space_or_tab(line[line_where]))
+		{
+			while (ft_is_space_or_tab(line[line_where]))
+				line_where++;
+			res = ft_str_append(res, ft_strdup(" "));
+		}
+	}
+	return (res);
+}
+
 // fonction controle principale du lexxing
 // < > << >> |
 // free tous les tokens ici en cas d erreur malloc a la ligne if (!tmp)
@@ -49,7 +78,7 @@ int	main_lexxing(char *line, t_data *data)
 	t_token	*first;
 	t_input	*command;
 	char	*expanded;
-	
+
 	expanded = ft_expander_main(line, data->env, data);
 	if (!expanded)
 		return (1);

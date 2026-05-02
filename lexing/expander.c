@@ -6,14 +6,14 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 18:17:31 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 19:06:05 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 //reprendre find_in_env dans env.c
-static char	*ft_expander(char *to_find, t_env *first, int *line_where)
+char	*ft_expander(char *to_find, t_env *first, int *line_where)
 {
 	char	*res;
 	t_env	*curr;
@@ -38,7 +38,7 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 	return (NULL);
 }
 
-static char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
+char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 {
 	char	*content;
 	int		start;
@@ -59,7 +59,7 @@ static char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 	return (ft_strcpy_d_quote(content));
 }
 
-static char	*ft_heredoc_expd(char *line, int *lw)
+char	*ft_heredoc_expd(char *line, int *lw)
 {
 	char	*res;
 	int		start;
@@ -76,7 +76,7 @@ static char	*ft_heredoc_expd(char *line, int *lw)
 	return (res);
 }
 
-static char	*ft_worder(char *line, int *line_where)
+char	*ft_worder(char *line, int *line_where)
 {
 	char	*content;
 	int		start;
@@ -94,7 +94,7 @@ static char	*ft_worder(char *line, int *line_where)
 	return (content);
 }
 
-static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
+char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 {
 	char	*temp;
 
@@ -119,33 +119,4 @@ static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 	else
 		temp = ft_worder(line, lw);
 	return (temp);
-}
-
-char	*ft_expander_main(char *line, t_env *env, t_data *data)
-{
-	int		line_where;
-	char	*res;
-
-	if (!ft_quote_check(line))
-		return (write(2, "Error: Unclosed Quotes\n", 24), NULL);
-	res = ft_strdup("");
-	line_where = 0;
-	if (!line)
-		return (free(res), NULL);
-	while (line[line_where])
-	{
-		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));
-		if (!res)
-		{
-			write(2, "Malloc: Error\n", 15);
-			return (NULL);
-		}
-		if (ft_is_space_or_tab(line[line_where]))
-		{
-			while (ft_is_space_or_tab(line[line_where]))
-				line_where++;
-			res = ft_str_append(res, ft_strdup(" "));
-		}
-	}
-	return (res);
 }

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 15:20:31 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/02 19:07:00 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,11 @@ int		main_lexxing(char *line, t_data *data);
 // EXPANDER
 char	*ft_expander_main(char *line, t_env *env, t_data *data);
 char	*ft_strcpy_d_quote(char *s);
+char	*ft_expander(char *to_find, t_env *first, int *line_where);
+char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env);
+char	*ft_heredoc_expd(char *line, int *lw);
+char	*ft_worder(char *line, int *line_where);
+char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data);
 
 // smaller function
 int		ft_is_redirect(char c);
@@ -111,6 +116,9 @@ int		print_test(t_token *first);
 int		print_test2(t_input *first);
 
 //cmd helper
+void	ft_fd_creat(char *output);
+char	**ez_init(char *value);
+void	ft_free_if_io(t_input *cmd, t_redir i);
 t_input	*cmdhlp_pipe(t_input *cmd);
 char	*exphlp_quoted(char *line, int *line_where, char *content, t_env *env);
 char	*exphlp_quoted_nodollar(char *line, int *line_where, char *content);
