@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 16:04:10 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:23:14 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,15 +34,18 @@ void	free_env(t_env *env)
 	}
 }
 
-void	free_all(t_data *data, char *first)
+void	free_all(t_data *data, char *in_child_process)
 {
-	if (first)
+	if (in_child_process)
 		ft_free_t_input(data->first);
 	free_env(data->env);
 	free(data->pwd);
-	if (data->pid)
-		free(data->pid);
-	data->pid = NULL;
+	if (data->exec->pid)
+		free(data->exec->pid);
+	if (in_child_process)
+		free(data->exec);
+	else
+		data->exec->pid = NULL;
 }
 
 void	ft_exit(int status, char *line, t_data *data)

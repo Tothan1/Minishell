@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/24 19:08:00 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:29:16 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,17 +61,25 @@ typedef struct s_input
 	t_redir			type;
 }					t_input;
 
+typedef struct s_exec
+{
+	int				nb_command;
+	int				input;
+	int				output;
+	int				*pipefd;
+	pid_t			*pid;
+}					t_exec;
 typedef struct s_data
 {
 	t_input			*first;
 	t_input			*current;
 	t_env			*env;
+	t_exec			*exec;
 	int				new_line;
 	char			*line;
 	char			*pwd;
 	int				error_status;
 	int				old_error_status;
-	pid_t			*pid;
 }					t_data;
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/29 16:35:40 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:15:20 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,13 +52,20 @@ void	set_signal_action(int signal)
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
 {
+	t_exec* exec;
+
+	exec = malloc(sizeof(t_exec));
+	if (!exec)
+		return;
 	if (!envp[0])
 		envp = env_empty();
 	build_or_add_env(envp, &(*env), data);
+	exec->pid = NULL;
+	data->exec = exec;
 	data->env = (*env);
 	data->first = NULL;
 	data->current = NULL;
-	data->pid = NULL;
+	data->exec->pid = NULL;
 	data->error_status = 0;
 	data->old_error_status = 0;
 }

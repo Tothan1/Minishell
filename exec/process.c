@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 10:27:02 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:32:21 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,40 +41,41 @@ void	manage_input_and_output(t_data *data, int input, int output)
 void	child_process(t_data *data, int *pipefd, int nb_command,
 		int len_command)
 {
-	int	input;
-	int	output;
-
 	if (data->current->input != NULL)
-		input = open(data->current->input, O_RDONLY);
+		data->exec->input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
 	{
-		input = 0;
+		data->exec->input = 0;
 		if (nb_command < len_command)
 			close(pipefd[0]);
 	}
 	else
-		input = pipefd[2];
+		data->exec->input = pipefd[2];
 	if (data->current->output != NULL)
 	{
 		if (data->current->type_output == APPEND)
-			output = open(data->current->output, O_WRONLY | O_APPEND);
+			data->exec->output = open(data->current->output, O_WRONLY | O_APPEND);
 		else
-			output = open(data->current->output, O_WRONLY | O_TRUNC
+			data->exec->output = open(data->current->output, O_WRONLY | O_TRUNC
 					| O_CREAT, 0644);
 	}
 	else if (nb_command == len_command)
-		output = 1;
+		data->exec->output = 1;
 	else
-		output = pipefd[1];
-	manage_input_and_output(data, input, output);
+		data->exec->output = pipefd[1];
+	manage_input_and_output(data, data->exec->input, data->exec->output);
 }
 
 
 //TODO ici, gerer les "heredoc only"
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
+	data->exec->input = -1;
+	data->exec->output = -1;
+	data->exec->nb_command = i + 1;
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
+	data->exec->pipefd = pipefd;
 	if (data->current->type_input != HEREDOC && command_cd_export_or_unset(data) && pipefd[3] == 1)
 		redirection(data);
 	else
@@ -115,15 +116,16 @@ void	start_exec(t_data *data, int len_command)
 	int		i;
 	int		pipefd[4];
 
-	data->pid = malloc(sizeof(pid_t) * len_command);
-	if (!data->pid)
+	data->exec->pid = malloc(sizeof(pid_t) * len_command);
+	if (!data->exec->pid)
 		return ;
 	i = 0;
 	pipefd[2] = 0;
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
-		start_process(data, pipefd, i, data->pid);
+		start_process(data, pipefd, i, data->exec->pid);
+		error_status(data, len_command);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
 		if (i > 0)
@@ -131,10 +133,9 @@ void	start_exec(t_data *data, int len_command)
 		pipefd[2] = pipefd[0];
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
-		error_status(data, len_command);
 		data->current = data->current->next;
 		i++;
 	}
-	free(data->pid);
-	data->pid = NULL;
+	free(data->exec->pid);
+	data->exec->pid = NULL;
 }
