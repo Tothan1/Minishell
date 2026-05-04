@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command_maker.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 14:59:39 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 10:47:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ char	**ft_add_strstr(t_token *token, char **delimiter)
 		i++;
 	}
 	res[i] = ft_strdup(token->value);
+	res[i + 1] = NULL;
 	free(delimiter);
 	return (res);
 }

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 16:08:57 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/04 10:27:02 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	int	input;
 	int	output;
 
-	if (data->current->input != NULL && data->current->type_input == REDIR_IN)
+	if (data->current->input != NULL)
 		input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
 	{

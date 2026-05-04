@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   built_in_commands.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/24 16:32:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 14:39:26 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,14 @@ void	command_cd(char *path, t_data *data)
 		if (find_in_env(data->env, "OLDPWD") != NULL)
 		{
 			free(find_in_env(data->env, "OLDPWD")->content);
-			find_in_env(data->env, "OLDPWD")->content = data->pwd;
+			find_in_env(data->env, "OLDPWD")->content = ft_strdup(data->pwd);
 		}
 		getcwd(new_cwd, sizeof(new_cwd));
 		if (find_in_env(data->env, "PWD") != NULL)
+		{
+			free(find_in_env(data->env, "PWD")->content);
 			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
+		}
 	}
 	free(join);
 }
@@ -50,7 +53,7 @@ void	command_echo(t_input *input, char **print, t_data *data)
 
 	j = 0;
 	if (input->options[1] && ft_strncmp(input->options[1],
-			"-n", 2) == 0)
+			"-n", 2) == 0 && ft_strlen(input->options[1]) == 2)
 	{
 		data->new_line = 0;
 		j++;

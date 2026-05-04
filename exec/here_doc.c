@@ -6,11 +6,12 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 16:28:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/04 14:05:18 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+	// printf("enter\n");
 
 int	is_delimiter(char *last_input_user, char * delimiter)
 {
@@ -28,9 +29,13 @@ void	exec_here_doc(t_data *data, char *all_input_user,
 		int *pipefd, int nb_command)
 {
 	int		tmp;
+	int		i;
 
+	i = 0;
+	while (data->current->delimiter[i + 1] != NULL)
+		i++;
 	get_next_line(-1);
-	if(is_delimiter(all_input_user, data->current->input))
+	if(is_delimiter(all_input_user, data->current->delimiter[i]))
 	{
 		free(all_input_user);
 		all_input_user = ft_substr("",0,1);
@@ -83,6 +88,13 @@ void	main_here_doc(t_data *data, char **delimiter,
 	int i;
 	
 	i = 0;
+	/* while (delimiter[i] != NULL)
+	{
+		ft_putstr(delimiter[i]);
+		printf("\n");
+		i++;
+	}
+	i = 0; */
 	while (delimiter[i] != NULL)
 	{
 		all_input_user = fill_delimiter(data, delimiter[i]);
