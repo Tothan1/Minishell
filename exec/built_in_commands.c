@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 14:39:26 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/04 20:32:52 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,37 @@ void	command_echo(t_input *input, char **print, t_data *data)
 		if (print[j])
 			ft_putchar_fd(' ', 1);
 	}
+}
+
+void parsing_exit(t_input *input, t_data *data)
+{
+	int nb_options;
+	int i;
+	int all_digit;
+
+	nb_options = 0;
+	while (input->options[nb_options + 1] != NULL)
+		nb_options++;
+	all_digit = 0;
+	if(nb_options > 0)
+	{
+		i = 0;
+		while (input->options[1][i]!='\0' && (input->options[1][i] == '-' || input->options[1][i] == '+'))
+			i++;
+		while (input->options[1][i]!='\0' && ft_isdigit(input->options[1][i]) == 1  )
+			i++;
+		if(input->options[1][i]=='\0' && input->options[1][i-1] != '-' && input->options[1][i-1] != '+')
+			all_digit=1;
+	}
+	printf("nb_options%d\n", nb_options);
+	printf("all_digit%d\n", all_digit);
+	if(nb_options == 0)
+		ft_exit(data->old_error_status, data->line, data, NULL);
+	else if(nb_options == 1 && all_digit == 1)
+		ft_exit(ft_atoi(input->options[1]), data->line, data, NULL);
+	else if (nb_options >= 1 && all_digit == 0)
+		ft_exit(2, data->line, data, input->options[1]);
+	msg_error("exit", "too many arguments");
+	data->error_status = 1;
+	write(1, "exit\n", 5);
 }

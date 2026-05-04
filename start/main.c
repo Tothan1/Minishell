@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/04 17:15:20 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/04 18:17:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,9 +100,10 @@ int	main(int ac, char **av, char **envp)
 		initialise_on_while(&data, &env);
 		line = readline("Minishell> ");
 		g_status = 0;
-		if ((line == NULL) || ft_strncmp(line, "exit", 4) == 0)
-			ft_exit(data.old_error_status, line, &data);
+		if (line == NULL)
+			ft_exit(data.old_error_status, line, &data, NULL);
 		add_history(line);
+		data.line = line;
 		main_lexxing(line, &data);
 		data.old_error_status = data.error_status;
 		free(line);
@@ -111,50 +112,3 @@ int	main(int ac, char **av, char **envp)
 	return (0);
 }
 
-/*
-int	main(int ac, char **av, char **envp)
-{
-	t_utils	utils;
-	t_env	*env;
-	t_input command;
-	int i = 0;
-	(void)ac;
-	(void)av;
-	env = NULL;
-	build_or_add_env(envp, &env);
-	while(i < 1)
-	{
-		utils.line = readline("\x1b[32mMinishell>\x1b[0m");
-		if (utils.line == NULL || ft_strncmp(utils.line, "exit", 4) == 0 )
-			ft_exit(1, utils.line);
-		// printf("test\n");
-		env = utils.env;  // resynchronise la tête
-		add_history(utils.line);
-		// utils.line = NULL;
-		// if(utils.new_line == 1)
-			rl_on_new_line();
-		i++;
-	}
-	i = 0;
-	while(i < 1)
-	{
-		utils.line = readline("\x1b[32mMinishella>\x1b[0m");
-		if (utils.line == NULL || ft_strncmp(utils.line, "exit", 4) == 0 )
-			ft_exit(1, utils.line);
-		// printf("test\n");
-		initialise_test2(&command, &utils, env);
-		start_exec(&command);
-		env = utils.env;  // resynchronise la tête
-		ft_free_tab(command.options);
-	//	if (!main_lexxing(line))
-	//		return(0); //faire un truc ici
-		add_history(utils.line);
-		free(utils.line);
-		// utils.line = NULL;
-		// if(utils.new_line == 1)
-			rl_on_new_line();
-		i++;
-	}
-
-	return (1);
-}*/

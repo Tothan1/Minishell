@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 15:10:39 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/04 17:59:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ void	ft_close(int input, int ouput);
 void	set_signal_action(int signal);
 
 int		parsing_export(char **verif, int j, t_data *data);
+void parsing_exit(t_input *input, t_data *data);
 /*ENV*/
 char	**env_empty(void);
 void	build_or_add_env(char **envp, t_env **env, t_data *data);
