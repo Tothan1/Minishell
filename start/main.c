@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 16:50:17 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:10:47 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->exec = exec;
 	data->env = (*env);
 	data->first = NULL;
+	data->pwd = NULL;
 	data->current = NULL;
 	data->exec->pid = NULL;
 	data->error_status = 0;
@@ -74,16 +75,20 @@ void	initialise_on_while(t_data *data, t_env **env)
 {
 	char	cwd[PATH_MAX];
 
+	data->old_error_status = data->error_status;
+	if(data->pwd)
+		free(data->pwd);
 	data->new_line = 1;
 	getcwd(cwd, sizeof(cwd));
 	data->pwd = ft_strdup(cwd);
 	data->error_status = 0;
 	(*env) = data->env;
 	set_signal_action(0);
+	if (g_status == 130)
+			data->old_error_status = 130;
 	g_status = 1;
 }
 
-// FINIR CE MAIN
 int	main(int ac, char **av, char **envp)
 {
 	t_env	*env;
@@ -105,9 +110,7 @@ int	main(int ac, char **av, char **envp)
 		add_history(line);
 		data.line = line;
 		main_lexxing(line, &data);
-		data.old_error_status = data.error_status;
 		free(line);
-		free(data.pwd);
 	}
 	return (0);
 }

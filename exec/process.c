@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 16:35:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:02:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ void	error_status(t_data *data, int len_command)
 			printf("Quit (core dumped)\n");
 		data->error_status = 128 + WTERMSIG(data->error_status);
 	}
-	else if(ft_strncmp(data->current->options[0], "exit", 4) != 0)
+	else if(data->current->options && ft_strncmp(data->current->options[0], "exit", 4) != 0)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
