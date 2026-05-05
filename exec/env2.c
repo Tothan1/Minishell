@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env2.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 15:22:10 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:13:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,13 @@ void	command_in_env(t_input *command, t_env *env, t_data *data)
 
 	envp = struct_to_array(env);
 	nb_tab_path = 0;
-	exec_command(ft_strdup(command->options[0]), envp, data, NULL);
-	if (find_in_env(env, "PATH") == NULL)
+	if(ft_strchr(command->options[0], '/'))
+		exec_command(ft_strdup(command->options[0]), envp, data, NULL);
+	if (find_in_env(env, "PATH") == NULL || command->options[0][0] == '/')
+	{
+		ft_free_tab(envp);
 		error_exec("No such file or directory", 127, data);
+	}
 	path = ft_split(find_in_env(env, "PATH")->content, ':');
 	while (path[nb_tab_path] != NULL)
 	{

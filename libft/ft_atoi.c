@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 13:47:11 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/20 14:21:20 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/05 15:02:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	ft_isspace(char c)
 	return (0);
 }
 
-int	ft_atoi(const char *str)
+int ft_atoi(const char *str)
 {
 	int	i;
 	int	signe;
@@ -48,8 +48,8 @@ int	ft_atoi(const char *str)
 /* #include <stdlib.h>
 #include <stdio.h>
 int main ( void ){
-    char str[]="     	-1234ab567";
-    printf("%d", ft_atoi(str));
+    char str[]="9223372036854775808";
+    printf("%lld", ft_atoi(str));
 //     printf("%d", atoi(str));
     return(0);
 } */

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/29 16:45:51 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 18:18:43 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@ int	command_cd_export_or_unset(t_data *data)
 		return (0);
 	if (((ft_strncmp(data->current->options[0], "cd", 2)) == 0)
 		|| ((ft_strncmp(data->current->options[0], "export", 6)) == 0)
-		|| (ft_strncmp(data->current->options[0], "unset", 5)) == 0)
+		|| (ft_strncmp(data->current->options[0], "unset", 5)) == 0
+		|| (ft_strncmp(data->current->options[0], "exit", 4)) == 0)
 		return (1);
 	else
 		return (0);

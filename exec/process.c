@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 16:02:55 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:02:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,40 +41,41 @@ void	manage_input_and_output(t_data *data, int input, int output)
 void	child_process(t_data *data, int *pipefd, int nb_command,
 		int len_command)
 {
-	int	input;
-	int	output;
-
-	if (data->current->input != NULL && data->current->type_input == REDIR_IN)
-		input = open(data->current->input, O_RDONLY);
+	if (data->current->input != NULL)
+		data->exec->input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
 	{
-		input = 0;
+		data->exec->input = 0;
 		if (nb_command < len_command)
 			close(pipefd[0]);
 	}
 	else
-		input = pipefd[2];
+		data->exec->input = pipefd[2];
 	if (data->current->output != NULL)
 	{
 		if (data->current->type_output == APPEND)
-			output = open(data->current->output, O_WRONLY | O_APPEND);
+			data->exec->output = open(data->current->output, O_WRONLY | O_APPEND);
 		else
-			output = open(data->current->output, O_WRONLY | O_TRUNC
+			data->exec->output = open(data->current->output, O_WRONLY | O_TRUNC
 					| O_CREAT, 0644);
 	}
 	else if (nb_command == len_command)
-		output = 1;
+		data->exec->output = 1;
 	else
-		output = pipefd[1];
-	manage_input_and_output(data, input, output);
+		data->exec->output = pipefd[1];
+	manage_input_and_output(data, data->exec->input, data->exec->output);
 }
 
 
 //TODO ici, gerer les "heredoc only"
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
+	data->exec->input = -1;
+	data->exec->output = -1;
+	data->exec->nb_command = i + 1;
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
+	data->exec->pipefd = pipefd;
 	if (data->current->type_input != HEREDOC && command_cd_export_or_unset(data) && pipefd[3] == 1)
 		redirection(data);
 	else
@@ -86,7 +87,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		{
 			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
-				main_here_doc(data, data->current->input, pipefd, i + 1);
+				main_here_doc(data, data->current->delimiter, pipefd, i + 1);
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
@@ -97,15 +98,16 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 
 void	error_status(t_data *data, int len_command)
 {
-	if (WIFSIGNALED(data->error_status))
+	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0], "exit", 4) != 0)
 	{
+		printf("enter\n");
 		if (len_command == 1 && !command_cd_export_or_unset(data)
 			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
 			printf("Quit (core dumped)\n");
 		data->error_status = 128 + WTERMSIG(data->error_status);
 	}
-	else
+	else if(data->current->options && ft_strncmp(data->current->options[0], "exit", 4) != 0)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
@@ -115,15 +117,16 @@ void	start_exec(t_data *data, int len_command)
 	int		i;
 	int		pipefd[4];
 
-	data->pid = malloc(sizeof(pid_t) * len_command);
-	if (!data->pid)
+	data->exec->pid = malloc(sizeof(pid_t) * len_command);
+	if (!data->exec->pid)
 		return ;
 	i = 0;
 	pipefd[2] = 0;
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
-		start_process(data, pipefd, i, data->pid);
+		start_process(data, pipefd, i, data->exec->pid);
+		error_status(data, len_command);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
 		if (i > 0)
@@ -131,10 +134,9 @@ void	start_exec(t_data *data, int len_command)
 		pipefd[2] = pipefd[0];
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
-		error_status(data, len_command);
 		data->current = data->current->next;
 		i++;
 	}
-	free(data->pid);
-	data->pid = NULL;
+	free(data->exec->pid);
+	data->exec->pid = NULL;
 }

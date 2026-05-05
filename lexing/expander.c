@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 19:06:05 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:21:47 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,3 +120,31 @@ char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 		temp = ft_worder(line, lw);
 	return (temp);
 }
+
+/* char	*ft_expander_main(char *line, t_env *env, t_data *data)
+{
+	int		line_where;
+	char	*res;
+
+	res = ft_strdup("");
+	line_where = 0;
+	if (ft_quote_check(line) == 0)
+		return (free(res), NULL);
+	while (line[line_where])
+	{
+		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));
+		// printf("res = |%s|\n", res);
+		if (!res)
+		{
+			write(2, "Malloc: Error\n", 15);
+			return (NULL);
+		}
+		if (ft_is_space_or_tab(line[line_where]))
+		{
+			while (ft_is_space_or_tab(line[line_where]))
+				line_where++;
+			res = ft_str_append(res, ft_strdup(" "));
+		}
+	}
+	return (res);
+} */

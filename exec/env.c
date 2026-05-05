@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 14:52:46 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:13:26 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,37 +118,11 @@ void	print_env(t_env *env)
 	current = env;
 	while (j < len)
 	{
-		printf("%s=%s", current->title, current->content);
+		printf("%d   %s=%s", current->index, current->title, current->content);
+		// printf("%s=%s", current->title, current->content);
 		if (j + 1 != len)
 			printf("\n");
 		current = current->next;
 		j++;
 	}
 }
-
-/* t_liste	**recover_arg_in_linked_list(char **av, int ac, t_liste **stack_a,
-		t_liste **stack_b)
-{
-	int		a;
-	char	*join;
-	char	**split;
-
-	*stack_a = NULL;
-	*stack_b = NULL;
-	join = ft_super_strjoin(ac - 1, &av[1], " ");
-	split = ft_split(join, ' ');
-	free(join);
-	a = 0;
-	while (split[a] != NULL)
-	{
-		lstadd_back(stack_a, lstnew(safe_atoi(split, a, *stack_a), -1));
-		a++;
-	}
-	free_all(split);
-	if (a < 2)
-	{
-		free_liste(*stack_a);
-		exit(EXIT_FAILURE);
-	}
-	return (stack_a);
-} */

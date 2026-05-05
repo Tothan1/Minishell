@@ -3,19 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   built_in_commands.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 14:35:11 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/05 19:14:51 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+void update_PWD_OLDPWD_in_env(t_data *data)
+{
+	char	new_cwd[PATH_MAX];
+
+	if (find_in_env(data->env, "OLDPWD") != NULL)
+		{
+			free(find_in_env(data->env, "OLDPWD")->content);
+			find_in_env(data->env, "OLDPWD")->content = ft_strdup(data->pwd);
+		}
+		getcwd(new_cwd, sizeof(new_cwd));
+		if (find_in_env(data->env, "PWD") != NULL)
+		{
+			free(find_in_env(data->env, "PWD")->content);
+			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
+		}
+}
 void	command_cd(char *path, t_data *data)
 {
 	char	*join;
-	char	new_cwd[PATH_MAX];
 
 	join = ft_strjoin("cd: ", path);
 	if (path == NULL || (path[0] == '~' && path[1] == '\0'))
@@ -31,16 +46,7 @@ void	command_cd(char *path, t_data *data)
 		msg_error(join, "No such file or directory");
 	}
 	else
-	{
-		if (find_in_env(data->env, "OLDPWD") != NULL)
-		{
-			free(find_in_env(data->env, "OLDPWD")->content);
-			find_in_env(data->env, "OLDPWD")->content = data->pwd;
-		}
-		getcwd(new_cwd, sizeof(new_cwd));
-		if (find_in_env(data->env, "PWD") != NULL)
-			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
-	}
+		update_PWD_OLDPWD_in_env(data);
 	free(join);
 }
 
@@ -62,4 +68,40 @@ void	command_echo(t_input *input, char **print, t_data *data)
 		if (print[j])
 			ft_putchar_fd(' ', 1);
 	}
+}
+
+int	is_correct_digit(char **options)
+{
+	int i;
+	i = 0;
+	ft_atoll(options[1]);
+	if (options[1][i]!='\0' && (options[1][i] == '-' || options[1][i] == '+'))
+		i++;
+	while (options[1][i]!='\0' && ft_isdigit(options[1][i]) == 1  )
+		i++;
+	if(options[1][i]=='\0' && options[1][i-1] != '-' && options[1][i-1] != '+' && errno != ERANGE)
+		return(1);
+	else
+		return (0);
+}
+void parsing_exit(t_input *input, t_data *data)
+{
+	int nb_options;
+	int all_digit;
+
+	nb_options = 0;
+	while (input->options[nb_options + 1] != NULL)
+		nb_options++;
+	all_digit = 0;
+	if(nb_options > 0)
+		all_digit = is_correct_digit(input->options);
+	if(nb_options == 0)
+		ft_exit(data->old_error_status, data->line, data, NULL);
+	else if(nb_options == 1 && all_digit == 1)
+		ft_exit(ft_atoll(input->options[1]), data->line, data, NULL);
+	else if (nb_options >= 1 && all_digit == 0)
+		ft_exit(2, data->line, data, input->options[1]);
+	msg_error("exit", "too many arguments");
+	data->error_status = 1;
+	write(1, "exit\n", 5);
 }
