@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/27 12:55:54 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 14:56:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ void	msg_error(char *command, char *error)
 
 	msg_command = ft_strjoin(command, ": ");
 	if (command != NULL)
-		msg_global = ft_strjoin3("bash: ", msg_command, error);
+		msg_global = ft_strjoin3("Minishell: ", msg_command, error);
 	else
-		msg_global = ft_strjoin("bash ", error);
+		msg_global = ft_strjoin("Minishell ", error);
 	ft_putstr_fd(msg_global, 2);
 	ft_putstr_fd("\n", 2);
 	free(msg_global);

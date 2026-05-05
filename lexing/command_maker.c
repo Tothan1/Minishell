@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 19:04:54 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 15:04:02 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ char	**ft_add_strstr(t_token *token, char **delimiter)
 		i++;
 	}
 	res[i] = ft_strdup(token->value);
+	res[i + 1] = NULL;
 	free(delimiter);
 	return (res);
 }
