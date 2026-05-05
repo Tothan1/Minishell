@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 13:47:11 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 16:01:11 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:36:09 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,33 +18,33 @@ static int	ft_isspace(char c)
 		return (1);
 	return (0);
 }
-#include <stdio.h>
+
 long long	ft_atoll(const char *str)
 {
 	int			i;
-	int			signe;
-	long long	nombre;
+	int			sign;
+	long long	nb;
 
 	i = 0;
-	signe = 1;
-	nombre = 0;
+	sign = 1;
+	nb = 0;
 	while (ft_isspace(str[i]))
 		i++;
 	if (str[i] == '-')
-		signe *= -1;
+		sign *= -1;
 	if (str[i] == '-' || str[i] == '+')
 		i++;
 	while (str[i] <= '9' && str[i] >= '0')
 	{
-		if (nombre > __LONG_LONG_MAX__ / 10 || (nombre == __LONG_LONG_MAX__ / 10
-				&& ((str[i] - '0' > 7 && signe == 1) || (str[i] - '0' > 8
-						&& signe == -1))))
+		if (nb > __LONG_LONG_MAX__ / 10 || (nb == __LONG_LONG_MAX__ / 10
+				&& ((str[i] - '0' > 7 && sign == 1) || (str[i] - '0' > 8
+						&& sign == -1))))
 			errno = ERANGE;
-		nombre = nombre * 10 + str[i] - '0';
+		nb = nb * 10 + str[i] - '0';
 		i++;
 	}
-	nombre = signe * nombre;
-	return (nombre);
+	nb = sign * nb;
+	return (nb);
 }
 
 /* #include <stdlib.h>

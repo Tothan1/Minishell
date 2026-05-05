@@ -6,16 +6,31 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 16:05:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:23:18 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+void update_PWD_OLDPWD_in_env(t_data *data)
+{
+	char	new_cwd[PATH_MAX];
+
+	if (find_in_env(data->env, "OLDPWD") != NULL)
+		{
+			free(find_in_env(data->env, "OLDPWD")->content);
+			find_in_env(data->env, "OLDPWD")->content = ft_strdup(data->pwd);
+		}
+		getcwd(new_cwd, sizeof(new_cwd));
+		if (find_in_env(data->env, "PWD") != NULL)
+		{
+			free(find_in_env(data->env, "PWD")->content);
+			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
+		}
+}
 void	command_cd(char *path, t_data *data)
 {
 	char	*join;
-	char	new_cwd[PATH_MAX];
 
 	join = ft_strjoin("cd: ", path);
 	if (path == NULL || (path[0] == '~' && path[1] == '\0'))
@@ -31,19 +46,7 @@ void	command_cd(char *path, t_data *data)
 		msg_error(join, "No such file or directory");
 	}
 	else
-	{
-		if (find_in_env(data->env, "OLDPWD") != NULL)
-		{
-			free(find_in_env(data->env, "OLDPWD")->content);
-			find_in_env(data->env, "OLDPWD")->content = ft_strdup(data->pwd);
-		}
-		getcwd(new_cwd, sizeof(new_cwd));
-		if (find_in_env(data->env, "PWD") != NULL)
-		{
-			free(find_in_env(data->env, "PWD")->content);
-			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
-		}
-	}
+		update_PWD_OLDPWD_in_env(data);
 	free(join);
 }
 
@@ -84,7 +87,6 @@ int	is_correct_digit(char **options)
 void parsing_exit(t_input *input, t_data *data)
 {
 	int nb_options;
-	int i;
 	int all_digit;
 
 	nb_options = 0;
