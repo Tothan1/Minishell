@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 17:00:12 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/14 09:59:07 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 15:11:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <stddef.h>
 # include <string.h>
 # include <unistd.h>
+# include <errno.h>
 # include <stdlib.h>
 # include <ctype.h>
 # include <stdint.h>
@@ -44,7 +45,8 @@ void	*ft_calloc(size_t nmemb, size_t size);
 int		ft_memcmp(const void *str1, const void *str2, size_t n);
 
 /* conversion / misc */
-int		ft_atoi(const char *str);
+int	ft_atoi(const char *str);
+long long ft_atoll(const char *str);
 char	*ft_itoa(int n);
 
 /* fd output */

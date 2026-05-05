@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/04 19:58:43 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 11:43:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	free_all(t_data *data, char *in_child_process)
 		data->exec->pid = NULL;
 }
 
-void	ft_exit(int status, char *line, t_data *data, char * error)
+void	ft_exit(long status, char *line, t_data *data, char * error)
 {
 	char *join;
 	free(line);

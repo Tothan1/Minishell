@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
+#    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/05/02 14:55:28 by lverschu         ###   ########.fr        #
+#    Updated: 2026/05/05 15:24:37 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -85,7 +85,7 @@ fclean: clean
 	@$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
-	
+	@$(MAKE) -C $(LIBFT_DIR) re
 val :
 	@$(VAL) $(LEAKS) $(SUPP) ./$(NAME)
 
