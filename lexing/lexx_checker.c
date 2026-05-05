@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/22 17:07:07 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 14:57:21 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	ft_is_type_redir(t_token *first)
 
 static void	ft_put_error(char *token)
 {
-	ft_putstr_fd("bash: syntax error near unexpected token `", 2);
+	ft_putstr_fd("Minishell: syntax error near unexpected token `", 2);
 	ft_putstr_fd(token, 2);
 	ft_putstr_fd("\'\n", 2);
 }

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/27 12:52:24 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/04 14:52:46 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,12 @@ t_env	*find_in_env(t_env *env, char *to_find)
 		return (NULL);
 	while (env->previous != NULL)
 		env = env->previous;
+	//printf("%s")
 	while (ft_strncmp(env->title, to_find, ft_strlen(env->title)) != 0
 		&& env->next != NULL)
 		env = env->next;
-	if (ft_strncmp(env->title, to_find, ft_strlen(env->title)) == 0)
+	if (ft_strncmp(env->title, to_find, ft_strlen(env->title)) == 0
+		&& ft_strlen(env->title) == ft_strlen(to_find))
 		return (env);
 	else
 		return (NULL);
