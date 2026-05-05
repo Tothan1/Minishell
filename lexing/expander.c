@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 18:17:02 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 15:29:34 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,7 +134,6 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 	while (line[line_where])
 	{
 		res = ft_str_append(res, ft_expander_nxt(line, &line_where, env, data));
-		// printf("res = |%s|\n", res);
 		if (!res)
 		{
 			write(2, "Malloc: Error\n", 15);
