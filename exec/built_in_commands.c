@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 15:14:12 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/05 16:05:24 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,20 @@ void	command_echo(t_input *input, char **print, t_data *data)
 	}
 }
 
+int	is_correct_digit(char **options)
+{
+	int i;
+	i = 0;
+	ft_atoll(options[1]);
+	if (options[1][i]!='\0' && (options[1][i] == '-' || options[1][i] == '+'))
+		i++;
+	while (options[1][i]!='\0' && ft_isdigit(options[1][i]) == 1  )
+		i++;
+	if(options[1][i]=='\0' && options[1][i-1] != '-' && options[1][i-1] != '+' && errno != ERANGE)
+		return(1);
+	else
+		return (0);
+}
 void parsing_exit(t_input *input, t_data *data)
 {
 	int nb_options;
@@ -74,23 +88,11 @@ void parsing_exit(t_input *input, t_data *data)
 	int all_digit;
 
 	nb_options = 0;
-	printf("enter\n");
 	while (input->options[nb_options + 1] != NULL)
 		nb_options++;
 	all_digit = 0;
 	if(nb_options > 0)
-	{
-		i = 0;
-		ft_atoll(input->options[1]);
-		if (input->options[1][i]!='\0' && (input->options[1][i] == '-' || input->options[1][i] == '+'))
-			i++;
-		while (input->options[1][i]!='\0' && ft_isdigit(input->options[1][i]) == 1  )
-			i++;
-		if(input->options[1][i]=='\0' && input->options[1][i-1] != '-' && input->options[1][i-1] != '+' && errno != ERANGE)
-			all_digit=1;
-	}
-	printf("nb_options%d\n", nb_options);
-	printf("all_digit%d\n", all_digit);
+		all_digit = is_correct_digit(input->options);
 	if(nb_options == 0)
 		ft_exit(data->old_error_status, data->line, data, NULL);
 	else if(nb_options == 1 && all_digit == 1)
