@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:08:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/22 14:46:49 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/06 16:53:53 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ char	*ft_strcpy_d_quote(char *s)
 
 void	ft_nothing(int ac, char **av)
 {
+	if(isatty(STDOUT_FILENO))
+		exit(0);
 	(void)ac;
 	(void)av;
 }
