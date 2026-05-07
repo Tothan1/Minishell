@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 11:58:37 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 15:50:04 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,18 @@ char	**struct_to_array(t_env *env)
 
 void	exec_command(char *path, char **envp, t_data *data, char *to_free)
 {
+	struct stat	st;
+
 	if (access(path, F_OK) == 0)
 	{
-		if (access(path, X_OK) == 0)
+		if (stat(path, &st) == 0 && S_ISDIR(st.st_mode) != 0)
 		{
-			execve(path, data->current->options, envp);
+			free(path);
+			ft_free_tab(envp);
+			error_exec("Is a directory", 126, data);
 		}
+		else if (access(path, X_OK) == 0)
+			execve(path, data->current->options, envp);
 		else
 		{
 			free(path);

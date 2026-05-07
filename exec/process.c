@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 11:30:11 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 15:05:42 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,6 @@ void	error_status(t_data *data, int len_command)
 	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0],
 			"exit", 4) != 0)
 	{
-		printf("enter\n");
 		if (len_command == 1 && !command_parent(data)
 			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
