@@ -6,14 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/07 11:19:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 18:54:52 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-int		g_status = 0;
-
+int g_status = 0;
 void	sigint_handler(int signal)
 {
 	int	status;
@@ -34,6 +33,16 @@ void	sigint_handler(int signal)
 	g_status = status;
 }
 
+void	sigint_handler_here_doc(int signal)
+{
+	int	status;
+
+	status = 0;
+	if (signal == SIGINT)
+		status = 2;
+	g_status = status;
+}
+
 void	set_signal_action(int signal)
 {
 	struct sigaction	act;
@@ -41,11 +50,14 @@ void	set_signal_action(int signal)
 
 	ft_memset(&act, 0, sizeof(act));
 	ft_memset(&act_sigint, 0, sizeof(act_sigint));
-	if (signal == 0)
+	if (signal == 0 || signal == 2)
 		act.sa_handler = SIG_IGN;
 	else
 		act.sa_handler = SIG_DFL;
-	act_sigint.sa_handler = sigint_handler;
+	if( signal == 2)
+		act_sigint.sa_handler = sigint_handler_here_doc;
+	else
+		act_sigint.sa_handler = sigint_handler;
 	sigaction(SIGQUIT, &act, NULL);
 	sigaction(SIGINT, &act_sigint, NULL);
 }
@@ -69,6 +81,7 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->exec->pid = NULL;
 	data->error_status = 0;
 	data->old_error_status = 0;
+	data->nb_line = 0;
 }
 
 void	initialise_on_while(t_data *data, t_env **env)
@@ -102,6 +115,7 @@ int	main(int ac, char **av, char **envp)
 	{
 		initialise_on_while(&data, &env);
 		line = readline("Minishell> ");
+		data.nb_line++;
 		if (line == NULL)
 			ft_exit(data.old_error_status, line, &data, NULL);
 		if (g_status == 130)

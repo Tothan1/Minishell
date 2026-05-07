@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 15:05:42 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 18:47:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 void	child_process(t_data *data, int *pipefd, int nb_command,
 		int len_command)
 {
+	set_signal_action(1);
 	if (data->current->input != NULL)
 		data->exec->input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
@@ -86,7 +87,6 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			error_command(NULL, "Fork failed\n", 1);
 		if (pid[i] == 0)
 		{
-			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
 				main_here_doc(data, data->current->delimiter, pipefd, i + 1);
 			else

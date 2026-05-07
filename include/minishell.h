@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/07 15:27:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 17:12:47 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@
 # include <sys/wait.h>
 # include <unistd.h>
 /*FUNCTIONS*/
+extern int		g_status;
 
 // in exit.c
 void	ft_exit(long status, char *line, t_data *data, char *error);
