@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 18:18:43 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 11:25:45 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 //TODO cas ou : << EOF, pas de commande
 
-int	command_cd_export_or_unset(t_data *data)
+int	command_parent(t_data *data)
 {
 	if (!data->current->options)
 		return (0);

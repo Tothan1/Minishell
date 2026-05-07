@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 19:14:35 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 11:22:01 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,16 +48,17 @@ void	free_all(t_data *data, char *in_child_process)
 		data->exec->pid = NULL;
 }
 
-void	ft_exit(long status, char *line, t_data *data, char * error)
+void	ft_exit(long status, char *line, t_data *data, char *error)
 {
-	char *join;
+	char	*join;
+
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);
-	if(error)
+	if (error)
 	{
 		join = ft_strjoin(error, ": numeric argument required");
-		msg_error("exit", join );
+		msg_error("exit", join);
 		free(join);
 	}
 	free_all(data, "to free");

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 19:02:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 11:30:11 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,10 +54,11 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	if (data->current->output != NULL)
 	{
 		if (data->current->type_output == APPEND)
-			data->exec->output = open(data->current->output, O_WRONLY | O_APPEND);
+			data->exec->output = open(data->current->output,
+					O_WRONLY | O_APPEND);
 		else
-			data->exec->output = open(data->current->output, O_WRONLY | O_TRUNC
-					| O_CREAT, 0644);
+			data->exec->output = open(data->current->output,
+					O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	}
 	else if (nb_command == len_command)
 		data->exec->output = 1;
@@ -66,8 +67,7 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	manage_input_and_output(data, data->exec->input, data->exec->output);
 }
 
-
-//TODO ici, gerer les "heredoc only"
+// TODO ici, gerer les "heredoc only"
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
 	data->exec->input = -1;
@@ -76,7 +76,8 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	data->exec->pipefd = pipefd;
-	if (data->current->type_input != HEREDOC && command_cd_export_or_unset(data) && pipefd[3] == 1)
+	if (data->current->type_input != HEREDOC && command_parent(data)
+		&& pipefd[3] == 1)
 		redirection(data);
 	else
 	{
@@ -98,24 +99,26 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 
 void	error_status(t_data *data, int len_command)
 {
-	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0], "exit", 4) != 0)
+	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0],
+			"exit", 4) != 0)
 	{
 		printf("enter\n");
-		if (len_command == 1 && !command_cd_export_or_unset(data)
+		if (len_command == 1 && !command_parent(data)
 			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
 			printf("Quit (core dumped)\n");
 		data->error_status = 128 + WTERMSIG(data->error_status);
 	}
-	else if(data->current->options && ft_strncmp(data->current->options[0], "exit", 4) != 0)
+	else if (data->current->options && ft_strncmp(data->current->options[0],
+			"exit", 4) != 0)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
-//TODO modif de pipefd
+// TODO modif de pipefd
 void	start_exec(t_data *data, int len_command)
 {
-	int		i;
-	int		pipefd[4];
+	int	i;
+	int	pipefd[4];
 
 	data->exec->pid = malloc(sizeof(pid_t) * len_command);
 	if (!data->exec->pid)

@@ -6,28 +6,29 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 19:14:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 12:03:07 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void update_PWD_OLDPWD_in_env(t_data *data)
+void	update_pwd_oldpwd_in_env(t_data *data)
 {
 	char	new_cwd[PATH_MAX];
 
 	if (find_in_env(data->env, "OLDPWD") != NULL)
-		{
-			free(find_in_env(data->env, "OLDPWD")->content);
-			find_in_env(data->env, "OLDPWD")->content = ft_strdup(data->pwd);
-		}
-		getcwd(new_cwd, sizeof(new_cwd));
-		if (find_in_env(data->env, "PWD") != NULL)
-		{
-			free(find_in_env(data->env, "PWD")->content);
-			find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
-		}
+	{
+		free(find_in_env(data->env, "OLDPWD")->content);
+		find_in_env(data->env, "OLDPWD")->content = ft_strdup(data->pwd);
+	}
+	getcwd(new_cwd, sizeof(new_cwd));
+	if (find_in_env(data->env, "PWD") != NULL)
+	{
+		free(find_in_env(data->env, "PWD")->content);
+		find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
+	}
 }
+
 void	command_cd(char *path, t_data *data)
 {
 	char	*join;
@@ -46,7 +47,7 @@ void	command_cd(char *path, t_data *data)
 		msg_error(join, "No such file or directory");
 	}
 	else
-		update_PWD_OLDPWD_in_env(data);
+		update_pwd_oldpwd_in_env(data);
 	free(join);
 }
 
@@ -55,8 +56,8 @@ void	command_echo(t_input *input, char **print, t_data *data)
 	int	j;
 
 	j = 0;
-	if (input->options[1] && ft_strncmp(input->options[1],
-			"-n", 2) == 0 && ft_strlen(input->options[1]) == 2)
+	if (input->options[1] && ft_strncmp(input->options[1], "-n", 2) == 0
+		&& ft_strlen(input->options[1]) == 2)
 	{
 		data->new_line = 0;
 		j++;
@@ -72,32 +73,35 @@ void	command_echo(t_input *input, char **print, t_data *data)
 
 int	is_correct_digit(char **options)
 {
-	int i;
+	int	i;
+
 	i = 0;
 	ft_atoll(options[1]);
-	if (options[1][i]!='\0' && (options[1][i] == '-' || options[1][i] == '+'))
+	if (options[1][i] != '\0' && (options[1][i] == '-' || options[1][i] == '+'))
 		i++;
-	while (options[1][i]!='\0' && ft_isdigit(options[1][i]) == 1  )
+	while (options[1][i] != '\0' && ft_isdigit(options[1][i]) == 1)
 		i++;
-	if(options[1][i]=='\0' && options[1][i-1] != '-' && options[1][i-1] != '+' && errno != ERANGE)
-		return(1);
+	if (options[1][i] == '\0' && options[1][i - 1] != '-' && options[1][i
+		- 1] != '+' && errno != ERANGE)
+		return (1);
 	else
 		return (0);
 }
-void parsing_exit(t_input *input, t_data *data)
+
+void	parsing_exit(t_input *input, t_data *data)
 {
-	int nb_options;
-	int all_digit;
+	int	nb_options;
+	int	all_digit;
 
 	nb_options = 0;
 	while (input->options[nb_options + 1] != NULL)
 		nb_options++;
 	all_digit = 0;
-	if(nb_options > 0)
+	if (nb_options > 0)
 		all_digit = is_correct_digit(input->options);
-	if(nb_options == 0)
+	if (nb_options == 0)
 		ft_exit(data->old_error_status, data->line, data, NULL);
-	else if(nb_options == 1 && all_digit == 1)
+	else if (nb_options == 1 && all_digit == 1)
 		ft_exit(ft_atoll(input->options[1]), data->line, data, NULL);
 	else if (nb_options >= 1 && all_digit == 0)
 		ft_exit(2, data->line, data, input->options[1]);

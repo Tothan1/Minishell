@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   env2.c                                             :+:      :+:    :+:   */
+/*   execve.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/06 16:15:06 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 11:58:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	command_in_env(t_input *command, t_env *env, t_data *data)
 
 	envp = struct_to_array(env);
 	nb_tab_path = 0;
-	if(ft_strchr(command->options[0], '/'))
+	if (ft_strchr(command->options[0], '/'))
 		exec_command(ft_strdup(command->options[0]), envp, data, NULL);
 	if (find_in_env(env, "PATH") == NULL || command->options[0][0] == '/')
 	{

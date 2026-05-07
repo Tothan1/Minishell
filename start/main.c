@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/06 16:33:58 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 11:19:40 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,11 +52,11 @@ void	set_signal_action(int signal)
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
 {
-	t_exec* exec;
+	t_exec	*exec;
 
 	exec = malloc(sizeof(t_exec));
 	if (!exec)
-		return;
+		return ;
 	if (!envp[0])
 		envp = env_empty();
 	build_or_add_env(envp, &(*env), data);
@@ -76,7 +76,7 @@ void	initialise_on_while(t_data *data, t_env **env)
 	char	cwd[PATH_MAX];
 
 	data->old_error_status = data->error_status;
-	if(data->pwd)
+	if (data->pwd)
 		free(data->pwd);
 	data->new_line = 1;
 	getcwd(cwd, sizeof(cwd));
@@ -85,7 +85,7 @@ void	initialise_on_while(t_data *data, t_env **env)
 	(*env) = data->env;
 	set_signal_action(0);
 	if (g_status == 130)
-			data->old_error_status = 130;
+		data->old_error_status = 130;
 	g_status = 1;
 }
 
@@ -114,4 +114,3 @@ int	main(int ac, char **av, char **envp)
 	}
 	return (0);
 }
-
