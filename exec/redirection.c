@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 11:27:46 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:06:36 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ void	redirection_in_child_process(t_data *data)
 		command_in_env(data->current, data->env, data);
 	if (!command_parent(data) && data->new_line == 1 && nothing == 1)
 		printf("\n");
-	free_all(data, "to_free");
 }
 
 void	redirection(t_data *data)
@@ -56,4 +55,5 @@ void	redirection(t_data *data)
 	else if (ft_strncmp(data->current->options[0], "exit", 4) == 0
 		&& ft_strlen(data->current->options[0]) == 4)
 		parsing_exit(data->current, data);
+	
 }

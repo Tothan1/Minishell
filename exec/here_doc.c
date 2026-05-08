@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/08 13:11:45 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 14:13:26 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,17 +121,21 @@ int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 	}
 	return (0);
 }
+void	disable_echoctl(void)
+{
+	struct termios	new_settings;
 
+	tcgetattr(STDIN_FILENO, &new_settings);
+	new_settings.c_lflag &= ~ECHOCTL;
+	tcsetattr(STDIN_FILENO, TCSANOW, &new_settings);
+}
 char	*fill_delimiter(t_data *data, char *delimiter, int i)
 {
 	char			*tmp;
 	char			*all_input_user;
 	char			*last_input_user;
-	struct termios	new_settings;
-
-	tcgetattr(STDIN_FILENO, &new_settings);
-	new_settings.c_lflag &= ~ECHOCTL; // Coupe l'affichage des touches Ctrl
-	tcsetattr(STDIN_FILENO, TCSANOW, &new_settings);
+	
+	disable_echoctl();
 	all_input_user = ft_substr("", 0, 1);
 	last_input_user = ft_substr("", 0, 1);
 	while ((i = 0) || (!is_delimiter(last_input_user, delimiter)))
