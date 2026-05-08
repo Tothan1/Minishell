@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/08 15:35:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:53:33 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	else
 		redirection(data);
 	ft_close(data, input, output);
-	exit(data->error_status);
+	if(data->current->type_input != HEREDOC && !command_parent(data))
+		exit(data->error_status);
 }
 
 void	child_process(t_data *data, int *pipefd, int nb_command,
@@ -81,13 +82,15 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	data->exec->pipefd = pipefd;
+	if (data->current->type_input == HEREDOC)
+		set_signal_action(3);
 	if (data->current->type_input != HEREDOC && command_parent(data)
 		&& pipefd[3] == 1)
 		redirection(data);
+	else if(data->current->type_input == HEREDOC && command_parent(data))
+		main_here_doc(data, data->current->delimiter, pipefd, i + 1);
 	else
 	{
-		if (data->current->type_input == HEREDOC)
-			set_signal_action(3);
 		pid[i] = fork();
 		if (pid[i] < 0)
 			error_command(NULL, "Fork failed\n", 1);
