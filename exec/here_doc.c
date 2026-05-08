@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 18:38:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 13:11:45 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,9 +99,9 @@ int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 	char	*join3;
 	char	*join5;
 	char	*join;
-	char *temp;
+	char	*temp;
 
-	if (g_status == 2)
+	if (g_status == 130)
 	{
 		free(all_input_user);
 		free_all(data, "to_free");
@@ -111,23 +111,27 @@ int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 	{
 		printf("\n");
 		temp = ft_itoa(data->nb_line);
-		join3 = ft_strjoin3("here-document at line ", temp," delimited by end-of-file (wanted `");
+		join3 = ft_strjoin3("here-document at line ", temp,
+				" delimited by end-of-file (wanted `");
 		free(temp);
 		join = ft_strjoin(delimiter, "')");
 		join5 = ft_str_append(join3, join);
 		msg_error("warning", join5);
-		free(join5);
-		return (1);
+		return (free(join5), 1);
 	}
 	return (0);
 }
 
-char	*fill_delimiter(t_data *data, char *delimiter, int	i)
+char	*fill_delimiter(t_data *data, char *delimiter, int i)
 {
-	char	*tmp;
-	char	*all_input_user;
-	char	*last_input_user;
+	char			*tmp;
+	char			*all_input_user;
+	char			*last_input_user;
+	struct termios	new_settings;
 
+	tcgetattr(STDIN_FILENO, &new_settings);
+	new_settings.c_lflag &= ~ECHOCTL; // Coupe l'affichage des touches Ctrl
+	tcsetattr(STDIN_FILENO, TCSANOW, &new_settings);
 	all_input_user = ft_substr("", 0, 1);
 	last_input_user = ft_substr("", 0, 1);
 	while ((i = 0) || (!is_delimiter(last_input_user, delimiter)))
@@ -155,7 +159,7 @@ void	main_here_doc(t_data *data, char **delimiter, int *pipefd,
 {
 	char	*all_input_user;
 	int		i;
-	int enter_on_while;
+	int		enter_on_while;
 
 	i = 0;
 	set_signal_action(2);

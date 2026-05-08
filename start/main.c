@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/07 18:54:52 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 13:23:48 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,21 +26,23 @@ void	sigint_handler(int signal)
 		g_status = status;
 		return ;
 	}
-	printf("\n");
-	rl_on_new_line();
-	rl_replace_line("", 0);
-	rl_redisplay();
+	if(g_status !=3)
+	{
+		printf("\n");
+		rl_on_new_line();
+		rl_replace_line("", 0);
+		rl_redisplay();
+	}
 	g_status = status;
 }
 
 void	sigint_handler_here_doc(int signal)
 {
-	int	status;
-
-	status = 0;
 	if (signal == SIGINT)
-		status = 2;
-	g_status = status;
+	{
+		printf("^C\n");
+		g_status = 130;
+	}
 }
 
 void	set_signal_action(int signal)
@@ -50,7 +52,9 @@ void	set_signal_action(int signal)
 
 	ft_memset(&act, 0, sizeof(act));
 	ft_memset(&act_sigint, 0, sizeof(act_sigint));
-	if (signal == 0 || signal == 2)
+	if(signal == 3)
+		g_status = 3;
+	if (signal == 2 ||signal == 0 ||signal == 3)
 		act.sa_handler = SIG_IGN;
 	else
 		act.sa_handler = SIG_DFL;

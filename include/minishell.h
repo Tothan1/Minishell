@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:08:27 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/07 17:12:47 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 10:47:47 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include "lexxing.h"
 # include "struct.h"
 # include <fcntl.h>
+#include <termios.h>
 # include <limits.h>
 # include <stdio.h>
 # include <readline/readline.h>

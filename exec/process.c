@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 18:47:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 13:03:48 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,10 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 // TODO ici, gerer les "heredoc only"
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
+struct termios saved_settings;
+
+tcgetattr(STDIN_FILENO, &saved_settings);
+
 	data->exec->input = -1;
 	data->exec->output = -1;
 	data->exec->nb_command = i + 1;
@@ -82,6 +86,8 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		redirection(data);
 	else
 	{
+		if(data->current->type_input == HEREDOC)
+			set_signal_action(3);
 		pid[i] = fork();
 		if (pid[i] < 0)
 			error_command(NULL, "Fork failed\n", 1);
@@ -93,7 +99,10 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
+		{
 			waitpid(pid[i], &data->error_status, 0);
+			tcsetattr(STDIN_FILENO, TCSANOW, &saved_settings);
+		}
 	}
 }
 
