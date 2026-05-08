@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 14:56:35 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:32:44 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,10 @@ void	parsing_exit(t_input *input, t_data *data)
 		ft_exit(ft_atoll(input->options[1]), data->line, data, NULL);
 	else if (nb_options >= 1 && all_digit == 0)
 		ft_exit(2, data->line, data, input->options[1]);
-	msg_error("exit", "too many arguments");
-	data->error_status = 1;
-	write(1, "exit\n", 5);
+	else
+	{
+		write(1, "exit\n", 5);
+		msg_error("exit", "too many arguments");
+		data->error_status = 1;
+	}
 }

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/08 15:12:26 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:35:27 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 			msg_error = ft_strjoin("Minishell: ", data->current->output);
 		perror(msg_error);
 		free(msg_error);
-		free_all(data, "to_free");
-		ft_close(input, output);
+		ft_close(data, input, output);
 		exit(EXIT_FAILURE);
 	}
 	if (input != 0)
@@ -37,8 +36,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 		redirection_in_child_process(data);
 	else
 		redirection(data);
-	ft_close(input, output);
-	free_all(data, "to_free");
+	ft_close(data, input, output);
 	exit(data->error_status);
 }
 
@@ -72,7 +70,6 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	manage_input_and_output(data, data->exec->input, data->exec->output);
 }
 
-// TODO ici, gerer les "heredoc only"
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
 	struct termios	saved_settings;
@@ -125,7 +122,6 @@ void	error_status(t_data *data, int len_command)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
-// TODO modif de pipefd
 void	start_exec(t_data *data, int len_command)
 {
 	int	i;

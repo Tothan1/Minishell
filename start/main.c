@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/08 13:23:48 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:27:21 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,7 @@ void	initialise_on_while(t_data *data, t_env **env)
 	if (g_status == 130)
 		data->old_error_status = 130;
 	g_status = 1;
+	data->exec->pipefd = NULL;
 }
 
 int	main(int ac, char **av, char **envp)

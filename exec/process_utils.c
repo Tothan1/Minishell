@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/08 14:40:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:24:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	command_parent(t_data *data)
 		return (0);
 }
 
-void	ft_close(int input, int output)
+void	ft_close(t_data *data, int input, int output)
 {
 	if (input != -1)
 	{
@@ -43,4 +43,5 @@ void	ft_close(int input, int output)
 		if (output != 1)
 			close(1);
 	}
+	free_all(data, "to_free");
 }
