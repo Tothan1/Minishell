@@ -6,14 +6,14 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/08 15:06:36 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 18:43:15 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 // TODO added if condition
-void	redirection_in_child_process(t_data *data)
+int	redirection_in_child_process(t_data *data)
 {
 	int	nothing;
 
@@ -39,6 +39,7 @@ void	redirection_in_child_process(t_data *data)
 		command_in_env(data->current, data->env, data);
 	if (!command_parent(data) && data->new_line == 1 && nothing == 1)
 		printf("\n");
+	return(0);
 }
 
 void	redirection(t_data *data)

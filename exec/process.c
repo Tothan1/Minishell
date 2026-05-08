@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/08 15:53:33 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 18:48:16 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,11 @@
 void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
+	int is_here_doc;
+	int is_parent;
 
+	is_here_doc = 1;
+	is_parent = 0;
 	msg_error = NULL;
 	if (input == -1 || output == -1)
 	{
@@ -33,12 +37,17 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	if (output != 1)
 		dup2(output, 1);
 	if(!command_parent(data))
-		redirection_in_child_process(data);
+		is_parent = redirection_in_child_process(data);
 	else
 		redirection(data);
+	if(data->current->type_input != HEREDOC)
+		is_here_doc = 0;
 	ft_close(data, input, output);
-	if(data->current->type_input != HEREDOC && !command_parent(data))
+	if(is_here_doc == 0 || is_parent == 0)
+	{
+		printf("enter\n");
 		exit(data->error_status);
+	}
 }
 
 void	child_process(t_data *data, int *pipefd, int nb_command,
