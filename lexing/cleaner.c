@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 13:28:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/04 14:32:02 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/09 17:27:27 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ typedef struct s_input
 	char			*output;
 	t_redir			type_output;
 	struct s_input	*next;
-	struct s_input	*prev;
+e	struct s_input	*prev;
 	t_redir			type;
 }					t_input;
 */
@@ -35,9 +35,15 @@ void	ft_free_t_input(t_input *cmd)
 		tmp = cmd;
 		cmd = cmd->next;
 		if (tmp->options)
+		{
 			ft_free_tab(tmp->options);
+			tmp->options = NULL;
+		}
 		if (tmp->delimiter)
+		{
 			ft_free_tab(tmp->delimiter);
+			tmp->delimiter = NULL;
+		}
 		tmp->prev = NULL;
 		tmp->next = NULL;
 		if (tmp->input)

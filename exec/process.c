@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 22:16:38 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/10 01:13:06 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,6 @@ void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
 	int enter;
-	int	saved_stdin = -1;
-	int	saved_stdout = -1;
-	
 	enter = data->exec->command_parent_in_here_doc;
 	msg_error = NULL;
 	if (enter == 1)
@@ -48,21 +45,11 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	else
 		redirection(data);
 	ft_close(data, input, output);
-	if (enter == 1)
+	if (enter == 0)
 	{
-		if (saved_stdin != -1)
-		{
-			dup2(saved_stdin, STDIN_FILENO);
-			close(saved_stdin);
-		}
-		if (saved_stdout != -1)
-		{
-			dup2(saved_stdout, STDOUT_FILENO);
-			close(saved_stdout);
-		}
-		return;
+		printf("enter\n");
+		exit(data->error_status);
 	}
-	exit(data->error_status);
 }
 
 void	child_process(t_data *data, int *pipefd, int nb_command,
@@ -112,7 +99,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 	if (data->current->type_input != HEREDOC && command_parent(data)
 		&& pipefd[3] == 1)
 		redirection(data);
-	else if (data->current->type_input == HEREDOC && command_parent(data))
+	else if(data->current->type_input == HEREDOC && command_parent(data))
 	{
 		data->exec->command_parent_in_here_doc = 1;
 		main_here_doc(data, data->current->delimiter, pipefd, i + 1);
