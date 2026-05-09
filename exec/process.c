@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 17:27:20 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/09 18:18:13 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,9 @@
 void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
-	int is_here_doc;
-	int is_parent;
+	int enter;
 
-	is_here_doc = 1;
-	is_parent = 0;
+	enter = data->exec->command_parent_in_here_doc;
 	msg_error = NULL;
 	if (input == -1 || output == -1)
 	{
@@ -36,14 +34,12 @@ void	manage_input_and_output(t_data *data, int input, int output)
 		dup2(input, 0);
 	if (output != 1)
 		dup2(output, 1);
-	if(!command_parent(data))
-		is_parent = redirection_in_child_process(data);
+	if (!command_parent(data))
+		redirection_in_child_process(data);
 	else
 		redirection(data);
-	if(data->current->type_input != HEREDOC)
-		is_here_doc = 0;
 	ft_close(data, input, output);
-	if(is_here_doc == 0 || is_parent == 0)
+	if (enter == 0)
 	{
 		printf("enter\n");
 		exit(data->error_status);
@@ -88,6 +84,7 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 	data->exec->input = -1;
 	data->exec->output = -1;
 	data->exec->nb_command = i + 1;
+	data->exec->command_parent_in_here_doc = 0;
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	data->exec->pipefd = pipefd;
@@ -97,7 +94,10 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 		&& pipefd[3] == 1)
 		redirection(data);
 	else if(data->current->type_input == HEREDOC && command_parent(data))
+	{
+		data->exec->command_parent_in_here_doc = 1;
 		main_here_doc(data, data->current->delimiter, pipefd, i + 1);
+	}
 	else
 	{
 		pid[i] = fork();
