@@ -6,19 +6,18 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 15:29:34 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/09 17:27:39 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
 //reprendre find_in_env dans env.c
-static char	*ft_expander(char *to_find, t_env *first, int *line_where)
+char	*ft_expander(char *to_find, t_env *first, int *line_where)
 {
 	char	*res;
 	t_env	*curr;
 
-	res = ft_strdup("");
 	while (first->previous)
 		first = first->previous;
 	curr = first;
@@ -27,18 +26,18 @@ static char	*ft_expander(char *to_find, t_env *first, int *line_where)
 		if (ft_strncmp(curr->title, to_find, ft_strlen(curr->title)) == 0
 			&& ft_strlen(curr->title) == ft_strlen(to_find))
 		{
-			free(res);
 			res = ft_strdup(curr->content);
 			(*line_where) += ft_strlen(to_find);
-			break ;
+			return (free(to_find), res);
 		}
 		curr = curr->next;
 	}
+	(*line_where) += ft_strlen(to_find);
 	free(to_find);
-	return (res);
+	return (NULL);
 }
 
-static char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
+char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 {
 	char	*content;
 	int		start;
@@ -59,7 +58,7 @@ static char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 	return (ft_strcpy_d_quote(content));
 }
 
-static char	*ft_heredoc_expd(char *line, int *lw)
+char	*ft_heredoc_expd(char *line, int *lw)
 {
 	char	*res;
 	int		start;
@@ -69,13 +68,14 @@ static char	*ft_heredoc_expd(char *line, int *lw)
 	while (line[*lw] && ft_is_space_or_tab(line[*lw]))
 		(*lw)++;
 	start = (*lw);
-	while (line[*lw] && !ft_is_redirect(line[*lw] && !ft_is_space_or_tab(line[*lw])))
+	while (line[*lw] && !ft_is_redirect(line[*lw]
+			&& !ft_is_space_or_tab(line[*lw])))
 		(*lw)++;
 	res = ft_str_append(res, ft_substr(line, start, *lw - start));
 	return (res);
 }
 
-static char	*ft_worder(char *line, int *line_where)
+char	*ft_worder(char *line, int *line_where)
 {
 	char	*content;
 	int		start;
@@ -93,7 +93,7 @@ static char	*ft_worder(char *line, int *line_where)
 	return (content);
 }
 
-static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
+char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 {
 	char	*temp;
 
@@ -105,12 +105,10 @@ static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 			temp = ft_itoa(data->old_error_status);
 			(*lw) += 1;
 		}
+		else if (ft_is_quotes(line[*lw]))
+			temp = ft_expand_quoted(line, lw, line[*lw], env);
 		else if (!ft_is_valid_name_char(line[*lw]))
-		{
 			temp = ft_substr(line, (*lw) - 1, 2);
-			if (line[*lw])
-				(*lw)++;
-		}
 		else
 			temp = ft_expander(ft_substr(line, (*lw),
 						ft_var_name_len(&line[*lw])), env, lw);
@@ -122,7 +120,7 @@ static char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 	return (temp);
 }
 
-char	*ft_expander_main(char *line, t_env *env, t_data *data)
+/* char	*ft_expander_main(char *line, t_env *env, t_data *data)
 {
 	int		line_where;
 	char	*res;
@@ -147,4 +145,4 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 		}
 	}
 	return (res);
-}
+} */

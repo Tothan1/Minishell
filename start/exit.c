@@ -6,15 +6,12 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/04 19:58:43 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:34:09 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-// ft_exit(int status), status est le code d'erreur
-// cette fonction clear l'history, ecrit exit, quitte le minishell,
-// free line et free la liste chaînée de l'env.
 void	free_env(t_env *env)
 {
 	t_env	*tmp;
@@ -48,16 +45,19 @@ void	free_all(t_data *data, char *in_child_process)
 		data->exec->pid = NULL;
 }
 
-void	ft_exit(int status, char *line, t_data *data, char * error)
+void	ft_exit(long status, char *line, t_data *data, char *error)
 {
-	char *join;
+	char	*join;
+
+	if(data->exec->pipefd && data->exec->pipefd[3]>1)
+		return;
 	free(line);
 	rl_clear_history();
 	write(1, "exit\n", 5);
-	if(error)
+	if (error)
 	{
 		join = ft_strjoin(error, ": numeric argument required");
-		msg_error("exit", join );
+		msg_error("exit", join);
 		free(join);
 	}
 	free_all(data, "to free");

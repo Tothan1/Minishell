@@ -19,6 +19,7 @@ SRC_BONUS = ft_lstnew_bonus.c \
 		ft_lstmap_bonus.c
 
 SRC_FILES = ft_atoi.c \
+		ft_atoll.c \
 		ft_strnstr.c \
 		ft_bzero.c \
 		ft_calloc.c \

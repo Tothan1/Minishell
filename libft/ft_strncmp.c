@@ -6,12 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:32:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 12:21:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 11:21:53 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stdio.h>
+
 int	ft_strncmp(const char *s1, const char *s2, int n)
 {
 	unsigned int			i;

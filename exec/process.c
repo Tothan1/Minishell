@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 15:27:48 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/09 17:27:20 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,11 @@
 void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
+	int is_here_doc;
+	int is_parent;
 
+	is_here_doc = 1;
+	is_parent = 0;
 	msg_error = NULL;
 	if (input == -1 || output == -1)
 	{
@@ -25,22 +29,31 @@ void	manage_input_and_output(t_data *data, int input, int output)
 			msg_error = ft_strjoin("Minishell: ", data->current->output);
 		perror(msg_error);
 		free(msg_error);
-		free_all(data, "to_free");
-		ft_close(input, output);
+		ft_close(data, input, output);
 		exit(EXIT_FAILURE);
 	}
 	if (input != 0)
 		dup2(input, 0);
 	if (output != 1)
 		dup2(output, 1);
-	redirection_in_child_process(data);
-	ft_close(input, output);
-	exit(data->error_status);
+	if(!command_parent(data))
+		is_parent = redirection_in_child_process(data);
+	else
+		redirection(data);
+	if(data->current->type_input != HEREDOC)
+		is_here_doc = 0;
+	ft_close(data, input, output);
+	if(is_here_doc == 0 || is_parent == 0)
+	{
+		printf("enter\n");
+		exit(data->error_status);
+	}
 }
 
 void	child_process(t_data *data, int *pipefd, int nb_command,
 		int len_command)
 {
+	set_signal_action(1);
 	if (data->current->input != NULL)
 		data->exec->input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
@@ -54,10 +67,11 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	if (data->current->output != NULL)
 	{
 		if (data->current->type_output == APPEND)
-			data->exec->output = open(data->current->output, O_WRONLY | O_APPEND);
+			data->exec->output = open(data->current->output,
+					O_WRONLY | O_APPEND);
 		else
-			data->exec->output = open(data->current->output, O_WRONLY | O_TRUNC
-					| O_CREAT, 0644);
+			data->exec->output = open(data->current->output,
+					O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	}
 	else if (nb_command == len_command)
 		data->exec->output = 1;
@@ -66,18 +80,24 @@ void	child_process(t_data *data, int *pipefd, int nb_command,
 	manage_input_and_output(data, data->exec->input, data->exec->output);
 }
 
-
-//TODO ici, gerer les "heredoc only"
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
+	struct termios	saved_settings;
+
+	tcgetattr(STDIN_FILENO, &saved_settings);
 	data->exec->input = -1;
 	data->exec->output = -1;
 	data->exec->nb_command = i + 1;
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	data->exec->pipefd = pipefd;
-	if (data->current->type_input != HEREDOC && command_cd_export_or_unset(data) && pipefd[3] == 1)
+	if (data->current->type_input == HEREDOC)
+		set_signal_action(3);
+	if (data->current->type_input != HEREDOC && command_parent(data)
+		&& pipefd[3] == 1)
 		redirection(data);
+	else if(data->current->type_input == HEREDOC && command_parent(data))
+		main_here_doc(data, data->current->delimiter, pipefd, i + 1);
 	else
 	{
 		pid[i] = fork();
@@ -85,36 +105,39 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			error_command(NULL, "Fork failed\n", 1);
 		if (pid[i] == 0)
 		{
-			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
 				main_here_doc(data, data->current->delimiter, pipefd, i + 1);
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
+		{
 			waitpid(pid[i], &data->error_status, 0);
+			tcsetattr(STDIN_FILENO, TCSANOW, &saved_settings);
+		}
 	}
 }
 
 void	error_status(t_data *data, int len_command)
 {
-	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0], "exit", 4) != 0)
+	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0],
+			"exit", 4) != 0)
 	{
-		if (len_command == 1 && !command_cd_export_or_unset(data)
+		if (len_command == 1 && !command_parent(data)
 			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
 			printf("Quit (core dumped)\n");
 		data->error_status = 128 + WTERMSIG(data->error_status);
 	}
-	else if(data->current->options && ft_strncmp(data->current->options[0], "exit", 4) != 0)
+	else if (data->current->options && ft_strncmp(data->current->options[0],
+			"exit", 4) != 0)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
-//TODO modif de pipefd
 void	start_exec(t_data *data, int len_command)
 {
-	int		i;
-	int		pipefd[4];
+	int	i;
+	int	pipefd[4];
 
 	data->exec->pid = malloc(sizeof(pid_t) * len_command);
 	if (!data->exec->pid)
