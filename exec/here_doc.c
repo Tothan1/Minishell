@@ -6,60 +6,148 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 11:48:13 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/09 22:16:30 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-//TODO CORRIGER TOUT
-
-void	exec_here_doc(t_data *data, char *all_input_user,
-		int *pipefd, int nb_command)
+char	*expender_here_doc(t_env *env, char *str)
 {
-	char	*input;
-	int		tmp;
+	int		i;
+	char	*expand;
+	char	*to_check;
 
-	//if (ft_strncmp(all_input_user, data->current->input,
-	//		ft_strlen(data->current->input)) == 0)
-	//{
-	//	free (all_input_user);
-//		all_input_user = ft_substr("", 0, 1);
-//	}
-	input = ft_strdup("here_doc.txt");
-	tmp = open(input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
-	if (data->current->input)
-		free(data->current->input);
-	data->current->input = input;
+	i = 0;
+	while (str[i] != '$')
+		i++;
+	expand = ft_substr(str, 0, i);
+	while (str[i])
+	{
+		if (str[i] == '$')
+		{
+			to_check = ft_substr(str, i + 1, ft_var_name_len(&str[i + 1]));
+			if (ft_if_expender(env, to_check))
+				expand = ft_str_append(ft_substr(expand, 0, strlen(expand)),
+						ft_strdup(find_in_env(env, to_check)->content));
+			free(to_check);
+			i += ft_var_name_len(&str[i + 1]) + 1;
+		}
+		else
+		{
+			expand = ft_str_append(expand, ft_substr(str, i, 1));
+			i++;
+		}
+	}
+	return (free(str), expand);
+}
+
+void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd,
+		int nb_command)
+{
+	int	tmp;
+	int	i;
+
+	i = 0;
+	while (data->current->delimiter[i + 1] != NULL)
+		i++;
+	get_next_line(-1);
+	if (is_delimiter(all_input_user, data->current->delimiter[i]))
+	{
+		free(all_input_user);
+		all_input_user = ft_substr("", 0, 1);
+	}
+	data->current->input = ft_strdup("here_doc.txt");
+	tmp = open(data->current->input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	ft_putstr_fd(all_input_user, tmp);
 	close(tmp);
 	free(all_input_user);
-	child_process(data, pipefd, nb_command, pipefd[3]);
+	if (data->current->options != NULL)
+		child_process(data, pipefd, nb_command, pipefd[3]);
+	else
+	{
+		free_all(data, "to_free");
+		exit(0);
+	}
 }
 
-void	main_here_doc(t_data *data, char *delimiter,
-		int *pipefd, int nb_command)
+int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
+		char *delimiter)
 {
-	char	*last_input_user;
-	char	*all_input_user;
-	char	*tmp;
+	char	*join3;
+	char	*join5;
+	char	*join;
+	char	*temp;
 
-	ft_putchar_fd('>', 0);
-	last_input_user = get_next_line(0);
-	all_input_user = ft_strdup(last_input_user);
-	while (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
+	if (g_status == 130)
+	{
+		free(all_input_user);
+		free_all(data, "to_free");
+		exit(130);
+	}
+	if (!last_input_user)
+	{
+		printf("\n");
+		temp = ft_itoa(data->nb_line);
+		join3 = ft_strjoin3("here-document at line ", temp,
+				" delimited by end-of-file (wanted `");
+		free(temp);
+		join = ft_strjoin(delimiter, "')");
+		join5 = ft_str_append(join3, join);
+		msg_error("warning", join5);
+		return (free(join5), 1);
+	}
+	return (0);
+}
+
+char	*fill_delimiter(t_data *data, char *delimiter, int i)
+{
+	char			*tmp;
+	char			*all_input_user;
+	char			*last_input_user;
+	
+	disable_echoctl();
+	all_input_user = ft_substr("", 0, 1);
+	last_input_user = ft_substr("", 0, 1);
+	while ((i = 0) || (!is_delimiter(last_input_user, delimiter)))
 	{
 		free(last_input_user);
 		ft_putchar_fd('>', 0);
 		last_input_user = get_next_line(0);
-		if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) != 0)
+		if (verif_signal(data, all_input_user, last_input_user, delimiter) == 1)
+			break ;
+		if (ft_strchr(last_input_user, '$') != NULL)
+			last_input_user = expender_here_doc(data->env, last_input_user);
+		if (!is_delimiter(last_input_user, delimiter))
 		{
 			tmp = all_input_user;
 			all_input_user = ft_strjoin(tmp, last_input_user);
 			free(tmp);
 		}
+		i++;
 	}
-	get_next_line(-1);
-	free(last_input_user);
+	return (free(last_input_user), all_input_user);
+}
+
+void	main_here_doc(t_data *data, char **delimiter, int *pipefd,
+		int nb_command)
+{
+	char	*all_input_user;
+	int		i;
+	int		enter_on_while;
+
+	i = 0;
+	set_signal_action(2);
+	while (delimiter[i] != NULL)
+	{
+		enter_on_while = 0;
+		all_input_user = fill_delimiter(data, delimiter[i], enter_on_while);
+		if (delimiter[i + 1] != NULL)
+		{
+			free(all_input_user);
+			all_input_user = NULL;
+		}
+		i++;
+	}
 	exec_here_doc(data, all_input_user, pipefd, nb_command);
 }

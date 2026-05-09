@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/02 11:06:19 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/09 22:16:38 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,19 @@
 void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
-
+	int enter;
+	int	saved_stdin = -1;
+	int	saved_stdout = -1;
+	
+	enter = data->exec->command_parent_in_here_doc;
 	msg_error = NULL;
+	if (enter == 1)
+	{
+		if (input != 0)
+			saved_stdin = dup(STDIN_FILENO);
+		if (output != 1)
+			saved_stdout = dup(STDOUT_FILENO);
+	}
 	if (input == -1 || output == -1)
 	{
 		if (input == -1)
@@ -25,58 +36,87 @@ void	manage_input_and_output(t_data *data, int input, int output)
 			msg_error = ft_strjoin("Minishell: ", data->current->output);
 		perror(msg_error);
 		free(msg_error);
-		free_all(data, "to_free");
-		ft_close(input, output);
+		ft_close(data, input, output);
 		exit(EXIT_FAILURE);
 	}
 	if (input != 0)
 		dup2(input, 0);
 	if (output != 1)
 		dup2(output, 1);
-	redirection_in_child_process(data);
-	ft_close(input, output);
+	if (!command_parent(data))
+		redirection_in_child_process(data);
+	else
+		redirection(data);
+	ft_close(data, input, output);
+	if (enter == 1)
+	{
+		if (saved_stdin != -1)
+		{
+			dup2(saved_stdin, STDIN_FILENO);
+			close(saved_stdin);
+		}
+		if (saved_stdout != -1)
+		{
+			dup2(saved_stdout, STDOUT_FILENO);
+			close(saved_stdout);
+		}
+		return;
+	}
 	exit(data->error_status);
 }
 
 void	child_process(t_data *data, int *pipefd, int nb_command,
 		int len_command)
 {
-	int	input;
-	int	output;
-
-	if (data->current->input != NULL && data->current->type_input == REDIR_IN)
-		input = open(data->current->input, O_RDONLY);
+	set_signal_action(1);
+	if (data->current->input != NULL)
+		data->exec->input = open(data->current->input, O_RDONLY);
 	else if (nb_command == 1)
 	{
-		input = 0;
+		data->exec->input = 0;
 		if (nb_command < len_command)
 			close(pipefd[0]);
 	}
 	else
-		input = pipefd[2];
+		data->exec->input = pipefd[2];
 	if (data->current->output != NULL)
 	{
 		if (data->current->type_output == APPEND)
-			output = open(data->current->output, O_WRONLY | O_APPEND);
+			data->exec->output = open(data->current->output,
+					O_WRONLY | O_APPEND);
 		else
-			output = open(data->current->output, O_WRONLY | O_TRUNC
-					| O_CREAT, 0644);
+			data->exec->output = open(data->current->output,
+					O_WRONLY | O_TRUNC | O_CREAT, 0644);
 	}
 	else if (nb_command == len_command)
-		output = 1;
+		data->exec->output = 1;
 	else
-		output = pipefd[1];
-	manage_input_and_output(data, input, output);
+		data->exec->output = pipefd[1];
+	manage_input_and_output(data, data->exec->input, data->exec->output);
 }
 
-
-//TODO ici, gerer les "heredoc only"
 void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 {
+	struct termios	saved_settings;
+
+	tcgetattr(STDIN_FILENO, &saved_settings);
+	data->exec->input = -1;
+	data->exec->output = -1;
+	data->exec->nb_command = i + 1;
+	data->exec->command_parent_in_here_doc = 0;
 	if (i < pipefd[3] - 1 && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
-	if (command_cd_export_or_unset(data) && pipefd[3] == 1)
+	data->exec->pipefd = pipefd;
+	if (data->current->type_input == HEREDOC)
+		set_signal_action(3);
+	if (data->current->type_input != HEREDOC && command_parent(data)
+		&& pipefd[3] == 1)
 		redirection(data);
+	else if (data->current->type_input == HEREDOC && command_parent(data))
+	{
+		data->exec->command_parent_in_here_doc = 1;
+		main_here_doc(data, data->current->delimiter, pipefd, i + 1);
+	}
 	else
 	{
 		pid[i] = fork();
@@ -84,46 +124,50 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			error_command(NULL, "Fork failed\n", 1);
 		if (pid[i] == 0)
 		{
-			set_signal_action(1);
 			if (data->current->type_input == HEREDOC)
-				main_here_doc(data, data->current->input, pipefd, i + 1);
+				main_here_doc(data, data->current->delimiter, pipefd, i + 1);
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
 		else
+		{
 			waitpid(pid[i], &data->error_status, 0);
+			tcsetattr(STDIN_FILENO, TCSANOW, &saved_settings);
+		}
 	}
 }
 
 void	error_status(t_data *data, int len_command)
 {
-	if (WIFSIGNALED(data->error_status))
+	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0],
+			"exit", 4) != 0)
 	{
-		if (len_command == 1 && !command_cd_export_or_unset(data)
+		if (len_command == 1 && !command_parent(data)
 			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
 			printf("Quit (core dumped)\n");
 		data->error_status = 128 + WTERMSIG(data->error_status);
 	}
-	else
+	else if (data->current->options && ft_strncmp(data->current->options[0],
+			"exit", 4) != 0)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
-//TODO modif de pipefd
 void	start_exec(t_data *data, int len_command)
 {
-	int		i;
-	int		pipefd[4];
+	int	i;
+	int	pipefd[4];
 
-	data->pid = malloc(sizeof(pid_t) * len_command);
-	if (!data->pid)
+	data->exec->pid = malloc(sizeof(pid_t) * len_command);
+	if (!data->exec->pid)
 		return ;
 	i = 0;
 	pipefd[2] = 0;
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
-		start_process(data, pipefd, i, data->pid);
+		start_process(data, pipefd, i, data->exec->pid);
+		error_status(data, len_command);
 		if (i < pipefd[3] - 1)
 			close(pipefd[1]);
 		if (i > 0)
@@ -131,10 +175,9 @@ void	start_exec(t_data *data, int len_command)
 		pipefd[2] = pipefd[0];
 		if (access("here_doc.txt", O_RDONLY) == 0)
 			unlink("here_doc.txt");
-		error_status(data, len_command);
 		data->current = data->current->next;
 		i++;
 	}
-	free(data->pid);
-	data->pid = NULL;
+	free(data->exec->pid);
+	data->exec->pid = NULL;
 }
