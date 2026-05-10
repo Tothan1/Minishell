@@ -6,12 +6,13 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/10 04:59:02 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/10 05:28:27 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
+//ajout des close de fin pour les enfant
 void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
@@ -23,10 +24,10 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	msg_error = NULL;
 	if (enter == 1)
 	{
-	if (input != 0)
-		data->exec->old_stdin = dup(STDIN_FILENO);
-	if (output != 1)
-		data->exec->old_stdout = dup(STDOUT_FILENO);
+		if (input != 0)
+			data->exec->old_stdin = dup(STDIN_FILENO);
+		if (output != 1)
+			data->exec->old_stdout = dup(STDOUT_FILENO);
 	}
 	if (input == -1 || output == -1)
 	{
@@ -62,6 +63,9 @@ void	manage_input_and_output(t_data *data, int input, int output)
 		}
 		return;
 	}
+	close(STDIN_FILENO);
+	close(STDOUT_FILENO);
+	close(STDERR_FILENO);
 	exit(data->error_status);
 }
 

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/10 03:38:41 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/10 05:19:36 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,7 +122,6 @@ int	main(int ac, char **av, char **envp)
 	{
 		initialise_on_while(&data, &env);
 		line = readline("Minishell> ");
-	//	printf("line%s\n", line);
 		data.nb_line++;
 		if (line == NULL)
 			ft_exit(data.old_error_status, line, &data, NULL);
