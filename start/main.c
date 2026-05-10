@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/09 18:18:23 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/10 03:38:41 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,8 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->error_status = 0;
 	data->old_error_status = 0;
 	data->nb_line = 0;
+	data->exec->old_stdin = 0;
+	data->exec->old_stdout = 0;
 }
 
 void	initialise_on_while(t_data *data, t_env **env)

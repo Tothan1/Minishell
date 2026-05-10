@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   struct.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 12:05:58 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/10 03:41:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,13 @@ typedef struct s_exec
 	int				nb_command;
 	int				input;
 	int				output;
-	int				old_fd_terminal;
+	int				old_stdout;
+	int				old_stdin;
 	int				*pipefd;
 	int				command_parent_in_here_doc;
 	pid_t			*pid;
 }					t_exec;
+
 typedef struct s_data
 {
 	t_input			*first;

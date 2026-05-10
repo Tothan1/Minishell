@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/10 01:16:00 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/10 04:59:02 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,18 @@
 void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
-	int enter;
-	int	saved_stdin = -1;
-	int	saved_stdout = -1;
-	
+	int		enter;
+
+	data->exec->old_stdin = -1;
+	data->exec->old_stdout = -1;
 	enter = data->exec->command_parent_in_here_doc;
 	msg_error = NULL;
 	if (enter == 1)
 	{
-		if (input != 0)
-			saved_stdin = dup(STDIN_FILENO);
-		if (output != 1)
-			saved_stdout = dup(STDOUT_FILENO);
+	if (input != 0)
+		data->exec->old_stdin = dup(STDIN_FILENO);
+	if (output != 1)
+		data->exec->old_stdout = dup(STDOUT_FILENO);
 	}
 	if (input == -1 || output == -1)
 	{
@@ -50,15 +50,15 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	ft_close(data, input, output);
 	if (enter == 1)
 	{
-		if (saved_stdin != -1)
+		if (data->exec->old_stdin != -1)
 		{
-			dup2(saved_stdin, STDIN_FILENO);
-			close(saved_stdin);
+			dup2(data->exec->old_stdin, STDIN_FILENO);
+			close(data->exec->old_stdin);
 		}
-		if (saved_stdout != -1)
+		if (data->exec->old_stdout != -1)
 		{
-			dup2(saved_stdout, STDOUT_FILENO);
-			close(saved_stdout);
+			dup2(data->exec->old_stdout, STDOUT_FILENO);
+			close(data->exec->old_stdout);
 		}
 		return;
 	}

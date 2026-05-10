@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 11:16:00 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/10 04:10:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,3 +55,6 @@ t_env	*lstfirst(t_env *lst);
 /*HERE_DOC*/
 void	main_here_doc(t_data *data, char **delimiter, int *pipefd,
 			int nb_command);
+int		ft_if_expender(t_env *env, char *to_check);
+int		is_delimiter(char *last_input_user, char *delimiter);
+void	disable_echoctl(void);
