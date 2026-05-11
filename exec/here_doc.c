@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 17:34:41 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 19:49:44 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,11 +84,13 @@ void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd,
 	ft_putstr_fd(all_input_user, tmp);
 	close(tmp);
 	free(all_input_user);
+	(void)nb_command;
+	// printf("nb_command1%d\n", data->exec->nb_command);
 	if (data->current->options != NULL)
-		child_process(data, pipefd, nb_command, pipefd[3]);
+		child_process(data, pipefd, data->exec->pipefd[3]);
 	else
 	{
-		free_all(data, "to_free");
+		ft_close(data, pipefd[0], pipefd[1]);
 		exit(0);
 	}
 }
@@ -177,6 +179,11 @@ void	main_here_doc(t_data *data, char **delimiter, int *pipefd,
 			all_input_user = NULL;
 		}
 		i++;
+	}
+	if(!data->current->options)
+	{
+		free(all_input_user);
+		all_input_user = ft_substr("", 0, 1);
 	}
 	exec_here_doc(data, all_input_user, pipefd, nb_command);
 }
