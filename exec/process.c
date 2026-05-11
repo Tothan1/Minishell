@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/11 19:40:14 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:44:53 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,22 +14,11 @@
 
 void	manage_input_and_output(t_data *data, int input, int output)
 {
-	char	*msg_error;
-	// int enter;
+	int	enter;
 
-	// enter = data->exec->command_parent_in_here_doc;
-	msg_error = NULL;
+	enter = data->exec->command_parent_in_here_doc;
 	if (input == -1 || output == -1)
-	{
-		if (input == -1)
-			msg_error = ft_strjoin("Minishell: ", data->current->input);
-		else if (output == -1)
-			msg_error = ft_strjoin("Minishell: ", data->current->output);
-		perror(msg_error);
-		free(msg_error);
-		ft_close(data, input, output);
-		exit(EXIT_FAILURE);
-	}
+		error_input_or_output(data, input, output);
 	if (input != 0)
 		dup2(input, 0);
 	if (output != 1)
@@ -39,17 +28,12 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	else
 		redirection(data);
 	ft_close(data, input, output);
-	// if (enter == 0)
-	// {
-	// 	printf("enter\n");
+	if (enter == 0)
 		exit(data->error_status);
-	// }
 }
 
-void	child_process(t_data *data, int *pipefd,
-		int len_command)
+void	child_process(t_data *data, int *pipefd, int len_command)
 {
-	len_command = pipefd[3];
 	set_signal_action(1);
 	if (data->current->input != NULL)
 		data->exec->input = open(data->current->input, O_RDONLY);
@@ -77,29 +61,27 @@ void	child_process(t_data *data, int *pipefd,
 	manage_input_and_output(data, data->exec->input, data->exec->output);
 }
 
-void	start_process(t_data *data, int *pipefd, pid_t *pid)
+void	start_process(t_data *data, int *pipefd, pid_t *pid, int len_command)
 {
 	struct termios	saved_settings;
 
 	tcgetattr(STDIN_FILENO, &saved_settings);
 	data->exec->input = -1;
 	data->exec->output = -1;
-	// data->exec->command_parent_in_here_doc = 0;
-	// if(data->exec->nb_command < pipefd[3])
-		// printf("enter pipe\n");
-	if (data->exec->nb_command < pipefd[3] && pipe(pipefd) == -1)
+	data->exec->command_parent_in_here_doc = 0;
+	if (data->exec->nb_command < len_command && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
 	data->exec->pipefd = pipefd;
 	if (data->current->type_input == HEREDOC)
 		set_signal_action(3);
 	if (data->current->type_input != HEREDOC && command_parent(data)
-		&& pipefd[3] == 1)
+		&& len_command == 1)
 		redirection(data);
-	// else if(data->current->type_input == HEREDOC && command_parent(data))
-	// {
-	// 	data->exec->command_parent_in_here_doc = 1;
-	// 	main_here_doc(data, data->current->delimiter, pipefd, i + 1);
-	// }
+	else if (data->current->type_input == HEREDOC && command_parent(data))
+	{
+		data->exec->command_parent_in_here_doc = 1;
+		main_here_doc(data, data->current->delimiter, pipefd, len_command);
+	}
 	else
 	{
 		pid[data->exec->nb_command - 1] = fork();
@@ -108,7 +90,8 @@ void	start_process(t_data *data, int *pipefd, pid_t *pid)
 		if (pid[data->exec->nb_command - 1] == 0)
 		{
 			if (data->current->type_input == HEREDOC)
-				main_here_doc(data, data->current->delimiter, pipefd, pipefd[3]);
+				main_here_doc(data, data->current->delimiter, pipefd,
+					len_command);
 			else
 				child_process(data, pipefd, data->exec->len_command);
 		}
@@ -120,38 +103,21 @@ void	start_process(t_data *data, int *pipefd, pid_t *pid)
 	}
 }
 
-void	error_status(t_data *data, int len_command)
-{
-	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0],
-			"exit", 4) != 0)
-	{
-		if (len_command == 1 && !command_parent(data)
-			&& WIFSIGNALED(data->error_status)
-			&& WTERMSIG(data->error_status) == SIGQUIT)
-			printf("Quit (core dumped)\n");
-		data->error_status = 128 + WTERMSIG(data->error_status);
-	}
-	else if (data->current->options && ft_strncmp(data->current->options[0],
-			"exit", 4) != 0)
-		data->error_status = WEXITSTATUS(data->error_status);
-}
-
 void	start_exec(t_data *data, int len_command)
 {
-	int	pipefd[4];
+	int	pipefd[3];
 
 	data->exec->len_command = len_command;
 	data->exec->pid = malloc(sizeof(pid_t) * len_command);
 	if (!data->exec->pid)
 		return ;
 	pipefd[2] = 0;
-	pipefd[3] = len_command;
 	data->exec->nb_command = 1;
 	while (data->exec->nb_command - 1 < len_command)
 	{
-		start_process(data, pipefd, data->exec->pid);
+		start_process(data, pipefd, data->exec->pid, len_command);
 		error_status(data, len_command);
-		if (data->exec->nb_command < pipefd[3])
+		if (data->exec->nb_command < len_command)
 			close(pipefd[1]);
 		if (data->exec->nb_command - 1 > 0)
 			close(pipefd[2]);
@@ -159,6 +125,7 @@ void	start_exec(t_data *data, int len_command)
 		data->current = data->current->next;
 		data->exec->nb_command++;
 	}
+	close(data->saved_stdin);
 	if (access("here_doc.txt", O_RDONLY) == 0)
 		unlink("here_doc.txt");
 	free(data->exec->pid);

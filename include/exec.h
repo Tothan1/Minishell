@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/11 18:57:01 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:02:56 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 /*UTILS*/
 int		command_parent(t_data *data);
 void	ft_close(t_data *data, int input, int ouput);
+void	error_input_or_output(t_data *data, int input, int output);
+void	error_status(t_data *data, int len_command);
 
 /*SIGNAL*/
 void	set_signal_action(int signal);

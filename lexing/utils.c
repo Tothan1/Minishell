@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:08:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/07 18:18:41 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 21:56:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,11 +54,6 @@ char	*ft_strcpy_d_quote(char *s)
 
 void	ft_nothing(int ac, char **av)
 {
-	// if(ac > 0)
-	// {
-	// 	if(isatty(STDOUT_FILENO))
-	// 		exit(0);
-	// }
 	(void)ac;
 	(void)av;
 }

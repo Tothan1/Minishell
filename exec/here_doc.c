@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/11 19:49:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:58:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int	is_delimiter(char *last_input_user, char *delimiter)
 }
 
 void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd,
-		int nb_command)
+		int len_command)
 {
 	int	tmp;
 	int	i;
@@ -84,13 +84,17 @@ void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd,
 	ft_putstr_fd(all_input_user, tmp);
 	close(tmp);
 	free(all_input_user);
-	(void)nb_command;
-	// printf("nb_command1%d\n", data->exec->nb_command);
 	if (data->current->options != NULL)
-		child_process(data, pipefd, data->exec->pipefd[3]);
+		child_process(data, pipefd, len_command);
 	else
 	{
-		ft_close(data, pipefd[0], pipefd[1]);
+		if(len_command > 1)
+			ft_close(data, pipefd[0], pipefd[1]);
+		else
+		{
+			close(data->saved_stdin);
+			free_all(data, "to_free");
+		}
 		exit(0);
 	}
 }
@@ -161,7 +165,7 @@ char	*fill_delimiter(t_data *data, char *delimiter, int i)
 }
 
 void	main_here_doc(t_data *data, char **delimiter, int *pipefd,
-		int nb_command)
+		int len_command)
 {
 	char	*all_input_user;
 	int		i;
@@ -185,5 +189,5 @@ void	main_here_doc(t_data *data, char **delimiter, int *pipefd,
 		free(all_input_user);
 		all_input_user = ft_substr("", 0, 1);
 	}
-	exec_here_doc(data, all_input_user, pipefd, nb_command);
+	exec_here_doc(data, all_input_user, pipefd, len_command);
 }
