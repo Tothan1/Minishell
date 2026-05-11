@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 17:26:07 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/11 21:49:28 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,12 +54,21 @@ void	command_cd(char *path, t_data *data)
 void	command_echo(t_input *input, char **print, t_data *data)
 {
 	int	j;
+	int	i;
 
 	j = 0;
-	if (input->options[1] && ft_strncmp(input->options[1], "-n", 2) == 0
-		&& ft_strlen(input->options[1]) == 2)
+	(void)input;
+	while (print[j])
 	{
-		data->new_line = 0;
+		i = 1;
+		if (print[j][0] != '-')
+			break ;
+		while (print[j][i] == 'n')
+			i++;
+		if (!print[j][i] && print[j][i - 1] == 'n')
+			data->new_line = 0;
+		else
+			break ;
 		j++;
 	}
 	while (print[j] != NULL)
