@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 12:28:13 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 17:46:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,7 @@ int	command_parent(t_data *data)
 
 void	ft_close(t_data *data, int input, int output)
 {
-
-	if(data->exec->command_parent_in_here_doc == 0)
+	if(data->exec->command_parent_in_here_doc && data->exec->command_parent_in_here_doc == 0)
 		free_all(data, "to_free");
 	if (input != -1)
 	{

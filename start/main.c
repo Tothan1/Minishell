@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/10 05:19:36 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/11 17:04:44 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,7 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->env = (*env);
 	data->first = NULL;
 	data->pwd = NULL;
+	data->exec->command_parent_in_here_doc = 1;
 	data->current = NULL;
 	data->exec->pid = NULL;
 	data->error_status = 0;

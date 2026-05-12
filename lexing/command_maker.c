@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command_maker.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 19:13:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 21:56:09 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ t_input	*ft_put_in_command(t_token *first)
 	t_redir	i;
 
 	curr = first;
-	cmd = ft_new_t_input();
+	cmd = ft_new_t_input();	
 	first_command = cmd;
 	while (curr)
 	{

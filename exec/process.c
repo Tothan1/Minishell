@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/10 05:28:27 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/11 17:27:26 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,10 @@
 void	manage_input_and_output(t_data *data, int input, int output)
 {
 	char	*msg_error;
-	int		enter;
 
 	data->exec->old_stdin = -1;
 	data->exec->old_stdout = -1;
-	enter = data->exec->command_parent_in_here_doc;
 	msg_error = NULL;
-	if (enter == 1)
-	{
-		if (input != 0)
-			data->exec->old_stdin = dup(STDIN_FILENO);
-		if (output != 1)
-			data->exec->old_stdout = dup(STDOUT_FILENO);
-	}
 	if (input == -1 || output == -1)
 	{
 		if (input == -1)
@@ -49,23 +40,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 	else
 		redirection(data);
 	ft_close(data, input, output);
-	if (enter == 1)
-	{
-		if (data->exec->old_stdin != -1)
-		{
-			dup2(data->exec->old_stdin, STDIN_FILENO);
-			close(data->exec->old_stdin);
-		}
-		if (data->exec->old_stdout != -1)
-		{
-			dup2(data->exec->old_stdout, STDOUT_FILENO);
-			close(data->exec->old_stdout);
-		}
-		return;
-	}
-	close(STDIN_FILENO);
-	close(STDOUT_FILENO);
-	close(STDERR_FILENO);
+	free_all(data, "to_free");
 	exit(data->error_status);
 }
 
@@ -128,8 +103,12 @@ void	start_process(t_data *data, int *pipefd, int i, pid_t *pid)
 			error_command(NULL, "Fork failed\n", 1);
 		if (pid[i] == 0)
 		{
+			if (data->prev_pwd)
+				free(data->prev_pwd);
 			if (data->current->type_input == HEREDOC)
+			{
 				main_here_doc(data, data->current->delimiter, pipefd, i + 1);
+			}
 			else
 				child_process(data, pipefd, i + 1, pipefd[3]);
 		}
@@ -170,6 +149,7 @@ void	start_exec(t_data *data, int len_command)
 	pipefd[3] = len_command;
 	while (i < pipefd[3])
 	{
+		data->prev_pwd = ft_strdup(data->pwd);
 		start_process(data, pipefd, i, data->exec->pid);
 		error_status(data, len_command);
 		if (i < pipefd[3] - 1)
@@ -177,10 +157,13 @@ void	start_exec(t_data *data, int len_command)
 		if (i > 0)
 			close(pipefd[2]);
 		pipefd[2] = pipefd[0];
-		if (access("here_doc.txt", O_RDONLY) == 0)
-			unlink("here_doc.txt");
+		data->prev_pwd = (ft_str_append(data->prev_pwd, ft_strdup("/here_doc.txt")));
+		if (access(data->prev_pwd, O_RDONLY) == 0)
+			unlink(data->prev_pwd);
 		data->current = data->current->next;
 		i++;
+		if (data->prev_pwd)
+			free(data->prev_pwd);
 	}
 	free(data->exec->pid);
 	data->exec->pid = NULL;

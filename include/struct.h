@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/10 03:41:18 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/11 16:10:02 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ typedef struct s_data
 	int				new_line;
 	char			*line;
 	char			*pwd;
+	char			*prev_pwd;
 	int				error_status;
 	int				old_error_status;
 	int				nb_line;

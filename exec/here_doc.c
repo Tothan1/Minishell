@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/10 04:38:51 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/11 19:05:02 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ char	*fill_delimiter(t_data *data, char *delimiter, int i)
 	char			*tmp;
 	char			*all_input_user;
 	char			*last_input_user;
-	
+
 	disable_echoctl();
 	all_input_user = ft_substr("", 0, 1);
 	last_input_user = ft_substr("", 0, 1);
