@@ -6,16 +6,15 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 12:53:28 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/11 18:50:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:45:09 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-
 int	lstsize_for_t_input(t_input *lst)
 {
-	int count;
+	int	count;
 
 	count = 0;
 	if (!lst)
@@ -24,11 +23,12 @@ int	lstsize_for_t_input(t_input *lst)
 		lst = lst->prev;
 	while (lst != NULL)
 	{
-			count++;
+		count++;
 		lst = lst->next;
 	}
 	return (count);
 }
+
 t_input	*lstlast2(t_input *lst)
 {
 	if (lst == NULL)

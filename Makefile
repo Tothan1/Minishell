@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/05/07 12:02:13 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/05/12 15:52:34 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,6 +36,8 @@ SRC =	$(D_START)exit.c\
 	$(D_EXEC)parsing.c\
 	$(D_EXEC)built_in_commands.c\
 	$(D_EXEC)error.c\
+	$(D_EXEC)here_doc2.c\
+	$(D_EXEC)signaux.c\
 	$(D_EXEC)process.c\
 	$(D_EXEC)process_utils.c\
 	$(D_EXEC)redirection.c\

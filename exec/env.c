@@ -6,25 +6,11 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/07 11:56:24 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 16:18:14 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-char	**env_empty(void)
-{
-	char	**envp;
-	char	cwd[PATH_MAX];
-
-	getcwd(cwd, sizeof(cwd));
-	envp = (char **)malloc(sizeof(char *) * (4));
-	envp[0] = ft_strjoin("PWD=", cwd);
-	envp[1] = "SHLVL=1";
-	envp[2] = ft_strjoin3("_=", cwd, "/./minishell");
-	envp[3] = NULL;
-	return (envp);
-}
 
 t_env	*find_in_env(t_env *env, char *to_find)
 {

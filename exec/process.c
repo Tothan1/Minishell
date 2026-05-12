@@ -6,13 +6,13 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 14:45:36 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:52:29 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	manage_input_and_output(t_data *data, int input, int output)
+void	end_exec(t_data *data, int input, int output)
 {
 	int	enter;
 
@@ -32,7 +32,7 @@ void	manage_input_and_output(t_data *data, int input, int output)
 		exit(data->error_status);
 }
 
-void	child_process(t_data *data, int *pipefd, int len_command)
+void	manage_input_and_output(t_data *data, int *pipefd, int len_command)
 {
 	set_signal_action(1);
 	if (data->current->input != NULL)
@@ -58,7 +58,27 @@ void	child_process(t_data *data, int *pipefd, int len_command)
 		data->exec->output = 1;
 	else
 		data->exec->output = pipefd[1];
-	manage_input_and_output(data, data->exec->input, data->exec->output);
+	end_exec(data, data->exec->input, data->exec->output);
+}
+
+void	child_process(t_data *data, int *pipefd, pid_t *pid,
+		struct termios saved_settings)
+{
+	pid[data->exec->nb_command - 1] = fork();
+	if (pid[data->exec->nb_command - 1] < 0)
+		error_command(NULL, "Fork failed\n", 1);
+	if (pid[data->exec->nb_command - 1] == 0)
+	{
+		if (data->current->type_input == HEREDOC)
+			main_here_doc(data, data->current->delimiter, pipefd);
+		else
+			manage_input_and_output(data, pipefd, data->exec->len_command);
+	}
+	else
+	{
+		waitpid(pid[data->exec->nb_command - 1], &data->error_status, 0);
+		tcsetattr(STDIN_FILENO, TCSANOW, &saved_settings);
+	}
 }
 
 void	start_process(t_data *data, int *pipefd, pid_t *pid, int len_command)
@@ -80,27 +100,10 @@ void	start_process(t_data *data, int *pipefd, pid_t *pid, int len_command)
 	else if (data->current->type_input == HEREDOC && command_parent(data))
 	{
 		data->exec->command_parent_in_here_doc = 1;
-		main_here_doc(data, data->current->delimiter, pipefd, len_command);
+		main_here_doc(data, data->current->delimiter, pipefd);
 	}
 	else
-	{
-		pid[data->exec->nb_command - 1] = fork();
-		if (pid[data->exec->nb_command - 1] < 0)
-			error_command(NULL, "Fork failed\n", 1);
-		if (pid[data->exec->nb_command - 1] == 0)
-		{
-			if (data->current->type_input == HEREDOC)
-				main_here_doc(data, data->current->delimiter, pipefd,
-					len_command);
-			else
-				child_process(data, pipefd, data->exec->len_command);
-		}
-		else
-		{
-			waitpid(pid[data->exec->nb_command - 1], &data->error_status, 0);
-			tcsetattr(STDIN_FILENO, TCSANOW, &saved_settings);
-		}
-	}
+		child_process(data, pipefd, pid, saved_settings);
 }
 
 void	start_exec(t_data *data, int len_command)
