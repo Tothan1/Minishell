@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/08 15:27:49 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:43:40 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	error_command(char *command, char *error, int nb_exit)
 void	error_exec(char *msg, int status, t_data *data)
 {
 	msg_error(data->current->options[0], msg);
-	if (data->exec->nb_command != data->exec->pipefd[3])
+	if (data->exec->nb_command != data->exec->len_command)
 		close(data->exec->pipefd[0]);
 	ft_close(data, data->exec->input, data->exec->output);
 	exit(status);

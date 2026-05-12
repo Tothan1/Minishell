@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/09 18:18:23 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 14:45:41 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,7 @@ void	initialise_on_while(t_data *data, t_env **env)
 		data->old_error_status = 130;
 	g_status = 1;
 	data->exec->pipefd = NULL;
+	data->saved_stdin = dup(STDIN_FILENO);
 }
 
 int	main(int ac, char **av, char **envp)
@@ -120,7 +121,6 @@ int	main(int ac, char **av, char **envp)
 	{
 		initialise_on_while(&data, &env);
 		line = readline("Minishell> ");
-	//	printf("line%s\n", line);
 		data.nb_line++;
 		if (line == NULL)
 			ft_exit(data.old_error_status, line, &data, NULL);

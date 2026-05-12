@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/09 12:05:58 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/11 22:53:24 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ typedef struct s_exec
 	int				nb_command;
 	int				input;
 	int				output;
-	int				old_fd_terminal;
+	int				len_command;
 	int				*pipefd;
 	int				command_parent_in_here_doc;
 	pid_t			*pid;
@@ -80,6 +80,7 @@ typedef struct s_data
 	int				new_line;
 	char			*line;
 	char			*pwd;
+	int 			saved_stdin;
 	int				error_status;
 	int				old_error_status;
 	int				nb_line;
