@@ -6,15 +6,11 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/11 22:58:08 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:45:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-// TODO cas ou : << EOF, pas de commande
-
-
 
 void	error_input_or_output(t_data *data, int input, int output)
 {
@@ -30,7 +26,6 @@ void	error_input_or_output(t_data *data, int input, int output)
 	ft_close(data, input, output);
 	exit(EXIT_FAILURE);
 }
-
 
 void	error_status(t_data *data, int len_command)
 {
