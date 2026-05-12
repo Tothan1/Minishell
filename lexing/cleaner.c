@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleaner.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 13:28:03 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 19:13:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:54:35 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,20 +36,18 @@ void	ft_free_t_input(t_input *cmd)
 		cmd = cmd->next;
 		if (tmp->options)
 			ft_free_tab(tmp->options);
+		tmp->options = NULL;
 		if (tmp->delimiter)
 			ft_free_tab(tmp->delimiter);
+		tmp->delimiter = NULL;
 		tmp->prev = NULL;
 		tmp->next = NULL;
 		if (tmp->input)
-		{
 			free(tmp->input);
-			tmp->input = NULL;
-		}
+		tmp->input = NULL;
 		if (tmp->output)
-		{
 			free(tmp->output);
-			tmp->output = NULL;
-		}
+		tmp->output = NULL;
 		free(tmp);
 	}
 }
