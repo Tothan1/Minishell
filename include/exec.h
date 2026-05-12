@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/10 04:10:51 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 20:00:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,16 @@
 /*UTILS*/
 int		command_parent(t_data *data);
 void	ft_close(t_data *data, int input, int ouput);
+void	error_input_or_output(t_data *data, int input, int output);
+void	error_status(t_data *data, int len_command);
 
 /*SIGNAL*/
 void	set_signal_action(int signal);
 
+/*PARSING*/
 int		parsing_export(char **verif, int j, t_data *data);
 void	parsing_exit(t_input *input, t_data *data);
+
 /*ENV*/
 char	**env_empty(void);
 void	build_or_add_env(char **envp, t_env **env, t_data *data);
@@ -33,7 +37,7 @@ void	error_exec(char *msg, int status, t_data *data);
 void	redirection(t_data *data);
 void	redirection_in_child_process(t_data *data);
 void	command_in_env(t_input *command, t_env *env, t_data *data);
-void	child_process(t_data *data, int *pipefd, int nb_c, int len_c);
+void	manage_input_and_output(t_data *data, int *pipefd, int len_command);
 void	start_exec(t_data *data, int len_command);
 
 /*built_in_commands*/
@@ -53,8 +57,6 @@ t_env	*lstlast(t_env *lst);
 t_env	*lstfirst(t_env *lst);
 
 /*HERE_DOC*/
-void	main_here_doc(t_data *data, char **delimiter, int *pipefd,
-			int nb_command);
-int		ft_if_expender(t_env *env, char *to_check);
-int		is_delimiter(char *last_input_user, char *delimiter);
-void	disable_echoctl(void);
+void	main_here_doc(t_data *data, char **delimiter, int *pipefd);
+void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd);
+char	*expender_here_doc(t_env *env, char *str, int i);

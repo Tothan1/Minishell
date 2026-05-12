@@ -6,13 +6,12 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/11 16:53:47 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 19:59:51 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-// TODO added if condition
 void	redirection_in_child_process(t_data *data)
 {
 	int	nothing;
@@ -55,5 +54,4 @@ void	redirection(t_data *data)
 	else if (ft_strncmp(data->current->options[0], "exit", 4) == 0
 		&& ft_strlen(data->current->options[0]) == 4)
 		parsing_exit(data->current, data);
-	
 }

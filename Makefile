@@ -6,7 +6,7 @@
 #    By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/05/10 04:11:10 by lverschu         ###   ########.fr        #
+#    Updated: 2026/05/12 19:55:49 by lverschu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,6 +36,8 @@ SRC =	$(D_START)exit.c\
 	$(D_EXEC)parsing.c\
 	$(D_EXEC)built_in_commands.c\
 	$(D_EXEC)error.c\
+	$(D_EXEC)here_doc2.c\
+	$(D_EXEC)signaux.c\
 	$(D_EXEC)process.c\
 	$(D_EXEC)process_utils.c\
 	$(D_EXEC)redirection.c\

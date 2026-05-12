@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/11 16:18:38 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 20:01:34 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,10 +50,12 @@ void	ft_exit(long status, char *line, t_data *data, char *error)
 {
 	char	*join;
 
-	if(data->exec->pipefd && data->exec->pipefd[3]>1)
-		return;
+	if (data->exec->pipefd && data->exec->len_command > 1)
+		return ;
 	free(line);
 	rl_clear_history();
+	close(data->saved_stdin);
+	close(0);
 	write(1, "exit\n", 5);
 	if (error)
 	{
