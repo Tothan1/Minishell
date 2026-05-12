@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:50:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 19:13:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 21:55:20 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,8 @@ static t_input	*ft_cmd_add_redir(t_token *token, t_input *cmd, t_redir i)
 		if (!cmd->output)
 			return (NULL);
 		cmd->type_output = i;
-		ft_fd_creat(cmd->output);
+		if (ft_fd_creat(cmd->output) == -1)
+			msg_error("open", "Failed to create file");
 	}
 	else if (i == REDIR_IN)
 	{

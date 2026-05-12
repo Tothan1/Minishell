@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 15:45:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 21:21:31 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void	error_input_or_output(t_data *data, int input, int output)
 		msg_error = ft_strjoin("Minishell: ", data->current->input);
 	else if (output == -1)
 		msg_error = ft_strjoin("Minishell: ", data->current->output);
+	if (!msg_error)
+		return ;
 	perror(msg_error);
 	free(msg_error);
 	ft_close(data, input, output);
@@ -72,7 +74,6 @@ void	ft_close(t_data *data, int input, int output)
 		if (output != 1)
 			close(1);
 	}
-	close(data->saved_stdin);
 	if (data->exec->command_parent_in_here_doc == 0)
 		free_all(data, "to_free");
 	else

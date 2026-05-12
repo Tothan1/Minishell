@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 15:53:11 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 20:27:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ void	start_process(t_data *data, int *pipefd, pid_t *pid, int len_command)
 	else if (data->current->type_input == HEREDOC && command_parent(data))
 	{
 		data->exec->command_parent_in_here_doc = 1;
+		data->saved_stdin = dup(STDIN_FILENO);
 		main_here_doc(data, data->current->delimiter, pipefd);
 	}
 	else
@@ -128,7 +129,6 @@ void	start_exec(t_data *data, int len_command)
 		data->current = data->current->next;
 		data->exec->nb_command++;
 	}
-	close(data->saved_stdin);
 	if (access("here_doc.txt", O_RDONLY) == 0)
 		unlink("here_doc.txt");
 	free(data->exec->pid);

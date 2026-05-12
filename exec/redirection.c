@@ -6,11 +6,17 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 16:17:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 22:15:49 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+void	command_pwd(char *pwd)
+{
+	if (pwd)
+		printf("%s", pwd);
+}
 
 void	redirection_in_child_process(t_data *data)
 {
@@ -27,7 +33,7 @@ void	redirection_in_child_process(t_data *data)
 		print_env(data->env);
 	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0
 		&& ft_strlen(data->current->options[0]) == 3)
-		printf("%s", data->pwd);
+		command_pwd(data->pwd);
 	else if (command_parent(data))
 		redirection(data);
 	else if (ft_strlen(data->current->options[0]) == 1

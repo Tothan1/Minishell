@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 15:43:39 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 21:47:05 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 void	update_pwd_oldpwd_in_env(t_data *data)
 {
 	char	new_cwd[PATH_MAX];
+	char	**split;
+	char	*join;
 
 	if (find_in_env(data->env, "OLDPWD") != NULL)
 	{
@@ -27,6 +29,16 @@ void	update_pwd_oldpwd_in_env(t_data *data)
 		free(find_in_env(data->env, "PWD")->content);
 		find_in_env(data->env, "PWD")->content = ft_strdup(new_cwd);
 	}
+	else
+	{
+		join = ft_strjoin("PWD=", new_cwd);
+		if (!join)
+			return ;
+		split = ft_split(join, '\0');
+		free(join);
+		build_or_add_env(split, &data->env, data);
+		ft_free_tab(split);
+	}
 }
 
 void	command_cd(char *path, t_data *data)
@@ -34,6 +46,8 @@ void	command_cd(char *path, t_data *data)
 	char	*join;
 
 	join = ft_strjoin("cd: ", path);
+	if (!join)
+		return ;
 	if (path == NULL || (path[0] == '~' && path[1] == '\0'))
 	{
 		if (find_in_env(data->env, "HOME") != NULL)

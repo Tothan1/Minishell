@@ -6,13 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/12 16:23:29 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 22:08:17 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-int	g_status = 0;
+int		g_status = 0;
 
 void	initialise_main(t_data *data, t_env **env, char **envp)
 {
@@ -44,8 +44,10 @@ void	initialise_on_while(t_data *data, t_env **env)
 	if (data->pwd)
 		free(data->pwd);
 	data->new_line = 1;
-	getcwd(cwd, sizeof(cwd));
-	data->pwd = ft_strdup(cwd);
+	if (!getcwd(cwd, sizeof(cwd)))
+		data->pwd = NULL;
+	else
+		data->pwd = ft_strdup(cwd);
 	data->error_status = 0;
 	(*env) = data->env;
 	set_signal_action(0);
@@ -53,7 +55,6 @@ void	initialise_on_while(t_data *data, t_env **env)
 		data->old_error_status = 130;
 	g_status = 1;
 	data->exec->pipefd = NULL;
-	data->saved_stdin = dup(STDIN_FILENO);
 }
 
 int	main(int ac, char **av, char **envp)

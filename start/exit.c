@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/11 22:46:10 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 22:30:57 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,8 @@ void	free_all(t_data *data, char *to_free)
 	if (to_free)
 		ft_free_t_input(data->first);
 	free_env(data->env);
-	free(data->pwd);
+	if (data->pwd)
+		free(data->pwd);
 	if (data->exec->pid)
 		free(data->exec->pid);
 	if (to_free)
@@ -53,12 +54,13 @@ void	ft_exit(long status, char *line, t_data *data, char *error)
 		return ;
 	free(line);
 	rl_clear_history();
-	close(data->saved_stdin);
 	close(0);
 	write(1, "exit\n", 5);
 	if (error)
 	{
 		join = ft_strjoin(error, ": numeric argument required");
+		if (!join)
+			return ;
 		msg_error("exit", join);
 		free(join);
 	}
