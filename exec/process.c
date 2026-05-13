@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 19:59:14 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:39:48 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void	manage_input_and_output(t_data *data, int *pipefd, int len_command)
 	{
 		data->exec->input = 0;
 		if (data->exec->nb_command < len_command)
-			close(pipefd[0]);
+			ft_one_fd_close(&pipefd[0]);
 	}
 	else
 		data->exec->input = pipefd[2];
@@ -52,7 +52,7 @@ void	manage_input_and_output(t_data *data, int *pipefd, int len_command)
 					O_WRONLY | O_APPEND);
 		else
 			data->exec->output = open(data->current->output,
-					O_WRONLY | O_TRUNC | O_CREAT, 0644);
+					O_WRONLY | O_TRUNC, 0644);
 	}
 	else if (data->exec->nb_command == len_command)
 		data->exec->output = 1;

@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/12 20:01:34 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 13:25:27 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ void	free_all(t_data *data, char *to_free)
 		data->exec->pid = NULL;
 }
 
-//ajout des closes de fin pour le parent
 void	ft_exit(long status, char *line, t_data *data, char *error)
 {
 	char	*join;
@@ -64,8 +63,5 @@ void	ft_exit(long status, char *line, t_data *data, char *error)
 		free(join);
 	}
 	free_all(data, "to free");
-	close(STDIN_FILENO);
-	close(STDOUT_FILENO);
-	close(STDERR_FILENO);
 	exit(status);
 }

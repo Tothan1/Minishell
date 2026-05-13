@@ -6,11 +6,17 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 19:56:56 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:41:24 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+void	ft_one_fd_close(int *fd)
+{
+	close(*fd);
+	(*fd) = -1;
+}
 
 void	error_input_or_output(t_data *data, int input, int output)
 {
@@ -58,6 +64,11 @@ int	command_parent(t_data *data)
 
 void	ft_close(t_data *data, int input, int output)
 {
+	if (data->exec->pipefd[0] != -1)
+	{
+		close(data->exec->pipefd[0]);
+		data->exec->pipefd[0] = -1;
+	}
 	if (input != -1)
 	{
 		if (input != 0)

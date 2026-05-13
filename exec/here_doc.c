@@ -6,24 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 19:56:42 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 21:37:05 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-int	is_delimiter(char *last_input_user, char *delimiter)
-{
-	if (ft_strncmp(last_input_user, delimiter, ft_strlen(delimiter)) == 0)
-	{
-		if (ft_strlen(delimiter) == ft_strlen(last_input_user) - 1)
-			return (1);
-		else
-			return (0);
-	}
-	else
-		return (0);
-}
 
 int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 		char *delimiter)
@@ -53,15 +40,6 @@ int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 		return (free(join5), 1);
 	}
 	return (0);
-}
-
-void	disable_echoctl(void)
-{
-	struct termios	new_settings;
-
-	tcgetattr(STDIN_FILENO, &new_settings);
-	new_settings.c_lflag &= ~ECHOCTL;
-	tcsetattr(STDIN_FILENO, TCSANOW, &new_settings);
 }
 
 char	*fill_delimiter(t_data *data, char *delimiter, int i)
