@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:52:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/12 22:30:57 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 13:37:34 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,10 @@ void	ft_exit(long status, char *line, t_data *data, char *error)
 	char	*join;
 
 	if (data->exec->pipefd && data->exec->len_command > 1)
+	{
+		data->error_status = status;
 		return ;
+	}
 	free(line);
 	rl_clear_history();
 	close(0);

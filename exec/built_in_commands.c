@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 22:33:32 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:17:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ void	command_cd(char *path, t_data *data)
 		data->error_status = 1;
 		msg_error(join, "No such file or directory");
 	}
+	else if (!data->pwd)
+		msg_error(NULL, ": current directory does not exist");
 	else
 		update_pwd_oldpwd_in_env(data);
 	free(join);
