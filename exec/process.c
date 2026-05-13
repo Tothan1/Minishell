@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 15:24:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 17:44:17 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ void	start_process(t_data *data, int *pipefd, pid_t *pid, int len_command)
 	data->exec->command_parent_in_here_doc = 0;
 	if (data->exec->nb_command < len_command && pipe(pipefd) == -1)
 		error_command(NULL, "Pipe failed\n", 1);
+	printf("pipefd[0] = %d | pipefd[1] = %d | pipefd[2] = %d |\n", pipefd[0], pipefd[1], pipefd[2]);
 	data->exec->pipefd = pipefd;
 	if (data->current->type_input == HEREDOC)
 		set_signal_action(3);
@@ -111,6 +112,8 @@ void	start_exec(t_data *data, int len_command)
 {
 	int	pipefd[3];
 
+	pipefd[0] = -1;
+	pipefd[1] = -1;
 	data->exec->len_command = len_command;
 	data->exec->pid = malloc(sizeof(pid_t) * len_command);
 	if (!data->exec->pid)
@@ -122,7 +125,7 @@ void	start_exec(t_data *data, int len_command)
 		start_process(data, pipefd, data->exec->pid, len_command);
 		error_status(data, len_command);
 		if (data->exec->nb_command < len_command)
-			close(pipefd[1]);
+			ft_one_fd_close(&pipefd[1]);
 		if (data->exec->nb_command - 1 > 0)
 			close(pipefd[2]);
 		pipefd[2] = pipefd[0];

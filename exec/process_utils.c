@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 15:24:22 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 17:32:54 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,25 +65,28 @@ int	command_parent(t_data *data)
 
 void	ft_close(t_data *data, int input, int output)
 {
-	if (data->exec->pipefd[0] != -1)
+	int	temp;
+//	int	temp2;
+	int	temp3;
+
+	(void)input;
+	(void)output;
+	if (data->exec->len_command > 1)
 	{
-		close(data->exec->pipefd[0]);
-		data->exec->pipefd[0] = -1;
+		temp = data->exec->pipefd[0];
+//		temp2 = data->exec->pipefd[1];
+		temp3 = data->exec->pipefd[2];
+		if (data->exec->pipefd[0] != -1)
+			ft_one_fd_close(&data->exec->pipefd[0]);
+		if (data->exec->pipefd[1] != -1)
+			ft_one_fd_close(&data->exec->pipefd[1]);
+		if (data->exec->pipefd[2] != -1 && temp != data->exec->pipefd[2])
+			ft_one_fd_close(&data->exec->pipefd[2]);
 	}
-	if (input != -1)
-	{
-		if (input != 0)
-			close(input);
-		if (input != 0)
-			close(0);
-	}
-	if (output != -1)
-	{
-		if (output != 1)
-			close(output);
-		if (output != 1)
-			close(1);
-	}
+//	if (data->exec->pipefd[1] != 1 && temp2 != 1)
+//		close(1);
+	if (data->exec->pipefd[2] != 0 && temp3 != 0)
+		close(0);
 	if (data->exec->command_parent_in_here_doc == 0)
 		free_all(data, "to_free");
 	else
