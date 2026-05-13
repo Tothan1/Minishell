@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 13:47:11 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 15:02:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/07 11:21:07 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	ft_isspace(char c)
 	return (0);
 }
 
-int ft_atoi(const char *str)
+int	ft_atoi(const char *str)
 {
 	int	i;
 	int	signe;
@@ -28,9 +28,9 @@ int ft_atoi(const char *str)
 	i = 0;
 	signe = 1;
 	nombre = 0;
-	while (ft_isspace (str[i]))
+	while (ft_isspace(str[i]))
 		i++;
-	if (str[i] == '-' || str[i] == '+' )
+	if (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')
 			signe *= -1;
@@ -47,9 +47,10 @@ int ft_atoi(const char *str)
 
 /* #include <stdlib.h>
 #include <stdio.h>
+
 int main ( void ){
-    char str[]="9223372036854775808";
-    printf("%lld", ft_atoi(str));
+	char str[]="9223372036854775808";
+	printf("%lld", ft_atoi(str));
 //     printf("%d", atoi(str));
-    return(0);
+	return(0);
 } */

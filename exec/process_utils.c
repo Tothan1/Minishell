@@ -6,15 +6,45 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 18:18:43 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 13:35:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-//TODO cas ou : << EOF, pas de commande
+void	error_input_or_output(t_data *data, int input, int output)
+{
+	char	*msg_error;
 
-int	command_cd_export_or_unset(t_data *data)
+	msg_error = NULL;
+	if (input == -1)
+		msg_error = ft_strjoin("Minishell: ", data->current->input);
+	else if (output == -1)
+		msg_error = ft_strjoin("Minishell: ", data->current->output);
+	if (!msg_error)
+		return ;
+	perror(msg_error);
+	free(msg_error);
+	ft_close(data, input, output);
+	exit(EXIT_FAILURE);
+}
+
+void	error_status(t_data *data, int len_command)
+{
+	if (WIFSIGNALED(data->error_status) && ft_strncmp(data->current->options[0],
+			"exit", 4) != 0)
+	{
+		if (len_command == 1 && !command_parent(data)
+			&& WIFSIGNALED(data->error_status)
+			&& WTERMSIG(data->error_status) == SIGQUIT)
+			printf("Quit (core dumped)\n");
+		data->error_status = 128 + WTERMSIG(data->error_status);
+	}
+	else if (data->current->options)
+		data->error_status = WEXITSTATUS(data->error_status);
+}
+
+int	command_parent(t_data *data)
 {
 	if (!data->current->options)
 		return (0);
@@ -27,7 +57,7 @@ int	command_cd_export_or_unset(t_data *data)
 		return (0);
 }
 
-void	ft_close(int input, int output)
+void	ft_close(t_data *data, int input, int output)
 {
 	if (input != -1)
 	{
@@ -43,4 +73,8 @@ void	ft_close(int input, int output)
 		if (output != 1)
 			close(1);
 	}
+	if (data->exec->command_parent_in_here_doc == 0)
+		free_all(data, "to_free");
+	else
+		dup2(data->saved_stdin, STDIN_FILENO);
 }

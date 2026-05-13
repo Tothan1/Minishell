@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command_helper.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 15:27:52 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 19:07:17 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 22:06:50 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,15 @@ t_input	*cmdhlp_pipe(t_input *cmd)
 	return (cmd->next);
 }
 
-void	ft_fd_creat(char *output)
+int	ft_fd_creat(char *output)
 {
 	int	fd;
 
 	fd = open(output, O_CREAT, 0644);
+	if (fd == -1)
+		return (-1);
 	close(fd);
+	return (0);
 }
 
 char	**ez_init(char *value)

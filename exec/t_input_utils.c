@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   t_input_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/27 12:53:28 by lverschu          #+#    #+#             */
-/*   Updated: 2026/04/27 13:49:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:45:09 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,19 @@
 
 int	lstsize_for_t_input(t_input *lst)
 {
-	int	i;
+	int	count;
 
-	i = 0;
+	count = 0;
 	if (!lst)
-		return (i);
+		return (count);
 	while (lst->prev != NULL)
 		lst = lst->prev;
 	while (lst != NULL)
 	{
-		i++;
+		count++;
 		lst = lst->next;
 	}
-	return (i);
+	return (count);
 }
 
 t_input	*lstlast2(t_input *lst)

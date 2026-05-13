@@ -6,11 +6,34 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/05 19:13:35 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:57:22 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+char	**env_empty(void)
+{
+	char	**envp;
+	char	cwd[PATH_MAX];
+
+	getcwd(cwd, sizeof(cwd));
+	envp = (char **)malloc(sizeof(char *) * (4));
+	if (envp)
+		return (NULL);
+	envp[0] = ft_strjoin("PWD=", cwd);
+	if (!envp[0])
+		return (NULL);
+	envp[1] = "SHLVL=1";
+	envp[2] = ft_strjoin3("_=", cwd, "/./minishell");
+	if (!envp[2])
+	{
+		free(envp[0]);
+		return (NULL);
+	}
+	envp[3] = NULL;
+	return (envp);
+}
 
 void	msg_error(char *command, char *error)
 {
@@ -18,10 +41,20 @@ void	msg_error(char *command, char *error)
 	char	*msg_command;
 
 	msg_command = ft_strjoin(command, ": ");
+	if (!msg_command)
+		return ;
 	if (command != NULL)
+	{
 		msg_global = ft_strjoin3("Minishell: ", msg_command, error);
+		if (!msg_global)
+			return ;
+	}
 	else
+	{
 		msg_global = ft_strjoin("Minishell ", error);
+		if (!msg_global)
+			return ;
+	}
 	ft_putstr_fd(msg_global, 2);
 	ft_putstr_fd("\n", 2);
 	free(msg_global);
@@ -37,9 +70,8 @@ void	error_command(char *command, char *error, int nb_exit)
 void	error_exec(char *msg, int status, t_data *data)
 {
 	msg_error(data->current->options[0], msg);
-	ft_close(data->exec->input, data->exec->output);
-	if(data->exec->nb_command != data->exec->pipefd[3])
+	if (data->exec->nb_command != data->exec->len_command)
 		close(data->exec->pipefd[0]);
-	free_all(data, "to free");
+	ft_close(data, data->exec->input, data->exec->output);
 	exit(status);
 }

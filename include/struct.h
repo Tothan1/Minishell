@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:33:34 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/04 18:00:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 16:15:03 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,9 @@ typedef struct s_exec
 	int				nb_command;
 	int				input;
 	int				output;
+	int				len_command;
 	int				*pipefd;
+	int				command_parent_in_here_doc;
 	pid_t			*pid;
 }					t_exec;
 typedef struct s_data
@@ -78,14 +80,16 @@ typedef struct s_data
 	int				new_line;
 	char			*line;
 	char			*pwd;
+	int				saved_stdin;
 	int				error_status;
 	int				old_error_status;
+	int				nb_line;
 }					t_data;
 
 #endif
 
-// en bouclant dans l'env si elle n'y est pas alors regarder 
-//si elle fait partie de celle-la:
+// en bouclant dans l'env si elle n'y est pas alors regarder
+// si elle fait partie de celle-la:
 
 // echo with option -n
 // cd with only a relative or absolute path
@@ -100,6 +104,6 @@ typedef struct s_data
 // 3 - verif si l input existe,
 
 // test.txt < ls | wc -w > test.txt
-// access(path, option ) pour determiner si c est un 
-//fichier ou commande
+// access(path, option ) pour determiner si c est un
+// fichier ou commande
 // t_input[0]		t_input[1]

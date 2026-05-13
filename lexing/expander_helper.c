@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander_helper.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 15:08:49 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 15:24:01 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 21:47:22 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,10 @@ char	*exphlp_quoted(char *line, int *line_where, char *content, t_env *env)
 	}
 	to_free = content;
 	content = ft_strjoin(content, truc->content);
+	if (!content)
+		return (free(to_free), free(truc->content), NULL);
 	if (truc->index == -1)
-		free (truc);
+		free(truc);
 	free(to_free);
 	(*line_where) += ft_var_name_len(&line[*line_where]);
 	return (content);
@@ -44,6 +46,8 @@ char	*exphlp_quoted_nodollar(char *line, int *line_where, char *content)
 
 	to_free = ft_substr(line, *line_where, 1);
 	tmp = ft_strjoin(content, to_free);
+	if (!tmp)
+		return (free(to_free), free(content), NULL);
 	free(to_free);
 	free(content);
 	content = tmp;

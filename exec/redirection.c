@@ -6,18 +6,31 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/06 16:20:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:17:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-// TODO added if condition
+int	command_pwd(char *pwd)
+{
+	if (pwd)
+	{
+		printf("%s", pwd);
+		return (1);
+	}
+	else
+	{
+		msg_error(NULL, ": current directory does not exist");
+		return (0);
+	}
+}
+
 void	redirection_in_child_process(t_data *data)
 {
-	int condition;
+	int	nothing;
 
-	condition = 1;
+	nothing = 1;
 	if (!data->current->options)
 		ft_nothing(0, NULL);
 	else if (ft_strncmp(data->current->options[0], "echo", 4) == 0
@@ -28,18 +41,17 @@ void	redirection_in_child_process(t_data *data)
 		print_env(data->env);
 	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0
 		&& ft_strlen(data->current->options[0]) == 3)
-		printf("%s", data->pwd);
-	else if (command_cd_export_or_unset(data))
+		nothing = command_pwd(data->pwd);
+	else if (command_parent(data))
 		redirection(data);
 	else if (ft_strlen(data->current->options[0]) == 1
 		&& (ft_strncmp(data->current->options[0], ":", 1) == 0
 			|| ft_strncmp(data->current->options[0], "!", 1) == 0))
-		condition = 0;
+		nothing = 0;
 	else
 		command_in_env(data->current, data->env, data);
-	if (!command_cd_export_or_unset(data) && data->new_line == 1 && condition == 1)
+	if (!command_parent(data) && data->new_line == 1 && nothing == 1)
 		printf("\n");
-	free_all(data, "to_free");
 }
 
 void	redirection(t_data *data)

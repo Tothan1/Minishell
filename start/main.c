@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 15:09:29 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 19:10:47 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/12 22:34:10 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,49 +14,13 @@
 
 int		g_status = 0;
 
-void	sigint_handler(int signal)
-{
-	int	status;
-
-	status = 0;
-	if (signal == SIGINT)
-		status = 130;
-	if (g_status == 0)
-	{
-		printf("\n");
-		g_status = status;
-		return ;
-	}
-	printf("\n");
-	rl_on_new_line();
-	rl_replace_line("", 0);
-	rl_redisplay();
-	g_status = status;
-}
-
-void	set_signal_action(int signal)
-{
-	struct sigaction	act;
-	struct sigaction	act_sigint;
-
-	ft_memset(&act, 0, sizeof(act));
-	ft_memset(&act_sigint, 0, sizeof(act_sigint));
-	if (signal == 0)
-		act.sa_handler = SIG_IGN;
-	else
-		act.sa_handler = SIG_DFL;
-	act_sigint.sa_handler = sigint_handler;
-	sigaction(SIGQUIT, &act, NULL);
-	sigaction(SIGINT, &act_sigint, NULL);
-}
-
 void	initialise_main(t_data *data, t_env **env, char **envp)
 {
-	t_exec* exec;
+	t_exec	*exec;
 
 	exec = malloc(sizeof(t_exec));
 	if (!exec)
-		return;
+		return ;
 	if (!envp[0])
 		envp = env_empty();
 	build_or_add_env(envp, &(*env), data);
@@ -69,6 +33,7 @@ void	initialise_main(t_data *data, t_env **env, char **envp)
 	data->exec->pid = NULL;
 	data->error_status = 0;
 	data->old_error_status = 0;
+	data->nb_line = 0;
 }
 
 void	initialise_on_while(t_data *data, t_env **env)
@@ -76,17 +41,20 @@ void	initialise_on_while(t_data *data, t_env **env)
 	char	cwd[PATH_MAX];
 
 	data->old_error_status = data->error_status;
-	if(data->pwd)
+	if (data->pwd)
 		free(data->pwd);
 	data->new_line = 1;
-	getcwd(cwd, sizeof(cwd));
-	data->pwd = ft_strdup(cwd);
+	if (!getcwd(cwd, sizeof(cwd)))
+		data->pwd = NULL;
+	else
+		data->pwd = ft_strdup(cwd);
 	data->error_status = 0;
 	(*env) = data->env;
 	set_signal_action(0);
 	if (g_status == 130)
-			data->old_error_status = 130;
+		data->old_error_status = 130;
 	g_status = 1;
+	data->exec->pipefd = NULL;
 }
 
 int	main(int ac, char **av, char **envp)
@@ -102,6 +70,7 @@ int	main(int ac, char **av, char **envp)
 	{
 		initialise_on_while(&data, &env);
 		line = readline("Minishell> ");
+		data.nb_line++;
 		if (line == NULL)
 			ft_exit(data.old_error_status, line, &data, NULL);
 		if (g_status == 130)
@@ -114,4 +83,3 @@ int	main(int ac, char **av, char **envp)
 	}
 	return (0);
 }
-

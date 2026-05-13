@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   liste_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 20:13:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/27 12:54:32 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 15:44:58 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,12 +64,3 @@ t_env	*lstlast(t_env *lst)
 		lst = lst->next;
 	return (lst);
 }
-
-/* t_env	*lstfirst(t_env *lst)
-{
-	if (lst == NULL)
-		return (NULL);
-	while (lst->previous != NULL)
-		lst = lst->previous;
-	return (lst);
-} */
