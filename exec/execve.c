@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:46:46 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/11 16:56:25 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:24:10 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ char	**struct_to_array(t_env *env)
 	while (a < len)
 	{
 		envp[a] = ft_strjoin3(env->title, "=", env->content);
+		if (!envp[a])
+			return (ft_free_tab(envp), NULL);
 		a++;
 		env = env->next;
 	}
@@ -77,7 +79,7 @@ void	command_in_env(t_input *command, t_env *env, t_data *data)
 		error_exec("No such file or directory", 127, data);
 	}
 	path = ft_split(find_in_env(env, "PATH")->content, ':');
-	while (path[nb_tab_path] != NULL)
+	while (path[nb_tab_path] != NULL && ft_strlen(command->options[0]) > 0)
 	{
 		full_path = ft_strjoin3(path[nb_tab_path], "/", command->options[0]);
 		exec_command(full_path, envp, data, full_path);

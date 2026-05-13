@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 16:18:18 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:57:22 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,18 @@ char	**env_empty(void)
 
 	getcwd(cwd, sizeof(cwd));
 	envp = (char **)malloc(sizeof(char *) * (4));
+	if (envp)
+		return (NULL);
 	envp[0] = ft_strjoin("PWD=", cwd);
+	if (!envp[0])
+		return (NULL);
 	envp[1] = "SHLVL=1";
 	envp[2] = ft_strjoin3("_=", cwd, "/./minishell");
+	if (!envp[2])
+	{
+		free(envp[0]);
+		return (NULL);
+	}
 	envp[3] = NULL;
 	return (envp);
 }
@@ -32,10 +41,20 @@ void	msg_error(char *command, char *error)
 	char	*msg_command;
 
 	msg_command = ft_strjoin(command, ": ");
+	if (!msg_command)
+		return ;
 	if (command != NULL)
+	{
 		msg_global = ft_strjoin3("Minishell: ", msg_command, error);
+		if (!msg_global)
+			return ;
+	}
 	else
+	{
 		msg_global = ft_strjoin("Minishell ", error);
+		if (!msg_global)
+			return ;
+	}
 	ft_putstr_fd(msg_global, 2);
 	ft_putstr_fd("\n", 2);
 	free(msg_global);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexxing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/02 19:07:00 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 21:55:52 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ int		print_test(t_token *first);
 int		print_test2(t_input *first);
 
 //cmd helper
-void	ft_fd_creat(char *output);
+int		ft_fd_creat(char *output);
 char	**ez_init(char *value);
 void	ft_free_if_io(t_input *cmd, t_redir i);
 t_input	*cmdhlp_pipe(t_input *cmd);

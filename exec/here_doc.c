@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 21:37:05 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:24:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 	{
 		free(all_input_user);
 		free_all(data, "to_free");
-		close(data->saved_stdin);
+		if (data->exec->command_parent_in_here_doc == 1)
+			close(data->saved_stdin);
 		exit(130);
 	}
 	if (!last_input_user)
@@ -33,11 +34,10 @@ int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 		temp = ft_itoa(data->nb_line);
 		join3 = ft_strjoin3("here-document at line ", temp,
 				" delimited by end-of-file (wanted `");
-		free(temp);
 		join = ft_strjoin(delimiter, "')");
 		join5 = ft_str_append(join3, join);
 		msg_error("warning", join5);
-		return (free(join5), 1);
+		return (free(temp), free(join5), 1);
 	}
 	return (0);
 }

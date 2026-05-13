@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 15:20:13 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 15:42:44 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 13:10:33 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,11 @@ void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd)
 
 	get_next_line(-1);
 	data->current->input = ft_strdup("here_doc.txt");
+	if (!data->current->input)
+		return ;
 	tmp = open(data->current->input, O_WRONLY | O_TRUNC | O_CREAT, 0644);
+	if (tmp == -1)
+		return ;
 	ft_putstr_fd(all_input_user, tmp);
 	close(tmp);
 	free(all_input_user);
@@ -63,13 +67,12 @@ void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd)
 		manage_input_and_output(data, pipefd, data->exec->len_command);
 	else
 	{
+		if (data->exec->command_parent_in_here_doc == 1)
+			close(data->saved_stdin);
 		if (data->exec->len_command > 1)
 			ft_close(data, pipefd[0], pipefd[1]);
 		else
-		{
-			close(data->saved_stdin);
 			free_all(data, "to_free");
-		}
 		exit(0);
 	}
 }

@@ -6,11 +6,25 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 14:47:35 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 14:41:15 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:24:33 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+int	command_pwd(char *pwd)
+{
+	if (pwd)
+	{
+		printf("%s", pwd);
+		return (1);
+	}
+	else
+	{
+		msg_error(NULL, ": current directory does not exist");
+		return (0);
+	}
+}
 
 void	redirection_in_child_process(t_data *data)
 {
@@ -27,7 +41,7 @@ void	redirection_in_child_process(t_data *data)
 		print_env(data->env);
 	else if (ft_strncmp(data->current->options[0], "pwd", 3) == 0
 		&& ft_strlen(data->current->options[0]) == 3)
-		printf("%s", data->pwd);
+		nothing = command_pwd(data->pwd);
 	else if (command_parent(data))
 		redirection(data);
 	else if (ft_strlen(data->current->options[0]) == 1

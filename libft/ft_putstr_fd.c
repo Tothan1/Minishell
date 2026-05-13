@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 09:50:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2025/11/13 19:25:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:18:03 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ void	ft_putstr_fd(char *s, int fd)
 	i = 0;
 	while (s[i])
 	{
-		write(fd, &s[i], 1);
+		if (write(fd, &s[i], 1) == -1)
+			return ;
 		i++;
 	}
 }

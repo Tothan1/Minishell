@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 14:41:24 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:24:22 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ void	error_input_or_output(t_data *data, int input, int output)
 		msg_error = ft_strjoin("Minishell: ", data->current->input);
 	else if (output == -1)
 		msg_error = ft_strjoin("Minishell: ", data->current->output);
+	if (!msg_error)
+		return ;
 	perror(msg_error);
 	free(msg_error);
 	ft_close(data, input, output);
@@ -44,8 +46,7 @@ void	error_status(t_data *data, int len_command)
 			printf("Quit (core dumped)\n");
 		data->error_status = 128 + WTERMSIG(data->error_status);
 	}
-	else if (data->current->options && ft_strncmp(data->current->options[0],
-			"exit", 4) != 0)
+	else if (data->current->options)
 		data->error_status = WEXITSTATUS(data->error_status);
 }
 
@@ -83,7 +84,6 @@ void	ft_close(t_data *data, int input, int output)
 		if (output != 1)
 			close(1);
 	}
-	close(data->saved_stdin);
 	if (data->exec->command_parent_in_here_doc == 0)
 		free_all(data, "to_free");
 	else

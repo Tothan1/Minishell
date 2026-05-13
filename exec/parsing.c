@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 18:13:36 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/04/27 13:00:47 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/12 21:46:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,11 @@ int	error_export(char **verif, int j, t_data *data)
 	char	*join_input_user;
 
 	join_input_user = ft_strjoin3("`", verif[j], "'");
+	if (!join_input_user)
+		return (0);
 	join_global = ft_strjoin(join_input_user, ": not a valid identifier");
+	if (!join_global)
+		return (free(join_input_user), 0);
 	free(join_input_user);
 	msg_error("export", join_global);
 	free(join_global);
@@ -38,9 +42,8 @@ int	parsing_export(char **verif, int j, t_data *data)
 	else
 	{
 		while ((ft_isalpha(verif[j][i]) == 1 || verif[j][i] == '_'
-				|| ft_isdigit(verif[j][i]) == 1
-				|| (verif[j][i] == '+' && verif[j][i + 1] == '='))
-				&& verif[j][i] != '=')
+				|| ft_isdigit(verif[j][i]) == 1 || (verif[j][i] == '+'
+					&& verif[j][i + 1] == '=')) && verif[j][i] != '=')
 			i++;
 		if (verif[j][i] != '=')
 			return (error_export(verif, j, data));
