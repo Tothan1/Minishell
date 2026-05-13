@@ -3,14 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   process_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 13:35:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 15:24:22 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+void	ft_one_fd_close(int *fd)
+{
+	close(*fd);
+	(*fd) = -1;
+}
 
 void	error_input_or_output(t_data *data, int input, int output)
 {
@@ -59,6 +65,11 @@ int	command_parent(t_data *data)
 
 void	ft_close(t_data *data, int input, int output)
 {
+	if (data->exec->pipefd[0] != -1)
+	{
+		close(data->exec->pipefd[0]);
+		data->exec->pipefd[0] = -1;
+	}
 	if (input != -1)
 	{
 		if (input != 0)

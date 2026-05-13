@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 15:51:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 14:38:33 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int		command_parent(t_data *data);
 void	ft_close(t_data *data, int input, int ouput);
 void	error_input_or_output(t_data *data, int input, int output);
 void	error_status(t_data *data, int len_command);
-
+void	ft_one_fd_close(int *fd);
 /*SIGNAL*/
 void	set_signal_action(int signal);
 
@@ -60,3 +60,5 @@ t_env	*lstfirst(t_env *lst);
 void	main_here_doc(t_data *data, char **delimiter, int *pipefd);
 void	exec_here_doc(t_data *data, char *all_input_user, int *pipefd);
 char	*expender_here_doc(t_env *env, char *str, int i);
+void	disable_echoctl(void);
+int		is_delimiter(char *last_input_user, char *delimiter);

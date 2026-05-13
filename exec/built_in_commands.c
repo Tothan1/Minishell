@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   built_in_commands.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/05/13 15:27:00 by tle-rhun         ###   ########.fr       */
+=======
+/*   Updated: 2026/05/13 15:26:16 by lverschu         ###   ########.fr       */
+>>>>>>> 79ea30d0cd5e202e6838d3485ca678c459a108ee
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +77,8 @@ void	command_echo(t_input *input, char **print, t_data *data)
 	int	i;
 
 	j = 0;
-	if (input->options[1] && ft_strncmp(input->options[1],
-			"-n", 2) == 0)
+	(void)input;
+	while (print[j])
 	{
 		i = 1;
 		if (print[j][0] != '-')
