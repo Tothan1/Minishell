@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 16:34:59 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 15:24:18 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 20:55:59 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ int	verif_signal(t_data *data, char *all_input_user, char *last_input_user,
 	if (g_status == 130)
 	{
 		free(all_input_user);
-		free_all(data, "to_free");
 		if (data->exec->command_parent_in_here_doc == 1)
 			close(data->saved_stdin);
+		free_all(data, "to_free");
 		exit(130);
 	}
 	if (!last_input_user)
