@@ -6,11 +6,28 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 14:57:22 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 19:50:23 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+void	error_input_or_output(t_data *data, int input, int output)
+{
+	char	*msg_error;
+
+	msg_error = NULL;
+	if (input == -1)
+		msg_error = ft_strjoin("Minishell: ", data->current->input);
+	else if (output == -1)
+		msg_error = ft_strjoin("Minishell: ", data->current->output);
+	if (!msg_error)
+		return ;
+	perror(msg_error);
+	free(msg_error);
+	ft_close(data, input, output);
+	exit(EXIT_FAILURE);
+}
 
 char	**env_empty(void)
 {

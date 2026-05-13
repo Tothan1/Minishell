@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   process.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 15:24:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/13 19:49:13 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,8 @@ void	manage_input_and_output(t_data *data, int *pipefd, int len_command)
 			data->exec->output = open(data->current->output,
 					O_WRONLY | O_APPEND);
 		else
-			data->exec->output = open(data->current->output,
-					O_WRONLY | O_TRUNC, 0644);
+			data->exec->output = open(data->current->output, O_WRONLY | O_TRUNC,
+					0644);
 	}
 	else if (data->exec->nb_command == len_command)
 		data->exec->output = 1;
@@ -97,7 +97,8 @@ void	start_process(t_data *data, int *pipefd, pid_t *pid, int len_command)
 	if (data->current->type_input != HEREDOC && command_parent(data)
 		&& len_command == 1)
 		redirection(data);
-	else if (data->current->type_input == HEREDOC && command_parent(data))
+	else if (data->current->type_input == HEREDOC && command_parent(data)
+		&& data->exec->len_command == 1)
 	{
 		data->exec->command_parent_in_here_doc = 1;
 		data->saved_stdin = dup(STDIN_FILENO);
@@ -121,9 +122,9 @@ void	start_exec(t_data *data, int len_command)
 	{
 		start_process(data, pipefd, data->exec->pid, len_command);
 		error_status(data, len_command);
-		if (data->exec->nb_command < len_command)
-			close(pipefd[1]);
-		if (data->exec->nb_command - 1 > 0)
+		if (data->exec->nb_command < len_command && pipefd[1] != -1)
+			ft_one_fd_close(&pipefd[1]);
+		if (data->exec->nb_command - 1 > 0 && pipefd[2] != -1)
 			close(pipefd[2]);
 		pipefd[2] = pipefd[0];
 		data->current = data->current->next;

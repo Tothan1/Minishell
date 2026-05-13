@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 15:33:19 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/13 17:37:05 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,14 @@ void	command_cd(char *path, t_data *data)
 	join = ft_strjoin("cd: ", path);
 	if (!join)
 		return ;
-	if (path == NULL || (path[0] == '~' && path[1] == '\0'))
+	if (path == NULL)
 	{
 		if (find_in_env(data->env, "HOME") != NULL)
 			path = find_in_env(data->env, "HOME")->content;
 		else
 			msg_error("cd", "HOME not set");
 	}
-	else if (path != NULL && chdir(path) != 0)
+	if (path != NULL && chdir(path) != 0)
 	{
 		data->error_status = 1;
 		msg_error(join, "No such file or directory");
