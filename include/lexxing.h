@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 16:35:13 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:33:18 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,6 @@ char	*ft_expand_quoted(char *line, int *line_where, int exp, t_data *data);
 char	*ft_heredoc_expd(char *line, int *lw);
 char	*ft_worder(char *line, int *line_where);
 char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data);
-void	ft_str_replace(char *str1, char *str2);
 
 // smaller function
 int		ft_is_redirect(char c);
