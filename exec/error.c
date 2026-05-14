@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 21:01:02 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 21:51:13 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,30 +52,31 @@ char	**env_empty(void)
 	return (envp);
 }
 
-void	msg_error(char *command, char *error)
+int	msg_error(char *command, char *error)
 {
 	char	*msg_global;
 	char	*msg_command;
 
 	msg_command = ft_strjoin(command, ": ");
 	if (!msg_command)
-		return ;
+		return (1);
 	if (command != NULL)
 	{
 		msg_global = ft_strjoin3("Minishell: ", msg_command, error);
 		if (!msg_global)
-			return ;
+			return (1);
 	}
 	else
 	{
 		msg_global = ft_strjoin("Minishell: ", error);
 		if (!msg_global)
-			return ;
+			return (1);
 	}
 	ft_putstr_fd(msg_global, 2);
 	ft_putstr_fd("\n", 2);
 	free(msg_global);
 	free(msg_command);
+	return(1);
 }
 
 void	error_command(char *command, char *error, int nb_exit)

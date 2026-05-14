@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 21:00:54 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 21:50:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,25 +41,40 @@ void	update_pwd_oldpwd_in_env(t_data *data)
 	}
 }
 
-void	command_cd2(t_data *data, char *join, char *path)
+void	command_cd2(t_data *data, char *join, char *path, int error)
 {
-	if (data->current->options[2] == NULL && path != NULL && chdir(path) != 0)
+	struct stat	st;
+
+	if (path[0] == '-')
 	{
-		data->error_status = 1;
-		msg_error(join, "No such file or directory");
+		if(find_in_env(data->env, "OLDPWD") == NULL)
+			error = msg_error("cd", "OLDPWD not set");
+		else
+			chdir(find_in_env(data->env, "OLDPWD")->content);
+	}
+	else if (data->current->options[2] == NULL && path != NULL && chdir(path) != 0)
+	{
+		if(stat(path, &st) == 0 && S_ISDIR(st.st_mode) == 0)
+			error = msg_error(join, "Not a directory");
+		else
+			error = msg_error(join, "No such file or directory");
 	}
 	else if (!data->pwd)
-		msg_error(NULL, ": current directory does not exist");
+		error = msg_error(NULL, ": current directory does not exist");
 	else if (data->current->options[2])
-		msg_error("cd", "too many arguments");
+		error = msg_error("cd", "too many arguments");
 	else
 		update_pwd_oldpwd_in_env(data);
+	if(error == 1)
+		data->error_status = 1;
 }
 
 void	command_cd(char *path, t_data *data)
 {
 	char	*join;
+	int	error;
 
+	error = 0;
 	join = ft_strjoin("cd: ", path);
 	if (!join)
 		return ;
@@ -69,18 +84,17 @@ void	command_cd(char *path, t_data *data)
 		{
 			path = find_in_env(data->env, "HOME")->content;
 			if (chdir(path) == -1)
-			{
-				data->error_status = 1;
-				msg_error(join, "No such file or directory");
-			}
+				error = msg_error(join, "No such file or directory");
 			else
 				update_pwd_oldpwd_in_env(data);
 		}
 		else
-			msg_error("cd", "HOME not set");
+			error = msg_error("cd", "HOME not set");
 	}
 	else
-		command_cd2(data, join, path);
+		command_cd2(data, join, path, error);
+	if(error == 1)
+		data->error_status = 1;
 	free(join);
 }
 
