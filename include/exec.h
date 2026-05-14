@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 20:03:30 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 21:44:23 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	build_or_add_env(char **envp, t_env **env, t_data *data);
 t_env	*find_in_env(t_env *env, char *to_find);
 
 /*EXEC*/
-void	msg_error(char *command, char *error);
+int	msg_error(char *command, char *error);
 void	error_command(char *command, char *error, int nb_exit);
 void	error_exec(char *msg, int status, t_data *data);
 void	redirection(t_data *data);
