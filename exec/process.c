@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:57:19 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 22:15:17 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 22:21:31 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,8 +112,6 @@ void	start_exec(t_data *data, int len_command)
 {
 	int	pipefd[3];
 
-	pipefd[0] = -1;
-	pipefd[1] = -1;
 	data->exec->len_command = len_command;
 	data->exec->pid = malloc(sizeof(pid_t) * len_command);
 	if (!data->exec->pid)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexxing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 21:50:52 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 22:22:57 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,8 @@ char	*ft_expand_quoted(char *line, int *line_where, int exp, t_data *data);
 char	*ft_heredoc_expd(char *line, int *lw);
 char	*ft_worder(char *line, int *line_where);
 char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data);
-char	*ft_expander_nxt_if_dollar(char *line, int *lw, t_env *env, t_data *data);
+char	*ft_expander_nxt_if_dollar(char *line, int *lw,
+			t_env *env, t_data *data);
 
 // smaller function
 int		ft_is_redirect(char c);

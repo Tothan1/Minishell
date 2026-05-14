@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 21:51:13 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 22:22:28 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	msg_error(char *command, char *error)
 	ft_putstr_fd("\n", 2);
 	free(msg_global);
 	free(msg_command);
-	return(1);
+	return (1);
 }
 
 void	error_command(char *command, char *error, int nb_exit)

@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 21:03:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 22:22:25 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,12 +59,12 @@ int	ft_lexx_checker(t_token *first)
 	return (0);
 }
 
-int ft_quote_count(char *line)
+int	ft_quote_count(char *line)
 {
 	int	i;
 	int	s_q;
 	int	d_q;
-	
+
 	i = 0;
 	s_q = 0;
 	d_q = 0;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander_helper.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 15:08:49 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 21:50:42 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 22:22:11 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,11 @@ char	*exphlp_quoted_nodollar(char *line, int *line_where, char *content)
 	return (content);
 }
 
-char	*ft_expander_nxt_if_dollar(char *line, int *lw, t_env *env, t_data *data)
+char	*ft_expander_nxt_if_dollar(char *line, int *lw, t_env *env,
+		t_data *data)
 {
 	char	*temp;
-	
+
 	(*lw) += 1;
 	if (line[*lw] == '?')
 	{
@@ -87,7 +88,7 @@ char	*ft_expander_nxt_if_dollar(char *line, int *lw, t_env *env, t_data *data)
 	else if (!ft_is_valid_name_char(line[*lw]))
 		temp = ft_substr(line, ((*lw) - 1), 1);
 	else
-		temp = ft_expander(ft_substr(line, (*lw),
-			ft_var_name_len(&line[*lw])), env, lw);
+		temp = ft_expander(ft_substr(line, (*lw), ft_var_name_len(&line[*lw])),
+				env, lw);
 	return (temp);
 }
