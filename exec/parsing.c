@@ -6,11 +6,25 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 18:13:36 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 16:51:51 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:14:09 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+
+int	 event_not_found(char **verif, int j, t_data *data)
+{
+	char	*join_global;
+
+	join_global = ft_strjoin(ft_strchr(verif[j], '!'), ": event not found");
+	if (!join_global)
+		return (1);
+	msg_error("export", join_global);
+	free(join_global);
+	data->error_status = 0;
+	return (1);
+}
 
 int	invalid_option(char **verif, int j, t_data *data)
 {
@@ -53,6 +67,8 @@ int	parsing_export(char **verif, int j, t_data *data)
 	int	i;
 
 	i = 1;
+	if (ft_strchr(verif[j], '!') != NULL)
+		return(event_not_found(verif, j, data));
 	if (verif[j][0]=='-')
 		return (invalid_option(verif, j, data));
 	if (!ft_isalpha(verif[j][0]) && verif[j][0] != '_')
