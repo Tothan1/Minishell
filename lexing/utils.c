@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:08:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/12 20:01:29 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 16:40:09 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,11 @@ char	*ft_strcpy_d_quote(char *s)
 	char	*str;
 	char	*dup;
 
-	str = (char *)s;
+	str = s;
 	i = 0;
 	while (str[i])
 		i++;
-	dup = (char *)malloc(sizeof(char) * (i + 3));
+	dup = malloc(sizeof(char) * (i + 3));
 	if (dup == NULL)
 		return (NULL);
 	dup[0] = '"';

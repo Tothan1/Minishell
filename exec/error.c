@@ -6,11 +6,28 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 17:51:11 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:04:56 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+void	error_input_or_output(t_data *data, int input, int output)
+{
+	char	*msg_error;
+
+	msg_error = NULL;
+	if (input == -1)
+		msg_error = ft_strjoin("Minishell: ", data->current->input);
+	else if (output == -1)
+		msg_error = ft_strjoin("Minishell: ", data->current->output);
+	if (!msg_error)
+		return ;
+	perror(msg_error);
+	free(msg_error);
+	ft_close(data, input, output);
+	exit(EXIT_FAILURE);
+}
 
 char	**env_empty(void)
 {
@@ -70,8 +87,6 @@ void	error_command(char *command, char *error, int nb_exit)
 void	error_exec(char *msg, int status, t_data *data)
 {
 	msg_error(data->current->options[0], msg);
-	if (data->exec->nb_command != data->exec->len_command)
-		ft_one_fd_close(&data->exec->pipefd[0]);
 	ft_close(data, data->exec->input, data->exec->output);
 	exit(status);
 }
