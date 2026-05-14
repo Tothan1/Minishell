@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexx_checker.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 19:14:29 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 18:44:21 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,28 @@ int	ft_lexx_checker(t_token *first)
 
 int	ft_quote_check(char *line)
 {
+	int	i;
+	int	s_q;
+	int	d_q;
+
+	i = 0;
+	s_q = 0;
+	d_q = 0;
+	while (line[i])
+	{
+		if (line[i] == 34) //double quotes
+			d_q++;
+		else if (line[i] == 39) //single quotes
+			s_q++;
+		i++;
+	}
+	if (s_q % 2 == 1 || d_q % 2 == 1)
+		return (0);
+	return (1);
+}
+
+/*int	ft_quote_check(char *line)
+{
 	int		i;
 	char	c;
 
@@ -81,4 +103,4 @@ int	ft_quote_check(char *line)
 			i++;
 	}
 	return (1);
-}
+}*/
