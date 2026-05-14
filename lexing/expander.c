@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/10 01:13:17 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 16:50:58 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ char	*ft_expander(char *to_find, t_env *first, int *line_where)
 	return (NULL);
 }
 
-char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
+char	*ft_expand_quoted(char *line, int *line_where, int exp, t_data *data)
 {
 	char	*content;
 	int		start;
@@ -48,7 +48,7 @@ char	*ft_expand_quoted(char *line, int *line_where, int exp, t_env *env)
 	while (line[*line_where] && line[*line_where] != line[start - 1])
 	{
 		if (exp == 34 && line[*line_where] == '$')
-			content = exphlp_quoted(line, line_where, content, env);
+			content = exphlp_quoted(line, line_where, content, data);
 		else
 			content = exphlp_quoted_nodollar(line, line_where, content);
 		if (!content)
@@ -106,15 +106,15 @@ char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 			(*lw) += 1;
 		}
 		else if (ft_is_quotes(line[*lw]))
-			temp = ft_expand_quoted(line, lw, line[*lw], env);
+			temp = ft_expand_quoted(line, lw, line[*lw], data);
 		else if (!ft_is_valid_name_char(line[*lw]))
-			temp = ft_substr(line, (*lw) - 1, 2);
+			temp = ft_substr(line, ((*lw) - 1), 1);
 		else
 			temp = ft_expander(ft_substr(line, (*lw),
 						ft_var_name_len(&line[*lw])), env, lw);
 	}
 	else if (ft_is_quotes(line[*lw]))
-		temp = ft_expand_quoted(line, lw, line[*lw], env);
+		temp = ft_expand_quoted(line, lw, line[*lw], data);
 	else
 		temp = ft_worder(line, lw);
 	return (temp);
