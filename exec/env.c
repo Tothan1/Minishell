@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:30:29 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/12 16:18:14 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:03:44 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ void	build_or_add_env(char **to_ad, t_env **env, t_data *data)
 	}
 }
 
-void	remove_env(t_env **env, char **to_remove)
+void	remove_env(t_data *data, t_env **env, char **to_remove)
 {
 	int		j;
 	t_env	*tmp;
@@ -80,7 +80,8 @@ void	remove_env(t_env **env, char **to_remove)
 	{
 		current = (*env);
 		current = find_in_env(current, to_remove[j]);
-		if (current != NULL)
+		if (!event_not_found(to_remove, j, data) && !invalid_option(to_remove,
+				j, data, "unset") && current != NULL)
 		{
 			tmp = current;
 			if (current->previous != NULL)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 17:31:58 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 14:38:33 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:03:30 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,12 @@ void	ft_one_fd_close(int *fd);
 /*SIGNAL*/
 void	set_signal_action(int signal);
 
-/*PARSING*/
+/*PARSING EXIT AND UNSET*/
+int		event_not_found(char **verif, int j, t_data *data);
+int		invalid_option(char **verif, int j, t_data *data, char *command);
 int		parsing_export(char **verif, int j, t_data *data);
+
+/*PARSING*/
 void	parsing_exit(t_input *input, t_data *data);
 
 /*ENV*/
@@ -44,7 +48,7 @@ void	start_exec(t_data *data, int len_command);
 void	print_env(t_env *env);
 void	command_echo(t_input *input, char **print, t_data *data);
 void	command_cd(char *path, t_data *data);
-void	remove_env(t_env **env, char **to_remove);
+void	remove_env(t_data *data, t_env **env, char **to_remove);
 
 /*LISTE UTILS*/
 t_env	*lstnew(char *title, char *content, int index);

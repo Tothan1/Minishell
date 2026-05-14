@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 17:04:56 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 21:01:02 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void	msg_error(char *command, char *error)
 	}
 	else
 	{
-		msg_global = ft_strjoin("Minishell ", error);
+		msg_global = ft_strjoin("Minishell: ", error);
 		if (!msg_global)
 			return ;
 	}
