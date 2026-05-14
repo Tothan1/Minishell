@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 21:15:23 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:06:01 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void	msg_error(char *command, char *error)
 	}
 	else
 	{
-		msg_global = ft_strjoin("Minishell ", error);
+		msg_global = ft_strjoin("Minishell: ", error);
 		if (!msg_global)
 			return ;
 	}

@@ -6,13 +6,13 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/05 19:14:29 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:14:51 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-//verif si c est ni un word ni des quotes (single et double)
+// verif si c est ni un word ni des quotes (single et double)
 int	ft_is_type_redir(t_token *first)
 {
 	if (!first)
@@ -29,7 +29,7 @@ static void	ft_put_error(char *token)
 	ft_putstr_fd("\'\n", 2);
 }
 
-//ici verifier si d autres cas(aziii chiiil)
+// ici verifier si d autres cas(aziii chiiil)
 int	ft_lexx_checker(t_token *first)
 {
 	t_token	*next;
@@ -61,24 +61,22 @@ int	ft_lexx_checker(t_token *first)
 
 int	ft_quote_check(char *line)
 {
-	int		i;
-	char	c;
+	int	i;
+	int	s_q;
+	int	d_q;
 
 	i = 0;
+	s_q = 0;
+	d_q = 0;
 	while (line[i])
 	{
-		if (ft_is_quotes(line[i]))
-		{
-			c = line[i];
-			i++;
-			while (line[i] && line[i] != c)
-				i++;
-			if (!line[i])
-				return (0);
-			i++;
-		}
-		else
-			i++;
+		if (line[i] == 34)
+			d_q++;
+		else if (line[i] == 39)
+			s_q++;
+		i++;
 	}
+	if (s_q % 2 == 1 || d_q % 2 == 1)
+		return (0);
 	return (1);
 }

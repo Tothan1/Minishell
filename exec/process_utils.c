@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 16:35:40 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:14:14 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,10 @@ void	error_status(t_data *data, int len_command)
 		if (len_command == 1 && !command_parent(data)
 			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
-			{
-				printf("Quit (core dumped)\n");
-				data->error_status = 128 + WTERMSIG(data->error_status);
-			}
+		{
+			printf("Quit (core dumped)\n");
+			data->error_status = 128 + WTERMSIG(data->error_status);
+		}
 		else
 			data->error_status = WTERMSIG(data->error_status);
 	}

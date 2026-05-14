@@ -3,14 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   expander_helper.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
+/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 15:08:49 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 16:55:40 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 18:29:19 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+static char	*shortener(char *to_free, char *content, t_env *truc)
+{
+	free(to_free);
+	to_free = content;
+	content = ft_strjoin(content, truc->content);
+	free(to_free);
+	return (content);
+}
 
 char	*exphlp_quoted(char *line, int *lw, char *content, t_data *data)
 {
@@ -31,8 +40,7 @@ char	*exphlp_quoted(char *line, int *lw, char *content, t_data *data)
 		truc = ft_new_t_env();
 	if (!truc)
 		return (NULL);
-	ft_str_replace(to_free, content);
-	content = ft_strjoin(content, truc->content);
+	content = shortener(to_free, content, truc);
 	if (!content)
 		return (NULL);
 	if (truc->index == -1)
