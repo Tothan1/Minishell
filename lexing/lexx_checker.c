@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 14:12:35 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 18:44:21 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 19:11:29 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,29 +59,56 @@ int	ft_lexx_checker(t_token *first)
 	return (0);
 }
 
-int	ft_quote_check(char *line)
+int ft_quote_count(char *line)
 {
 	int	i;
 	int	s_q;
 	int	d_q;
-
+	
 	i = 0;
 	s_q = 0;
 	d_q = 0;
 	while (line[i])
 	{
-		if (line[i] == 34) //double quotes
-			d_q++;
-		else if (line[i] == 39) //single quotes
+		if (line[i] == '\'')
 			s_q++;
+		else if (line[i] == '"')
+			d_q++;
 		i++;
 	}
-	if (s_q % 2 == 1 || d_q % 2 == 1)
+	if (s_q % 2 != 0 || d_q % 2 != 0)
 		return (0);
 	return (1);
 }
 
-/*int	ft_quote_check(char *line)
+int	ft_quote_check(char *line)
+{
+	int	i;
+	int	active_q;
+
+	i = 0;
+	active_q = 0;
+	while (line[i])
+	{
+		if (active_q == 0)
+		{
+			if (line[i] == 39 || line[i] == 34)
+				active_q = line[i];
+		}
+		else
+		{
+			if (line[i] == active_q)
+				active_q = 0;
+		}
+		i++;
+	}
+	if (active_q || !ft_quote_count(line))
+		return (0);
+	return (1);
+}
+
+/*
+int	ft_quote_check(char *line)
 {
 	int		i;
 	char	c;
@@ -103,4 +130,5 @@ int	ft_quote_check(char *line)
 			i++;
 	}
 	return (1);
-}*/
+}
+*/
