@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 20:50:37 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:57:57 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,49 +79,9 @@ void	command_cd(char *path, t_data *data)
 		else
 			msg_error("cd", "HOME not set");
 	}
-//	if (data->current->options[2] == NULL && path != NULL && chdir(path) != 0)
-//	{
-//		data->error_status = 1;
-//		msg_error(join, "No such file or directory");
-//	}
-//	else if (!data->pwd)
-//		msg_error(NULL, ": current directory does not exist");
-//	else if (data->current->options[2])
-//		msg_error("cd", "too many arguments");
-//	else
-//		update_pwd_oldpwd_in_env(data);
 	else
 		command_cd2(data, join, path);
 	free(join);
-}
-
-void	command_echo(t_input *input, char **print, t_data *data)
-{
-	int	j;
-	int	i;
-
-	j = 0;
-	(void)input;
-	while (print[j])
-	{
-		i = 1;
-		if (print[j][0] != '-')
-			break ;
-		while (print[j][i] == 'n')
-			i++;
-		if (!print[j][i] && print[j][i - 1] == 'n')
-			data->new_line = 0;
-		else
-			break ;
-		j++;
-	}
-	while (print[j] != NULL)
-	{
-		ft_putstr_fd(print[j], 1);
-		j++;
-		if (print[j])
-			ft_putchar_fd(' ', 1);
-	}
 }
 
 int	is_correct_digit(char **options)

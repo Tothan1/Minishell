@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 19:45:56 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 20:16:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:56:18 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,7 +122,7 @@ char	**ez_init(char *value);
 void	ft_free_if_io(t_input *cmd, t_redir i);
 t_input	*cmdhlp_pipe(t_input *cmd);
 char	*exphlp_quoted(char *line, int *line_where, char *content,
-		t_data *data);
+			t_data *data);
 char	*exphlp_quoted_nodollar(char *line, int *line_where, char *content);
 int		ft_is_valid_name_char(char c);
 int		ft_var_name_len(char *line);
