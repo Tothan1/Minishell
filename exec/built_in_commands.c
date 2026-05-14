@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/21 16:55:18 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 17:37:05 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 20:50:37 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,21 @@ void	update_pwd_oldpwd_in_env(t_data *data)
 	}
 }
 
+void	command_cd2(t_data *data, char *join, char *path)
+{
+	if (data->current->options[2] == NULL && path != NULL && chdir(path) != 0)
+	{
+		data->error_status = 1;
+		msg_error(join, "No such file or directory");
+	}
+	else if (!data->pwd)
+		msg_error(NULL, ": current directory does not exist");
+	else if (data->current->options[2])
+		msg_error("cd", "too many arguments");
+	else
+		update_pwd_oldpwd_in_env(data);
+}
+
 void	command_cd(char *path, t_data *data)
 {
 	char	*join;
@@ -51,19 +66,32 @@ void	command_cd(char *path, t_data *data)
 	if (path == NULL)
 	{
 		if (find_in_env(data->env, "HOME") != NULL)
+		{
 			path = find_in_env(data->env, "HOME")->content;
+			if (chdir(path) == -1)
+			{
+				data->error_status = 1;
+				msg_error(join, "No such file or directory");
+			}
+			else
+				update_pwd_oldpwd_in_env(data);
+		}
 		else
 			msg_error("cd", "HOME not set");
 	}
-	if (path != NULL && chdir(path) != 0)
-	{
-		data->error_status = 1;
-		msg_error(join, "No such file or directory");
-	}
-	else if (!data->pwd)
-		msg_error(NULL, ": current directory does not exist");
+//	if (data->current->options[2] == NULL && path != NULL && chdir(path) != 0)
+//	{
+//		data->error_status = 1;
+//		msg_error(join, "No such file or directory");
+//	}
+//	else if (!data->pwd)
+//		msg_error(NULL, ": current directory does not exist");
+//	else if (data->current->options[2])
+//		msg_error("cd", "too many arguments");
+//	else
+//		update_pwd_oldpwd_in_env(data);
 	else
-		update_pwd_oldpwd_in_env(data);
+		command_cd2(data, join, path);
 	free(join);
 }
 
