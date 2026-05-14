@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 19:50:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 16:28:32 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	ft_close_2(t_data *data, int input, int output)
 		close(1);
 	if (data->exec->pipefd[2] != 0 && temp3 != 0)
 		close(0);
-	if (input != -1 && input != 0 && input != temp3)
+	if (input != -1 && input != 0 && input != temp3 && input != temp)
 		ft_one_fd_close(&input);
 	if (output != -1 && output != 1 && output != temp2)
 		ft_one_fd_close(&output);
