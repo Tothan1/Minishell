@@ -6,7 +6,7 @@
 /*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:47:08 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/13 19:50:27 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 21:01:13 by tle-rhun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 void	ft_one_fd_close(int *fd)
 {
+	if ((*fd) == -1)
+		return ;
 	close(*fd);
 	(*fd) = -1;
 }
@@ -26,8 +28,12 @@ void	error_status(t_data *data, int len_command)
 		if (len_command == 1 && !command_parent(data)
 			&& WIFSIGNALED(data->error_status)
 			&& WTERMSIG(data->error_status) == SIGQUIT)
+		{
 			printf("Quit (core dumped)\n");
-		data->error_status = 128 + WTERMSIG(data->error_status);
+			data->error_status = 128 + WTERMSIG(data->error_status);
+		}
+		else
+			data->error_status = WTERMSIG(data->error_status);
 	}
 	else if (data->current->options)
 		data->error_status = WEXITSTATUS(data->error_status);
@@ -66,7 +72,7 @@ void	ft_close_2(t_data *data, int input, int output)
 		close(1);
 	if (data->exec->pipefd[2] != 0 && temp3 != 0)
 		close(0);
-	if (input != -1 && input != 0 && input != temp3)
+	if (input != -1 && input != 0 && input != temp3 && input != temp)
 		ft_one_fd_close(&input);
 	if (output != -1 && output != 1 && output != temp2)
 		ft_one_fd_close(&output);

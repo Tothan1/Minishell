@@ -6,18 +6,11 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 16:31:12 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 16:34:56 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 17:33:12 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-//free str1, and change it to str2 which is not free'd
-void	ft_str_replace(char *str1, char *str2)
-{
-	free(str1);
-	str1 = str2;
-}
 
 int	ft_is_valid_name_char(char c)
 {

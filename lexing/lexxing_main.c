@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:56:55 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/12 20:01:24 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 18:49:20 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ char	*ft_expander_main(char *line, t_env *env, t_data *data)
 	char	*res;
 
 	if (!ft_quote_check(line))
-		return (write(2, "Error: Unclosed Quotes\n", 24), NULL);
+		return (write(2, "Minishell: Error: Unclosed Quotes\n", 35), NULL);
 	res = ft_strdup("");
 	line_where = 0;
 	if (!line)

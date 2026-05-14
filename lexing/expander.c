@@ -6,7 +6,7 @@
 /*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/14 13:28:10 by lverschu          #+#    #+#             */
-/*   Updated: 2026/05/14 16:50:58 by lverschu         ###   ########.fr       */
+/*   Updated: 2026/05/14 21:50:37 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,21 +98,7 @@ char	*ft_expander_nxt(char *line, int *lw, t_env *env, t_data *data)
 	char	*temp;
 
 	if (line[*lw] == '$')
-	{
-		(*lw) += 1;
-		if (line[*lw] == '?')
-		{
-			temp = ft_itoa(data->old_error_status);
-			(*lw) += 1;
-		}
-		else if (ft_is_quotes(line[*lw]))
-			temp = ft_expand_quoted(line, lw, line[*lw], data);
-		else if (!ft_is_valid_name_char(line[*lw]))
-			temp = ft_substr(line, ((*lw) - 1), 1);
-		else
-			temp = ft_expander(ft_substr(line, (*lw),
-						ft_var_name_len(&line[*lw])), env, lw);
-	}
+		temp = ft_expander_nxt_if_dollar(line, lw, env, data);
 	else if (ft_is_quotes(line[*lw]))
 		temp = ft_expand_quoted(line, lw, line[*lw], data);
 	else
