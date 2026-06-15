@@ -6,7 +6,7 @@
 #    By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/23 11:10:05 by lverschu          #+#    #+#              #
-#    Updated: 2026/05/14 21:00:38 by tle-rhun         ###   ########.fr        #
+#    Updated: 2026/06/05 16:48:06 by tle-rhun         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -71,7 +71,7 @@ $(NAME): $(OBJS) $(LIBFT)
 	@$(CC) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME)
 
 %.o: %.c
-	@$(CC) $(INCLUDE) -c $< -o $@
+	@$(CC) $(INCLUDE) -c $< -o $@ -g3
 
 good : all clean
 	@$(MAKE) -C $(LIBFT_DIR) all clean
