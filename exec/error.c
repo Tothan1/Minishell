@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tle-rhun <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: lverschu <lverschu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:28:07 by tle-rhun          #+#    #+#             */
-/*   Updated: 2026/05/14 22:22:28 by tle-rhun         ###   ########.fr       */
+/*   Updated: 2026/05/14 22:59:14 by lverschu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ char	**env_empty(void)
 
 	getcwd(cwd, sizeof(cwd));
 	envp = (char **)malloc(sizeof(char *) * (4));
-	if (envp)
+	if (!envp)
 		return (NULL);
 	envp[0] = ft_strjoin("PWD=", cwd);
 	if (!envp[0])
